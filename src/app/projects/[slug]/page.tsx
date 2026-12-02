@@ -13,9 +13,11 @@ import { FavoritePlacesCaseStudy } from '@/components/case-studies/favorite-plac
 import { ClauseReviewCaseStudy } from '@/components/case-studies/clause-review';
 import { TheNewspaperCaseStudy } from '@/components/case-studies/the-newspaper';
 import { TaliCaseStudy } from '@/components/case-studies/tali';
+import { AlgoDojoCaseStudy } from '@/components/case-studies/algodojo';
 
 const customCaseStudies = {
   tali: TaliCaseStudy,
+  algodojo: AlgoDojoCaseStudy,
   'favorite-places': FavoritePlacesCaseStudy,
   'clause-review': ClauseReviewCaseStudy,
   'the-newspaper': TheNewspaperCaseStudy,

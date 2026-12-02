@@ -86,6 +86,22 @@ export const projects: Project[] = [
     sourceNote: 'The repository is private while Tali is in beta. I am happy to walk through the code on a call.',
   },
   {
+    slug: 'algodojo',
+    layout: 'custom',
+    title: 'AlgoDojo',
+    tagline: 'A NeetCode 150 trainer that grades Python for correctness and Big O in isolated microVMs, then brings every solved problem back until it can be written cold.',
+    description:
+      'Each problem goes through attempt, understand, rebuild and recall, then FSRS-scheduled reviews. Submissions run in Vercel Sandbox microVMs, where a decision table over line counts, memory, recursion depth, CPU time and static analysis decides whether the code meets its time and space bound. 150 problems, each calibrated against planted wrong answers, 832 automated tests, and a guest mode for anyone to try it.',
+    tags: ['Next.js', 'React', 'TypeScript', 'Python', 'PostgreSQL', 'Supabase', 'Row-level security', 'Vercel Sandbox', 'Pyodide', 'Claude', 'FSRS', 'Playwright', 'Vitest'],
+    thumbnail: '/images/projects/algodojo/home.jpg',
+    featured: true,
+    year: '2026',
+    links: {
+      live: 'https://algodojo-nu.vercel.app',
+    },
+    sourceNote: 'The source is private while I use AlgoDojo for my own interview prep. Every figure here comes from its decision record, test suites and git history.',
+  },
+  {
     slug: 'clause-review',
     layout: 'custom',
     title: 'Clause Review',

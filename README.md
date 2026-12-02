@@ -1,6 +1,6 @@
 # Star Olaojo — Portfolio
 
-Source for my personal portfolio: a Next.js 14 site presenting nine projects as
+Source for my personal portfolio: a Next.js 14 site presenting ten projects as
 full case studies rather than screenshot galleries — the problem each one
 solved, how it was architected, what broke along the way, and what shipped.
 
@@ -44,6 +44,7 @@ resolved before paint.
 | Project | What it is | Stack |
 |---|---|---|
 | [Tali](https://talisplit.com) | Account-free bill splitting from one link: AI receipt reading, live item claiming, an integer-cent engine and a stable settlement planner | Next.js, TypeScript, PostgreSQL, Supabase, Claude, Vercel |
+| [AlgoDojo](https://algodojo-nu.vercel.app) | NeetCode 150 trainer that grades Python for correctness and Big O in isolated microVMs and schedules every problem back with FSRS, with a guest mode for anyone to try | Next.js, TypeScript, Python, PostgreSQL, Supabase, Vercel Sandbox, Claude |
 | [Clause Review](https://clause-review-alpha.vercel.app) | Contract review aid flagging 33 clause types, built on a pre-registered comparison of six models and a deployment verified flag for flag against the evaluation | Python, PyTorch, LLM APIs, FastAPI, Cloud Run, GKE |
 | [The Newspaper](https://newspaper-kohl.vercel.app) | Editorial news front page reading ~400 articles/day from NYT and BBC RSS, with markets and weather dashboards — running at $0/month | Next.js, MongoDB Atlas, Vercel Cron, Recharts |
 | [Favorite Places](https://favorite-places-app-94adb.web.app) | Cross-platform app for saving places, with Gemini summaries and search-by-meaning ([Android build](https://appetize.io/app/b_3ngeiuwtjjg7qmxhieybnpzq4u)) | Flutter, Dart, Firebase, Cloud Run |
