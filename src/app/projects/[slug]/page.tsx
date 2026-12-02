@@ -12,8 +12,10 @@ import { getImageSize } from '@/lib/image-size';
 import { FavoritePlacesCaseStudy } from '@/components/case-studies/favorite-places';
 import { ClauseReviewCaseStudy } from '@/components/case-studies/clause-review';
 import { TheNewspaperCaseStudy } from '@/components/case-studies/the-newspaper';
+import { TaliCaseStudy } from '@/components/case-studies/tali';
 
 const customCaseStudies = {
+  tali: TaliCaseStudy,
   'favorite-places': FavoritePlacesCaseStudy,
   'clause-review': ClauseReviewCaseStudy,
   'the-newspaper': TheNewspaperCaseStudy,

@@ -70,6 +70,22 @@ export type Project = StandardProject | CustomProject;
 
 export const projects: Project[] = [
   {
+    slug: 'tali',
+    layout: 'custom',
+    title: 'Tali',
+    tagline: 'Split a bill from one link: scan the receipt, everyone taps what they had, and tax, tip and payments come out exact to the cent. No accounts, no app.',
+    description:
+      'A live bill-splitting web app at talisplit.com. Claude reads the receipt and the engine refuses to share one that does not add up; friends claim items from one link with live updates; an integer-cent engine divides tax and tip; a stable planner settles the group in the fewest payments. Capability-link identity instead of accounts, AI spend reserved before every call, 1,090 tests, and an Android app on Google Play.',
+    tags: ['Next.js', 'React', 'TypeScript', 'PostgreSQL', 'Supabase', 'Drizzle', 'Claude', 'Zod', 'Vitest', 'Playwright', 'Vercel', 'Android'],
+    thumbnail: '/images/projects/tali/cover.jpg',
+    featured: true,
+    year: '2026',
+    links: {
+      live: 'https://talisplit.com',
+    },
+    sourceNote: 'The repository is private while Tali is in beta. I am happy to walk through the code on a call.',
+  },
+  {
     slug: 'clause-review',
     layout: 'custom',
     title: 'Clause Review',
