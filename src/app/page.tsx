@@ -1,19 +1,15 @@
-import { Hero } from '@/components/sections/hero';
-import { FeaturedProjects } from '@/components/sections/featured-projects';
-import { TechStrip } from '@/components/sections/tech-strip';
-import { AboutPreview } from '@/components/sections/about-preview';
+import { Hero } from '@/components/home/hero';
+import { MoreBuilt } from '@/components/home/more-built';
+import { SelectedWork } from '@/components/home/selected-work';
 
-/**
- * Home page — the main landing experience.
- * Composed from discrete section components.
- */
 export default function HomePage() {
   return (
-    <div>
+    <>
       <Hero />
-      <FeaturedProjects />
-      <TechStrip />
-      <AboutPreview />
-    </div>
+      <div className="wrap">
+        <SelectedWork />
+        <MoreBuilt />
+      </div>
+    </>
   );
 }
