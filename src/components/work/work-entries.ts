@@ -1,4 +1,5 @@
 import { projectCardLinks, type CardLink, type ShotSpec } from '@/components/ui';
+import { work } from '@/data/home-work';
 import { getProjectBySlug } from '@/data/projects';
 
 export type Lens = 'fs' | 'fd' | 'fe' | 'be' | 'ai';
@@ -31,30 +32,20 @@ export interface WorkEntry {
   links: CardLink[];
 }
 
-const copy: Record<string, { description: string; tags: readonly string[]; alt: string }> = {
+const copy: Record<string, { description?: string; tags?: readonly string[]; alt: string }> = {
   tali: {
-    description: 'Split a bill from one link. Scan the receipt, everyone taps what they had, and it comes out exact to the cent.',
-    tags: ['Next.js', 'React', 'TypeScript', 'PostgreSQL', 'Supabase'],
     alt: 'Tali on three phones: the home screen, claiming items, and the group checkout',
   },
   algodojo: {
-    description: 'Interview practice that runs your Python, checks how fast it really is, and brings each problem back until you can write it cold.',
-    tags: ['Next.js', 'React', 'Python', 'PostgreSQL', 'Pyodide'],
     alt: 'AlgoDojo home screen',
   },
   'clause-review': {
-    description: 'Six contract clause classifiers, including a legal-BERT I fine-tuned, compared under rules written before the results existed.',
-    tags: ['Python', 'PyTorch', 'Hugging Face', 'FastAPI', 'React'],
     alt: 'Clause Review flagging an expiration date in a contract',
   },
   'the-newspaper': {
-    description: 'A news site that answers questions with cited sources, measured on labelled questions before it shipped.',
-    tags: ['Next.js', 'TypeScript', 'RAG', 'Pinecone', 'MongoDB'],
     alt: 'The Newspaper front page',
   },
   'favorite-places': {
-    description: 'Save the places you love, then ask a tool-calling agent to plan an outing. Every agent deploy is gated on 192 scored runs.',
-    tags: ['Flutter', 'Python', 'LangGraph', 'FastAPI', 'LangSmith'],
     alt: 'Favorite Places on three phones',
   },
   'cathedral-of-all-saints': {
@@ -87,9 +78,15 @@ const copy: Record<string, { description: string; tags: readonly string[]; alt: 
 const currentRole: WorkEntry = {
   title: 'Mommy’s Heart Inc.',
   year: '2026 to now',
-  description: 'My current role: building the system Mommy’s Heart Inc. staff use to manage cases, from the design boards to the shipped screens.',
+  description: 'My current role: building the case management system its staff use, from the design boards to the shipped screens.',
   tags: [],
-  links: [{ label: 'More on About', href: '/about', icon: 'external' }],
+  image: {
+    src: '/images/design/mommys-heart-summary-review.webp',
+    alt: 'Board: a case summary marked pending professional review, each point tagged with the staff note it came from',
+    width: 800,
+    height: 690,
+  },
+  links: [{ label: 'See the boards', href: '/design#mommys-heart', icon: 'external' }],
 };
 
 function entryFor(slug: string): WorkEntry {
@@ -97,12 +94,13 @@ function entryFor(slug: string): WorkEntry {
   const project = getProjectBySlug(slug);
   const text = copy[slug];
   if (!project || !text) throw new Error(`Unknown project ${slug}`);
+  const featured = Object.values(work).find((item) => item.slug === slug);
   return {
     title: project.title.replace(' (Open Source)', ''),
     href: `/projects/${slug}`,
     year: project.year,
-    description: text.description,
-    tags: text.tags,
+    description: featured?.text ?? text.description ?? '',
+    tags: featured?.tags ?? text.tags ?? [],
     image: { src: project.thumbnail, alt: text.alt },
     links: projectCardLinks(project),
   };

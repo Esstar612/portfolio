@@ -108,7 +108,7 @@ export const designBoards: readonly DesignBoard[] = [
     slug: 'algodojo',
     problem: 'One button to start. The app decides what is due.',
     change:
-      'The layout held. What changed is underneath: the code editor stopped loading on Home, and in a local production build Home’s total blocking time fell from 390 ms to 37 ms and its largest contentful paint from 3.3 s to 0.5 s.',
+      'The layout held. What changed is underneath: the code editor stopped loading on Home, and in a local production build Home’s total blocking time fell from 390 ms to 37 ms and its largest contentful paint from 3.27 s to 0.47 s.',
     pics: [
       wide('algodojo-home-board.webp', 'Board', 'AlgoDojo Home board: today’s goal, one Start training button and four tiles', 1920, 1067),
       wide('algodojo-home-shipped.webp', 'Shipped', 'Shipped AlgoDojo Home with the same goal ring, Start training button and tiles', 1440, 900),

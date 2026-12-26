@@ -341,7 +341,7 @@ export const projects: Project[] = [
     description:
       'Designed and shipped features for Magic Grid, a popular open-source dynamic grid layout library. Led development of use-magic-grid, the official React port, building reusable abstractions for seamless React integration.',
     tags: ['JavaScript', 'TypeScript', 'React', 'Open Source', 'npm'],
-    thumbnail: '/images/projects/magic-grid/thumbnail.png',
+    thumbnail: '/images/home/magic-grid.webp',
     featured: false,
     year: '2024',
     links: {
@@ -368,8 +368,7 @@ export const projects: Project[] = [
     results:
       '3.1K+ GitHub stars and 246K+ npm downloads across the ecosystem. React port adopted by multiple projects. Active community with ongoing issue resolution and feature development.',
     images: [
-      '/images/projects/magic-grid/thumbnail.png',
-      '/images/projects/magic-grid/responsive.png',
+      '/images/projects/magic-grid/responsive.webp',
     ],
   },
   {

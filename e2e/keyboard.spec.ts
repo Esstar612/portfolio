@@ -162,7 +162,6 @@ test.describe('case studies', () => {
       await expect(page.getByText('Finished at 13.5 seconds')).toBeVisible();
       await expect(page.getByText('Everything read')).toBeVisible();
     });
-    });
   });
 });
 

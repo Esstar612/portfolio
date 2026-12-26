@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { ScanDemo } from '@/components/case-studies/scan-demo';
 import { BoardPicker } from '@/components/design/board-picker';
 import { BoardFigure } from '@/components/ui/shot';
 import { designBoards, mommysHeartBoards } from '@/data/design-boards';
@@ -26,7 +27,7 @@ export default function DesignPage() {
         Boards, and what they <em>turned into</em>
       </h1>
       <p className="lead" style={{ marginTop: 18, maxWidth: '92ch' }}>
-        AlgoDojo alone has 142 boards, many of them states people rarely see. Here are {designBoards.length}, each with
+        Tali has 216 boards and AlgoDojo has 142, many of them states people rarely see. Here are {designBoards.length}, each with
         the problem it solved, what changed on the way to a real person’s screen, and a link to the live app.
       </p>
       <p className="prose" style={{ marginTop: 14, maxWidth: '92ch' }}>
@@ -37,10 +38,24 @@ export default function DesignPage() {
 
       <BoardPicker boards={designBoards} />
 
+      <section className="sec" aria-labelledby="play-title">
+        <div className="stack" style={{ gap: 16, marginBottom: 36 }}>
+          <h2 id="play-title" className="d2">
+            Watch one <em>fix happen</em>
+          </h2>
+          <p className="lead prose">
+            About 11 people left while a Tali scan seemed stuck. Both screens below get the same scan at the same speed.
+          </p>
+        </div>
+        <div className="board" style={{ padding: '40px clamp(16px, 4vw, 56px)' }}>
+          <ScanDemo />
+        </div>
+      </section>
+
       <section className="sec" aria-labelledby="rules-title">
         <div className="stack" style={{ gap: 16, marginBottom: 32 }}>
           <h2 id="rules-title" className="d2">
-            Rules that keep Tali’s boards <em>in agreement</em>
+            Rules that keep 216 boards <em>in agreement</em>
           </h2>
           <p className="lead prose">
             Tali’s colours each have one job. If a colour already means something, a new screen has to use it that way.
@@ -95,8 +110,8 @@ export default function DesignPage() {
             Mommy’s Heart <em>case pages</em>
           </h2>
           <p className="lead prose">
-            At Mommy’s Heart Inc. I’m redesigning the case pages a nonprofit’s staff use. These are design boards for
-            that staff case system, made in Claude Design under my direction. They are designs, not shipped screens,
+            At Mommy’s Heart Inc. I’m building the case management system its staff use. These are design boards for
+            its case pages, made in Claude Design under my direction. They are designs, not shipped screens,
             and every name in them is fictional sample data.
           </p>
           <p>

@@ -18,6 +18,13 @@ export function MoreBuilt() {
           title="Mommy’s Heart"
           year="2026 to now"
           description="Building the case management system its staff use, from the design boards to the shipped screens."
+          image={{
+            src: '/images/design/mommys-heart-summary-review.webp',
+            alt: 'Board: a case summary marked pending professional review, each point tagged with the staff note it came from',
+            width: 800,
+            height: 690,
+          }}
+          imageSizes="(max-width: 980px) 100vw, 400px"
           links={[{ label: 'See the boards', href: '/design#mommys-heart', icon: 'external' }]}
         />
         <Card
@@ -37,7 +44,7 @@ export function MoreBuilt() {
           title="Magic Grid"
           href="/projects/magic-grid"
           year="2024"
-          description="Open source layout library with 3.1K stars and 246K downloads. I led its React port."
+          description="Open source layout library with 3.1K+ stars and 246K+ downloads. I help maintain it and led its React port."
           tags={['JavaScript', 'React', 'npm']}
           image={{ src: '/images/home/magic-grid.webp', alt: 'Blocks of different heights packed into a tidy grid', width: 1200, height: 675 }}
           imageSizes="(max-width: 980px) 100vw, 400px"
