@@ -54,7 +54,7 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
           <ArrowLeft className="h-3.5 w-3.5" /> All Projects
         </Link>
 
-        <p className="mb-3 text-[0.7rem] font-medium uppercase tracking-[0.1em] text-theme-accent">{project.year}</p>
+        <p className="mb-3 text-xs font-medium uppercase tracking-[0.1em] text-theme-accent">{project.year}</p>
         <h1 className="font-display text-3xl font-normal tracking-tight text-theme-fg md:text-4xl lg:text-5xl">{project.title}</h1>
         <p className="mt-4 max-w-2xl text-lg text-theme-fg-muted">{project.tagline}</p>
 
@@ -162,7 +162,7 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
                       />
                     </div>
                     <p className="text-sm leading-relaxed text-theme-fg-muted">{doc.description}</p>
-                    <p className="mt-3 text-[0.7rem] font-medium uppercase tracking-[0.1em] text-theme-fg-dim">
+                    <p className="mt-3 text-xs font-medium uppercase tracking-[0.1em] text-theme-fg-dim">
                       {doc.meta}
                     </p>
                   </a>

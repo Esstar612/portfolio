@@ -102,7 +102,7 @@ export function SplitExplorer() {
       <div className="mt-5 flex flex-wrap items-end gap-4">
         <label htmlFor={id} className="text-sm font-semibold text-theme-fg">
           Amount to share
-          <span className="mt-1.5 flex items-center gap-1 rounded-xl px-3 py-1.5 font-mono text-lg font-normal" style={{ border: '1px solid var(--color-border)' }}>
+          <span className="mt-1.5 flex items-center gap-1 rounded-xl px-3 py-1.5 font-mono text-lg font-normal focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-theme-accent" style={{ border: '1px solid var(--color-border)' }}>
             $
             <input
               id={id}
@@ -116,11 +116,11 @@ export function SplitExplorer() {
         <p className="max-w-sm text-xs leading-relaxed text-theme-fg-muted">{scenario.note}</p>
       </div>
 
-      <div className="mt-6 overflow-x-auto">
+      <div tabIndex={0} className="mt-6 overflow-x-auto">
         <table className="w-full min-w-[440px] text-left text-sm">
           <caption className="sr-only">Each person&rsquo;s share, rounded each on its own versus allocated by Tali</caption>
           <thead>
-            <tr className="text-[0.7rem] uppercase tracking-[0.08em] text-theme-fg-dim">
+            <tr className="text-xs uppercase tracking-[0.08em] text-theme-fg-dim">
               <th scope="col" className="pb-2 font-semibold">Person</th>
               <th scope="col" className="pb-2 font-semibold">Share of</th>
               <th scope="col" className="pb-2 text-right font-semibold">Round each</th>
@@ -143,7 +143,7 @@ export function SplitExplorer() {
               <td className="pt-3 text-xs font-semibold text-theme-fg" colSpan={2}>
                 Adds up to
               </td>
-              <td className="pt-3 text-right font-mono text-xs font-semibold" style={{ color: drift ? '#d9895b' : 'var(--color-fg)' }}>
+              <td className="pt-3 text-right font-mono text-xs font-semibold" style={{ color: drift ? 'var(--color-warn)' : 'var(--color-fg)' }}>
                 {usd(naiveSum)}
               </td>
               <td className="pt-3 text-right font-mono text-xs font-semibold text-theme-fg">{usd(exact.reduce((a, b) => a + b, 0))}</td>

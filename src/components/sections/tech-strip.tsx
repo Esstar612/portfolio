@@ -11,7 +11,7 @@ export function TechStrip() {
             'linear-gradient(to right, var(--color-accent) 0%, var(--color-border) 30%, transparent 100%)',
         }}
       />
-      <p className="mb-6 text-[0.7rem] font-medium uppercase tracking-[0.12em] text-theme-fg-dim">
+      <p className="mb-6 text-xs font-medium uppercase tracking-[0.12em] text-theme-fg-dim">
         Technologies I work with
       </p>
       <div className="flex flex-wrap justify-center gap-2.5">

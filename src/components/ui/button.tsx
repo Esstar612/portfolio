@@ -41,8 +41,8 @@ export function Button({
   disabled = false,
 }: ButtonProps) {
   const styles = cn(
-    'inline-flex items-center justify-center gap-2 rounded-full font-semibold font-body tracking-wide transition-all duration-300',
-    'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-theme-accent',
+    'inline-flex items-center justify-center gap-2 rounded-full font-semibold font-body tracking-wide transition duration-300',
+    'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-theme-accent',
     variantStyles[variant],
     sizeStyles[size],
     variant === 'secondary' && 'border-theme-border-hover',
@@ -51,8 +51,6 @@ export function Button({
   );
 
   if (href) {
-    // External targets bypass the router: some are other origins, and some are
-    // static files under /public that have no route for Next to prefetch.
     if (external) {
       return (
         <a href={href} target="_blank" rel="noopener noreferrer" className={styles}>
