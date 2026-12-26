@@ -196,7 +196,6 @@ export const designBoards: readonly DesignBoard[] = [
     name: 'The Ask box',
     project: 'the-newspaper',
     head: 'What changed',
-    extra: true,
     problem: 'You shouldn’t have to choose between searching and asking.',
     change:
       'Search and Ask became one combobox. As you type, an Ask row sits above the matching headlines, and the arrow keys move through both. Answers cite their sources, and each citation is checked against the articles retrieved.',
@@ -265,6 +264,7 @@ export const designBoards: readonly DesignBoard[] = [
     name: 'Pipeline',
     project: 'mommys-heart',
     head: 'The idea',
+    extra: true,
     problem: 'Show supervisors where people get stuck, and be fair about it.',
     change:
       'Every stage shows who moved on, who didn’t and how long it took. Referrals are counted apart, so sending someone to the right place never looks like losing them.',
