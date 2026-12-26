@@ -1,9 +1,5 @@
-import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowLeft, ArrowUpRight, Github, Smartphone } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { Tag } from '@/components/ui/tag';
-import { Section } from '@/components/ui/section';
+import { CaseHeader, CaseShell, Facts } from '@/components/case-studies/case-layout';
 import type { CustomProject } from '@/data/projects';
 
 const IMG = '/images/projects/favorite-places';
@@ -165,7 +161,7 @@ function Eyebrow({ n, children }: { n: string; children: React.ReactNode }) {
 }
 
 function Heading({ children }: { children: React.ReactNode }) {
-  return <h2 className="font-display text-2xl font-normal tracking-tight text-ink md:text-3xl">{children}</h2>;
+  return <h2 className="d2">{children}</h2>;
 }
 
 function Phone({ src, alt, priority }: { src: string; alt: string; priority?: boolean }) {
@@ -182,47 +178,31 @@ function Phone({ src, alt, priority }: { src: string; alt: string; priority?: bo
 const card = 'rounded-2xl p-5';
 const cardStyle = { border: '1px solid var(--line)', background: 'var(--surface)' };
 
+const toc = [
+  { id: 'the-problem', label: 'The problem' },
+  { id: 'what-i-built', label: 'What I built' },
+  { id: 'a-tour-of-the-app', label: 'A tour of the app' },
+  { id: 'architecture', label: 'Architecture' },
+  { id: 'how-the-agent-answers', label: 'How the agent answers' },
+  { id: 'evals-as-a-deploy-gate', label: 'Evals as a deploy gate' },
+  { id: 'iterating-with-evidence', label: 'Iterating with evidence' },
+  { id: 'decisions-and-tradeoffs', label: 'Decisions and tradeoffs' },
+  { id: 'what-broke', label: 'What broke' },
+  { id: 'results', label: 'Results' },
+];
+
 export function FavoritePlacesCaseStudy({ project }: { project: CustomProject }) {
   return (
-    <div>
-      <section className="mx-auto max-w-[1100px] px-6 pb-12 pt-28 md:pt-32 lg:px-8">
-        <Link
-          href="/projects"
-          className="mb-8 inline-flex items-center gap-1.5 text-sm text-ink2 transition-colors hover:text-act"
-        >
-          <ArrowLeft className="h-3.5 w-3.5" /> All Projects
-        </Link>
-
-        <p className="mb-3 text-xs font-medium uppercase tracking-[0.1em] text-act">{project.year}</p>
-        <h1 className="font-display text-3xl font-normal tracking-tight text-ink md:text-4xl lg:text-5xl">{project.title}</h1>
-        <p className="mt-4 max-w-2xl text-lg text-ink2">{project.tagline}</p>
-
-        <div className="mt-6 flex flex-wrap gap-2">
-          {project.tags.map((tag) => (
-            <Tag key={tag}>{tag}</Tag>
-          ))}
-        </div>
-
-        <div className="mt-8 flex flex-wrap gap-3">
-          {project.links.live && (
-            <Button href={project.links.live} external>
-              Try it as a guest <ArrowUpRight className="h-4 w-4" />
-            </Button>
-          )}
-          {project.links.androidDemo && (
-            <Button href={project.links.androidDemo} variant="secondary" external>
-              <Smartphone className="h-4 w-4" /> Android Demo
-            </Button>
-          )}
-          {project.links.github && (
-            <Button href={project.links.github} variant="secondary" external>
-              <Github className="h-4 w-4" /> View Source
-            </Button>
-          )}
-        </div>
-      </section>
-
-      <div className="mx-auto max-w-[1100px] px-6 lg:px-8">
+    <CaseShell
+      toc={toc}
+      header={
+        <>
+          <CaseHeader title={project.title} lead={project.tagline} actions={[...(project.links.live ? [{ label: 'Try it as a guest', href: project.links.live }] : []), ...(project.links.androidDemo ? [{ label: 'Android demo', href: project.links.androidDemo, secondary: true }] : []), ...(project.links.github ? [{ label: 'View source', href: project.links.github, secondary: true, icon: 'github' as const }] : [])]} note={undefined} />
+          <Facts items={facts} />
+        </>
+      }
+      hero={
+      <div>
         <div className="relative aspect-[16/9] overflow-hidden rounded-2xl" style={{ border: '1px solid var(--line)' }}>
           <Image src={project.thumbnail} alt="Favorite Places: the search answer, a planned outing and its tool calls" fill sizes="(max-width: 1100px) 100vw, 1100px" className="object-cover" priority />
         </div>
@@ -237,19 +217,12 @@ export function FavoritePlacesCaseStudy({ project }: { project: CustomProject })
           ))}
         </div>
       </div>
+      }
+    >
+      <div style={{ marginTop: 96 }}>
+        <div className="space-y-20">
 
-      <Section divider className="py-16 md:py-20">
-        <div className="mx-auto max-w-3xl space-y-20">
-          <dl className="grid gap-x-8 gap-y-5 sm:grid-cols-2">
-            {facts.map((f) => (
-              <div key={f.label}>
-                <dt className="text-xs font-semibold uppercase tracking-[0.1em] text-ink2">{f.label}</dt>
-                <dd className="mt-1 text-sm leading-relaxed text-ink2">{f.value}</dd>
-              </div>
-            ))}
-          </dl>
-
-          <div>
+          <div id="the-problem" className="case-part">
             <Eyebrow n="01">The problem</Eyebrow>
             <Heading>Remembering a place is easy. Deciding where to go is not.</Heading>
             <div className="mt-5 space-y-4 text-base leading-relaxed text-ink2">
@@ -262,7 +235,7 @@ export function FavoritePlacesCaseStudy({ project }: { project: CustomProject })
             </div>
           </div>
 
-          <div>
+          <div id="what-i-built" className="case-part">
             <Eyebrow n="02">What I built</Eyebrow>
             <Heading>Three pieces, each shipped to production</Heading>
             <div className="mt-6 grid gap-4 md:grid-cols-3">
@@ -276,10 +249,10 @@ export function FavoritePlacesCaseStudy({ project }: { project: CustomProject })
             </div>
           </div>
         </div>
-      </Section>
+      </div>
 
-      <section className="mx-auto max-w-[1100px] px-6 pb-16 lg:px-8">
-        <div className="mx-auto max-w-3xl">
+      <div style={{ marginTop: 96 }}>
+        <div id="a-tour-of-the-app" className="case-part mx-auto max-w-3xl">
           <Eyebrow n="03">A tour of the app</Eyebrow>
           <Heading>What a guest sees in the first two minutes</Heading>
         </div>
@@ -291,11 +264,11 @@ export function FavoritePlacesCaseStudy({ project }: { project: CustomProject })
             </figure>
           ))}
         </div>
-      </section>
+      </div>
 
-      <Section divider className="py-16 md:py-20">
-        <div className="mx-auto max-w-3xl space-y-20">
-          <div>
+      <div style={{ marginTop: 96 }}>
+        <div className="space-y-20">
+          <div id="architecture" className="case-part">
             <Eyebrow n="04">Architecture</Eyebrow>
             <Heading>One app, two services, one Firestore</Heading>
             <p className="mt-5 text-base leading-relaxed text-ink2">
@@ -326,7 +299,7 @@ export function FavoritePlacesCaseStudy({ project }: { project: CustomProject })
             </div>
           </div>
 
-          <div>
+          <div id="how-the-agent-answers" className="case-part">
             <Eyebrow n="05">How the agent answers</Eyebrow>
             <Heading>A graph with guardrails around the model</Heading>
             <ol className="mt-8 space-y-4">
@@ -347,7 +320,7 @@ export function FavoritePlacesCaseStudy({ project }: { project: CustomProject })
             </ol>
           </div>
 
-          <div>
+          <div id="evals-as-a-deploy-gate" className="case-part">
             <Eyebrow n="06">Evals as a deploy gate</Eyebrow>
             <Heading>No agent change ships without 192 scored runs</Heading>
             <p className="mt-5 text-base leading-relaxed text-ink2">
@@ -391,7 +364,7 @@ export function FavoritePlacesCaseStudy({ project }: { project: CustomProject })
             </p>
           </div>
 
-          <div>
+          <div id="iterating-with-evidence" className="case-part">
             <Eyebrow n="07">Iterating with evidence</Eyebrow>
             <Heading>Reading the runs before changing anything</Heading>
             <div className="mt-8 space-y-4">
@@ -404,7 +377,7 @@ export function FavoritePlacesCaseStudy({ project }: { project: CustomProject })
             </div>
           </div>
 
-          <div>
+          <div id="decisions-and-tradeoffs" className="case-part">
             <Eyebrow n="08">Decisions and tradeoffs</Eyebrow>
             <Heading>What I chose, and what I turned down</Heading>
             <div className="mt-8 grid gap-4 sm:grid-cols-2">
@@ -418,7 +391,7 @@ export function FavoritePlacesCaseStudy({ project }: { project: CustomProject })
             </div>
           </div>
 
-          <div>
+          <div id="what-broke" className="case-part">
             <Eyebrow n="09">What broke</Eyebrow>
             <Heading>Four failures, and what each one changed</Heading>
             <div className="mt-8 grid gap-4 sm:grid-cols-2">
@@ -431,7 +404,7 @@ export function FavoritePlacesCaseStudy({ project }: { project: CustomProject })
             </div>
           </div>
 
-          <div>
+          <div id="results" className="case-part">
             <Eyebrow n="10">Results</Eyebrow>
             <Heading>Live, measured, and cheaper than it started</Heading>
             <ul className="mt-6 space-y-3">
@@ -454,9 +427,9 @@ export function FavoritePlacesCaseStudy({ project }: { project: CustomProject })
             </p>
           </div>
         </div>
-      </Section>
+      </div>
 
-      <section className="mx-auto max-w-[1100px] px-6 pb-8 lg:px-8">
+      <div style={{ marginTop: 96 }}>
         <div className="mx-auto max-w-3xl">
           <h2 className="mb-6 text-xs font-semibold uppercase tracking-[0.1em] text-ink2">More screens</h2>
         </div>
@@ -472,15 +445,7 @@ export function FavoritePlacesCaseStudy({ project }: { project: CustomProject })
             </div>
           ))}
         </div>
-      </section>
-
-      <Section className="pb-20 pt-12">
-        <div className="text-center">
-          <Button href="/projects" variant="secondary">
-            <ArrowLeft className="h-4 w-4" /> Back to All Projects
-          </Button>
-        </div>
-      </Section>
-    </div>
+      </div>
+    </CaseShell>
   );
 }

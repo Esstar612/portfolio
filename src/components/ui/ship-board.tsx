@@ -30,8 +30,8 @@ function Shots({ shots, prefix, priority }: { shots: readonly ShotSpec[]; prefix
           alt={prefix + shot.alt}
           phone={shot.phone ?? duo}
           priority={priority}
-          sizes={duo ? '(max-width: 980px) 42vw, 270px' : '(max-width: 980px) 100vw, 700px'}
-          style={duo ? { width: '46%', maxWidth: 270 } : { width: '100%' }}
+          sizes={duo ? '(max-width: 980px) 42vw, 270px' : shot.phone ? '(max-width: 980px) 80vw, 300px' : '(max-width: 980px) 100vw, 700px'}
+          style={duo ? { width: '46%', maxWidth: 270 } : shot.phone ? { width: '100%', maxWidth: 300 } : { width: '100%' }}
         />
       ))}
     </>

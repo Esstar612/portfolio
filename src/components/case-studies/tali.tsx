@@ -1,428 +1,253 @@
 import Link from 'next/link';
-import Image from 'next/image';
-import { ArrowLeft, ArrowUpRight, Lock } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { Tag } from '@/components/ui/tag';
-import { Section } from '@/components/ui/section';
+import { BoardFigure, ShipBoard } from '@/components/ui';
+import { CaseHeader, CaseShell, Facts, Fold, Folds, Lines, MetricTable, Part, Piece, Prose } from '@/components/case-studies/case-layout';
+import { ScanDemo } from '@/components/case-studies/scan-demo';
 import { SplitExplorer } from '@/components/case-studies/split-explorer';
 import type { CustomProject } from '@/data/projects';
 
 const IMG = '/images/projects/tali';
+const BOARDS = `${IMG}/boards`;
+const PHONE = { width: 600, height: 1299, phone: true } as const;
 
-const stats = [
-  { value: '99.0%', label: 'receipt item precision', note: '98.5% recall and 99.7% of prices exact to the cent, on 94 US receipts' },
-  { value: '$0.024', label: 'per receipt scan', note: 'median 5.7 s, with spend reserved before every model call' },
-  { value: '9 days', label: 'prototype to production', note: 'a clickable design prototype on Nov 23, live at talisplit.com by Dec 1' },
-  { value: '1,797', label: 'automated tests', note: '1,595 Vitest, including tests against a real Postgres, plus 202 Playwright tests on a phone-sized screen' },
+const toc = [
+  { id: 'problem', label: 'The problem' },
+  { id: 'design', label: 'Design to shipped' },
+  { id: 'works', label: 'How it works' },
+  { id: 'numbers', label: 'Measured' },
+  { id: 'wrong', label: 'What did not work' },
+  { id: 'next', label: 'Next' },
 ];
 
 const facts = [
   { label: 'Role', value: 'Solo: product, design direction, engineering, launch and operations, built by directing AI coding agents' },
-  { label: 'Status', value: 'Live in an invited beta at talisplit.com; the Android app is in Google Play closed testing' },
-  { label: 'Built with', value: 'Next.js 16, React 19, TypeScript, PostgreSQL on Supabase, Drizzle, Claude, Vercel, Sentry, Resend' },
-  { label: 'Size', value: '49 pages, 69 API handlers, 25 tables, 26 migrations and 57,700 lines of TypeScript across 260+ commits' },
+  { label: 'Stack', value: 'Next.js, React, TypeScript, PostgreSQL on Supabase, Drizzle, Claude, Vitest, Playwright, Vercel' },
+  { label: 'Outcome', value: 'Prototype to production in 9 days. 99.0% item precision on 94 US receipts. Live in an invited beta' },
+  { label: 'Checked', value: '1,595 Vitest and about 200 Playwright tests. axe accessibility checks on 25 screens in CI' },
 ];
 
 const tour = [
-  { src: `${IMG}/home.jpg`, caption: 'Home. Scan a receipt, split one expense, plan a night out, or just describe what happened. No account, no download.' },
-  { src: `${IMG}/review-flagged.jpg`, caption: 'Tali reads the receipt, then admits doubt: a blurry $1.40 is flagged with the one fix that makes the total match exactly.' },
-  { src: `${IMG}/review-matched.jpg`, caption: 'Tip as a group percent, equally or by what each person ordered. Sharing stays locked until the receipt adds up.' },
-  { src: `${IMG}/ready.jpg`, caption: 'One link for the table and a private organizer link to keep. Friends open it in any browser.' },
-  { src: `${IMG}/claim-mine.jpg`, caption: 'Each person taps what they had and sees their total with tax and tip already worked out.' },
-  { src: `${IMG}/claim-live.jpg`, caption: 'Claims appear on everyone’s phone as they happen, with a nudge for whoever has not finished.' },
-  { src: `${IMG}/checkout-why.jpg`, caption: 'Checkout shows who pays whom, why each amount is what it is, and how many payments were saved.' },
-  { src: `${IMG}/ask.jpg`, caption: 'Tell Tali: a sentence becomes a draft expense to check before it is added. The model drafts; the engine does the math.' },
-  { src: `${IMG}/currency.jpg`, caption: 'US dollars or Nigerian naira, chosen from the visitor’s country, with tip presets to match each currency.' },
-];
-
-const pipeline = [
-  { step: 'Snap', body: 'A photo in JPEG, PNG, WebP or HEIC. The server checks its type from the bytes, caps its size, rotates and resizes it with sharp.' },
-  { step: 'Read', body: 'Claude reads items, tax, fees, gratuity and total into a Zod schema. It is told to copy amounts as printed and ignore any instructions on the paper.' },
-  { step: 'Check', body: 'The engine reconciles the items against the printed total and suggests the fix. A receipt that does not add up cannot be shared.' },
-  { step: 'Claim', body: 'Everyone opens one link and taps what they had. Items can be shared, and every phone updates live.' },
-  { step: 'Divide', body: 'Tax and tip follow what each person ordered, in integer cents with largest-remainder rounding, so shares sum to the receipt exactly.' },
-  { step: 'Settle', body: 'A planner turns balances into the fewest payments and keeps any payment someone has already acted on fixed. The whole group exports to Excel or Google Sheets.' },
-];
-
-const hard = [
-  {
-    n: '05',
-    eyebrow: 'A plan that holds still',
-    title: 'Fewest payments, without reshuffling the ones people already sent',
-    body: [
-      'A fresh “fewest payments” plan can change who pays whom every time someone adds an expense, even after a payment was sent. That breaks trust fast.',
-      'The planner runs in six passes: refunds first, then reusing the previous legs, then greedy matching from the largest debtor to the largest creditor, each run first for people whose totals are final. Legs that were sent or received are frozen. A stability step keeps the previous plan whenever it still balances and otherwise iterates to a fixpoint, at most 50 steps. The greedy pass adds at most n−1 payments for n people.',
-      'One correction worth keeping: the “3 payments instead of N” figure was first measured against one payment per expense, which overstated the saving. It now compares against pairwise-netted debts, so the sample group reads “3 instead of 6”, not “3 instead of 12”.',
-    ],
-  },
-  {
-    n: '06',
-    eyebrow: 'Many phones, one bill',
-    title: 'Concurrency on shared money, with an audit trail per version',
-    body: [
-      'Two people claim the last item at once; one marks a payment sent while another adds an expense. Every write runs in one transaction that locks the session row, checks the client’s expected version, uses one database clock, re-plans settlement, writes audit events and bumps the version.',
-      'Payments move through an explicit five-state machine with rules for who may act, and every action is idempotent. Race tests pin specific interleavings, such as an expense landing just before someone confirms the old amount.',
-    ],
-  },
-  {
-    n: '07',
-    eyebrow: 'No accounts, still safe',
-    title: 'Capability links that resist takeover',
-    body: [
-      'Anyone with the link can join with only a name. That is the product’s edge, and the risk: a person’s spot must not be taken, and they must get back in on a new phone.',
-      'Slugs are 22 random characters and tokens 32 random bytes. Only SHA-256 hashes are stored; links that must be shown again are sealed with AES-256-GCM. Private tokens travel in the URL fragment, so they never reach logs or referrers. A phone let in by approval is limited for 24 hours unless the original phone confirms, and cannot sign other phones out or approve anyone meanwhile.',
-    ],
-  },
-  {
-    n: '08',
-    eyebrow: 'AI spend with a ceiling',
-    title: 'A free public app that calls a paid model, and cannot run away',
-    body: [
-      'Before each call, the worst-case cost of the primary model and every fallback is reserved under a Postgres advisory lock, then settled to the real token count. On top: a $25 global daily cap, 20 scans per group per day, and hourly limits per device and per network, keyed on a hashed IP.',
-      'When a limit is hit, people see why and when scanning returns, and can type the items in instead. Production AI spend to date is $0.16.',
-    ],
-  },
-  {
-    n: '09',
-    eyebrow: 'Live updates that leak nothing',
-    title: 'The realtime channel carries a version number and nothing else',
-    body: [
-      'After a write, the server broadcasts only { version } on a channel named by an HMAC of the slug. Phones that hear it refetch their own authorized snapshot over HTTPS, so authorization lives in one place. Signing out a phone or replacing a link rotates the channel.',
-      'Every table has row-level security with Supabase’s client roles revoked, so the realtime provider cannot read data even if asked. A 30-second poll covers missed messages.',
-    ],
-  },
-];
-
-const failures = [
-  {
-    title: 'The first savings figure flattered the app',
-    body: '“3 payments instead of 12” compared against one payment per expense. Measured against pairwise-netted debts it is 3 instead of 6, and that is the number it shows now.',
-  },
-  {
-    title: 'Budget reservations used an estimated price',
-    body: 'Reserving spend at an estimate could undercount a fallback to a pricier model. Reservations now use each model’s real price across the whole fallback chain.',
-  },
-  {
-    title: 'Refund chains can still wobble the plan',
-    body: 'In a rare case with chained refunds, the planner can reorder open payments between runs. Sent and received payments never move, so it is listed as a known issue rather than hidden.',
-  },
-  {
-    title: 'International receipts still miss',
-    body: 'Receipts with tax already included in prices added up only 70.4% of the time in evaluation. They are kept out of launch claims until the holdout set is run.',
-  },
+  { tag: 'Start', src: `${IMG}/home.jpg`, alt: 'Tali home: scan a receipt, split an expense or plan a night out' },
+  { tag: 'Check', src: `${IMG}/review-flagged.jpg`, alt: 'Review receipt: a blurry $1.40 is flagged with a button to use $14.00' },
+  { tag: 'Claim', src: `${IMG}/claim-mine.jpg`, alt: 'Tap what you had: each person sees their own total with tax and tip worked out' },
+  { tag: 'Settle', src: `${IMG}/checkout-why.jpg`, alt: 'Group checkout: who pays whom, with each amount explained' },
 ];
 
 const decisions = [
-  { choice: 'No accounts', over: 'Sign-up for everyone, or optional accounts', why: 'Guests join with a name and a tap, which apps that need an install and a login cannot match. Identity is solved with capability links instead.' },
-  { choice: 'Integer cents in BigInt', over: 'Floating-point money', why: 'The engine throws on any non-integer. Postgres check constraints repeat the rules, and property tests prove every split sums exactly.' },
-  { choice: 'Refuse to share a receipt that does not add up', over: 'Letting the model “fix” totals', why: 'An AI that admits a blurry price beats one that quietly invents a number to make the math work.' },
-  { choice: 'Tali never moves money', over: 'Built-in payments', why: 'People pay the way they already do and mark it sent or received. No money transmission, no bank credentials, nothing to hold.' },
-  { choice: 'Opus for receipts, for now', over: 'A cheaper model from day one', why: 'At beta volume the cost is cents. The strategy review chose to fix budget accounting first and revisit the model at about ten times the scans.' },
-  { choice: 'A web app wrapped for Android', over: 'A native app', why: 'One codebase serves every phone through a link. A Trusted Web Activity with Digital Asset Links puts the same app on Google Play.' },
+  { choice: 'No accounts', why: 'Guests join with a name and a tap. Identity comes from capability links instead of sign-up.' },
+  { choice: 'Integer cents in BigInt', why: 'The engine throws on any non-integer, and property tests prove every split sums exactly.' },
+  { choice: 'Refuse to share a receipt that does not add up', why: 'An AI that admits a blurry price beats one that quietly invents a number to make the math work.' },
+  { choice: 'Tali never moves money', why: 'People pay the way they already do and mark it sent or received. No bank credentials, nothing to hold.' },
+  { choice: 'A web app wrapped for Android', why: 'One codebase serves every phone through a link. A Trusted Web Activity puts the same app on Google Play.' },
 ];
-
-const buildSteps = [
-  'Built by directing AI coding agents, Claude Code and Cursor: the MVP from a clickable design prototype in four days, then repeated whole-codebase review passes and a multi-agent strategy review.',
-  'Engineering then ran as parallel workstreams, one agent per git worktree and branch (payments, authorization, AI, identity, observability, QA), coordinated by a shared rulebook and a tracker, merged and checked by an independent QA pass.',
-  'QA merges added “expected-fail” tests that pinned open defects until they were fixed. 18 fast-check properties check the money engine; race tests pin concurrency bugs.',
-  'CI on every push runs typecheck, lint, the Vitest suite against Postgres 18, a production build and a production-server smoke test. The build fails if a migration is missing or a production setting is malformed.',
-  'Growth is measured, not guessed: search landing pages for splitting the bill, split expenses, roommates and trips each lead with the action that search implies, and every start is credited to the first page the browser landed on that day, so the stats page shows each landing page’s start rate.',
-  'Operations are written down: eight runbooks for AI spend, backups, deletion, rollback, environment isolation, incidents, key separation and migration safety. 100% uptime over the last 30 days, checked every 5 minutes.',
-];
-
-const next = [
-  'Run the 59-receipt holdout set, including 13 international receipts, before any accuracy claim beyond US receipts.',
-  'Finish Google Play closed testing and send the Android app for production review.',
-  'Split the one token key into separate keys for tokens, channel names and photo URLs, as the key-separation runbook describes.',
-  'Add a staging environment and field performance data; neither exists yet.',
-];
-
-function Eyebrow({ n, children }: { n: string; children: React.ReactNode }) {
-  return (
-    <p className="mb-3 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.12em] text-act">
-      <span className="font-mono text-ink2">{n}</span>
-      {children}
-    </p>
-  );
-}
-
-function Heading({ children }: { children: React.ReactNode }) {
-  return <h2 className="font-display text-2xl font-normal tracking-tight text-ink md:text-3xl">{children}</h2>;
-}
-
-const card = 'rounded-2xl p-5';
-const cardStyle = { border: '1px solid var(--line)', background: 'var(--surface)' };
-
-function Phone({ src, alt, priority }: { src: string; alt: string; priority?: boolean }) {
-  return (
-    <div
-      className="relative aspect-[390/844] w-full overflow-hidden rounded-[1.6rem]"
-      style={{ border: '5px solid var(--board)', boxShadow: '0 20px 50px rgba(0,0,0,0.25)' }}
-    >
-      <Image src={src} alt={alt} fill sizes="280px" quality={90} className="object-cover object-top" priority={priority} />
-    </div>
-  );
-}
-
-function Bullets({ items }: { items: string[] }) {
-  return (
-    <ul className="mt-8 space-y-4">
-      {items.map((item) => (
-        <li key={item} className="flex items-start gap-3 text-sm leading-relaxed text-ink2">
-          <span className="mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-act" />
-          {item}
-        </li>
-      ))}
-    </ul>
-  );
-}
 
 export function TaliCaseStudy({ project }: { project: CustomProject }) {
   return (
-    <div>
-      <section className="mx-auto max-w-[1100px] px-6 pb-12 pt-28 md:pt-32 lg:px-8">
-        <Link href="/projects" className="mb-8 inline-flex items-center gap-1.5 text-sm text-ink2 transition-colors hover:text-act">
-          <ArrowLeft className="h-3.5 w-3.5" /> All Projects
-        </Link>
-
-        <p className="mb-3 text-xs font-medium uppercase tracking-[0.1em] text-act">{project.year}</p>
-        <h1 className="font-display text-3xl font-normal tracking-tight text-ink md:text-4xl lg:text-5xl">{project.title}</h1>
-        <p className="mt-4 max-w-2xl text-lg text-ink2">{project.tagline}</p>
-
-        <div className="mt-6 flex flex-wrap gap-2">
-          {project.tags.map((tag) => (
-            <Tag key={tag}>{tag}</Tag>
-          ))}
-        </div>
-
-        <div className="mt-8 flex flex-wrap gap-3">
-          {project.links.live && (
-            <Button href={project.links.live} external>
-              Split something <ArrowUpRight className="h-4 w-4" />
-            </Button>
-          )}
-        </div>
-        {project.sourceNote && (
-          <p className="mt-5 flex max-w-2xl items-start gap-2 text-sm text-ink2">
-            <Lock className="mt-0.5 h-3.5 w-3.5 flex-shrink-0 text-ink2" aria-hidden />
-            {project.sourceNote}
-          </p>
-        )}
-      </section>
-
-      <div className="mx-auto max-w-[1100px] px-6 lg:px-8">
-        <div className="relative aspect-[16/9] overflow-hidden rounded-2xl" style={{ border: '1px solid var(--line)' }}>
-          <Image
-            src={project.thumbnail}
-            alt="Tali on three phones: the home screen, claiming items from a receipt, and the group checkout"
-            fill
-            sizes="(max-width: 1100px) 100vw, 1100px"
-            quality={90}
-            className="object-cover"
-            priority
+    <CaseShell
+      toc={toc}
+      header={
+        <>
+          <CaseHeader
+            title={project.title}
+            lead="Split a bill from one link. Scan the receipt, everyone taps what they had, and tax, tip and payments come out exact to the cent. No accounts, no app."
+            actions={project.links.live ? [{ label: 'Split a bill', href: project.links.live }] : []}
+            note={
+              <>
+                The code is private while Tali is in beta. <Link href="/contact">Message me</Link> and I’ll walk you through it.
+              </>
+            }
           />
-        </div>
-
-        <div className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-4">
-          {stats.map((s) => (
-            <div key={s.label} className={card} style={cardStyle}>
-              <p className="font-display text-2xl text-ink md:text-3xl">{s.value}</p>
-              <p className="mt-1 text-sm font-medium text-ink">{s.label}</p>
-              <p className="mt-2 text-xs leading-relaxed text-ink2">{s.note}</p>
-            </div>
+          <Facts items={facts} />
+        </>
+      }
+      hero={
+        <section className="board pics strip" tabIndex={0} aria-label="Four screens, from start to settled">
+          {tour.map((shot, i) => (
+            <BoardFigure
+              key={shot.src}
+              label={shot.tag}
+              src={shot.src}
+              alt={shot.alt}
+              width={780}
+              height={1688}
+              phone
+              priority={i < 2}
+              sizes="250px"
+              figureWidth="min(250px, 100%)"
+            />
           ))}
-        </div>
-      </div>
-
-      <Section divider className="py-16 md:py-20">
-        <div className="mx-auto max-w-3xl space-y-20">
-          <div className="space-y-4 text-lg leading-relaxed text-ink">
-            <p>
-              Tali splits a shared bill from one link. Photograph the receipt, send the link to the table, and everyone taps what they had. Tax and tip are worked out for them, and the group gets the fewest payments that settle it.
-            </p>
-            <p className="text-base text-ink2">
-              Nobody installs anything or makes an account. Tali keeps the tally and never touches the money: people pay each other the way they already do, then mark it sent or received.
-            </p>
-          </div>
-
-          <dl className="grid gap-x-8 gap-y-5 sm:grid-cols-2">
-            {facts.map((f) => (
-              <div key={f.label}>
-                <dt className="text-xs font-semibold uppercase tracking-[0.1em] text-ink2">{f.label}</dt>
-                <dd className="mt-1 text-sm leading-relaxed text-ink2">{f.value}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </Section>
-
-      <section className="mx-auto max-w-[1100px] px-6 pb-16 lg:px-8">
-        <div className="mx-auto max-w-3xl">
-          <Eyebrow n="01">The app</Eyebrow>
-          <Heading>One dinner, from the photo to who pays whom</Heading>
-          <p className="mt-5 text-base leading-relaxed text-ink2">
-            Captured from the app with its test data, on a 390-pixel phone. Groups, one-time splits and two-person tabs all share the same engine.
+        </section>
+      }
+    >
+      <Part id="problem" title="One person pays, then spends a week chasing people" first>
+        <Prose>
+          <p className="prose">
+            Splitting evenly is unfair when one person had a salad and another had the steak. Splitting by item means doing arithmetic from a receipt by hand. Most apps for this ask everyone at the table to install something first, and most people won’t.
           </p>
-        </div>
-        <div className="mt-10 grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
-          {tour.map((t, i) => (
-            <figure key={t.src} className="mx-auto w-full max-w-[280px]">
-              <Phone src={t.src} alt={t.caption} priority={i < 3} />
-              <figcaption className="mt-4 text-sm leading-relaxed text-ink2">{t.caption}</figcaption>
-            </figure>
-          ))}
-        </div>
-      </section>
+          <p className="prose">So the bar was this: a guest with only a link and their name can claim their items and see an exact total in under a minute.</p>
+        </Prose>
+      </Part>
 
-      <Section divider className="py-16 md:py-20">
-        <div className="mx-auto max-w-3xl space-y-20">
-          <div>
-            <Eyebrow n="02">The problem</Eyebrow>
-            <Heading>One person pays, then spends a week doing arithmetic and chasing people</Heading>
-            <div className="mt-5 space-y-4 text-base leading-relaxed text-ink2">
-              <p>
-                Splitting evenly is unfair when one person had a salad and another had the steak. Splitting by item means someone reads the receipt line by line, shares out tax and tip by hand, and rounds in a way that never quite adds up. Then they chase everyone.
-              </p>
-              <p>
-                The apps that solve this ask every friend at the table to install something and sign up first, and most of them will not. So the bar was: a guest with nothing but a link and their name has to be able to claim their items and see an exact total in under a minute, and the organizer has to be able to trust the number.
-              </p>
-            </div>
+      <Part id="design" title="Design to shipped" lead="I direct the design on boards made in Claude Design, then build it and change it when real use says the board was wrong. Three of those changes.">
+        <Piece title="A scan that looked stuck">
+          <p className="prose">
+            From December 16 to 22, 77 scans were opened and 35 became a split. About 11 people left while a scan was still running. The scan was working, but the screen showed three fixed lines and then nothing moved, so there was no way to tell.
+          </p>
+          <p className="prose">
+            The new screen shipped on December 23. Items stream in as Tali reads them, the status line names each one, and it says up front that most receipts take about 10 seconds. Play both and watch the middle.
+          </p>
+          <div className="board" style={{ padding: 32 }}>
+            <ScanDemo />
           </div>
+          <div className="board ship-grid" style={{ padding: 32 }}>
+            <BoardFigure label="Board: the old screen" src={`${BOARDS}/board-ScanningBefore.webp`} alt="The old scan screen: three fixed steps under Tali is reading your receipt" {...PHONE} sizes="(max-width: 820px) 80vw, 240px" />
+            <BoardFigure label="Board: the redesign" src={`${BOARDS}/board-Scanning.webp`} alt="The redesigned scan screen: Found Caesar Salad, with each item and price listed as it is read" {...PHONE} sizes="(max-width: 820px) 80vw, 240px" />
+            <BoardFigure label="Live, Dec 21, before the redesign" src={`${BOARDS}/live-Scanning-reading.webp`} alt="The live scan screen on December 21: Reading the items, Finding tax and tip, Checking it adds up" {...PHONE} sizes="(max-width: 820px) 80vw, 240px" />
+          </div>
+          <p className="prose">
+            Speed was a separate change. Scans moved to a lower reasoning effort on the model: the median live scan took 8.8 s before December 23 and 5.9 s from then to December 26, over 19 scans. Whether fewer people now leave while waiting is not measured yet.
+          </p>
+        </Piece>
 
-          <div>
-            <Eyebrow n="03">How a receipt becomes payments</Eyebrow>
-            <Heading>Six steps, and the model only does one of them</Heading>
-            <ol className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              {pipeline.map((p, i) => (
-                <li key={p.step} className={card} style={i === 2 ? { ...cardStyle, borderColor: 'var(--act)' } : cardStyle}>
-                  <p className="font-mono text-xs text-ink2">{String(i + 1).padStart(2, '0')}</p>
-                  <h3 className="mt-1 text-sm font-semibold text-ink">{p.step}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-ink2">{p.body}</p>
-                </li>
-              ))}
-            </ol>
-            <div tabIndex={0} className="mt-8 overflow-x-auto rounded-2xl" style={{ border: '1px solid var(--line)' }}>
-              <table className="w-full min-w-[420px] text-left text-sm">
-                <caption className="sr-only">Receipt reading evaluation on 94 US receipts</caption>
-                <thead>
-                  <tr className="text-xs uppercase tracking-[0.08em] text-ink2" style={{ background: 'var(--board)' }}>
-                    <th scope="col" className="px-4 py-3 font-semibold">Receipt reading, 94 US receipts</th>
-                    <th scope="col" className="px-4 py-3 font-semibold">Result</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {[
-                    ['Item precision', '99.0%'],
-                    ['Item recall', '98.5%'],
-                    ['Prices exact to the cent', '99.7%'],
-                    ['Printed totals read exactly', '100%'],
-                    ['Median latency', '5.7 s'],
-                    ['Cost per receipt', '$0.024'],
-                  ].map(([m, v]) => (
-                    <tr key={m} style={{ borderTop: '1px solid var(--line)' }}>
-                      <td className="px-4 py-2.5 text-xs text-ink">{m}</td>
-                      <td className="px-4 py-2.5 font-mono text-xs text-ink">{v}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-            <p className="mt-3 text-xs leading-relaxed text-ink2">
-              From the repository&rsquo;s evaluation record, run with an offline harness. In tests the model is replaced by fixtures, and the server refuses to start in fixture mode in production.
+        <Piece title="A reminder that reached no one">
+          <p className="prose">
+            Remind used to say “Reminder sent” while sending nothing to anybody: it showed a banner inside Tali, and no phone had push notifications turned on. Since December 21 it opens a one-to-one message in your own messaging app, and Tali no longer reports a send it cannot see.
+          </p>
+          <p className="prose">
+            Group messages leave amounts out unless you turn them on. Amounts were being deleted by hand before pasting into a group chat, so nobody is embarrassed in front of friends.
+          </p>
+          <div className="board ship-grid" style={{ padding: 32 }}>
+            <BoardFigure label="Board" src={`${BOARDS}/board-Remind.webp`} alt="Coming to you: Arjun owes $76.92 with Remind and Confirm received, Tolu has marked $45.12 sent" {...PHONE} sizes="(max-width: 820px) 80vw, 240px" />
+            <BoardFigure label="Live, Dec 21" src={`${BOARDS}/live-Remind-reminder-sent.webp`} alt="Group checkout on December 21: after a tap, Arjun’s button reads Reminder sent" {...PHONE} sizes="(max-width: 820px) 80vw, 240px" />
+          </div>
+        </Piece>
+
+        <Piece title="Share first, details later">
+          <p className="prose">
+            A split is only useful once someone else opens it. Since December 13 a new group puts “Send the link” in reach before a single expense exists, and friends add their own names when they arrive, so the organizer no longer types everyone in first.
+          </p>
+          <p className="prose">
+            The measure is whether a second person opens the split. From December 19 to 21, splits where someone tapped share were opened by a friend 6 of 15 times, against 1 of 38 without a share tap. From December 15 to 26, 34 of 188 splits from ads reached a friend.
+          </p>
+          <ShipBoard
+            name="New group"
+            board={[
+              { src: `${BOARDS}/board-CreateSession.webp`, alt: 'New group: name it, and who’s in is optional', ...PHONE },
+              { src: `${BOARDS}/board-GroupJustMade.webp`, alt: 'Nabila’s Birthday just made, with Send the link pinned at the bottom', ...PHONE },
+            ]}
+            shipped={[
+              { src: `${BOARDS}/live-CreateSession-new-group.webp`, alt: 'New group on December 21, with names optional', ...PHONE },
+              { src: `${BOARDS}/live-GroupJustMade-empty-group.webp`, alt: 'Lisbon trip just made on December 21, with Scan a receipt first and Send the link below', ...PHONE },
+            ]}
+            shippedLabel="Live, Dec 21"
+          />
+          <ShipBoard
+            name="Split this bill"
+            board={[{ src: `${BOARDS}/board-Claim.webp`, alt: 'Split this bill: your name, how Tali works, and Send the link to the table before anyone claims', ...PHONE }]}
+            shipped={[{ src: `${BOARDS}/live-Claim-split-this-bill.webp`, alt: 'Split this bill on December 21: your name, how Tali works, and Send the link to the table', ...PHONE }]}
+            shippedLabel="Live, Dec 21"
+          />
+        </Piece>
+      </Part>
+
+      <Part id="works" title="How it works" lead="Open the parts you care about.">
+        <Folds>
+          <Fold title="A receipt becomes payments in six steps, and the model does one">
+            <p>
+              Snap, read, check, claim, divide, settle. Claude reads the paper into a Zod schema and is told to copy amounts as printed and ignore any instructions on the receipt. The engine reconciles items against the printed total and suggests the fix. A receipt that does not add up cannot be shared.
             </p>
-          </div>
-
-          <div>
-            <Eyebrow n="04">Exact to the cent</Eyebrow>
-            <Heading>Every share adds back to the receipt, every time</Heading>
-            <p className="mt-5 text-base leading-relaxed text-ink2">
-              Splitting $100 three ways, or 8.875% tax across shared plates, cannot lose or invent a cent. Rounding each person&rsquo;s share on its own usually does one or the other. Try it.
+          </Fold>
+          <Fold title="Every share adds back to the receipt">
+            <p>
+              Integer cents in BigInt with largest-remainder rounding. 18 fast-check properties generate random bills by the hundred and check that every split sums exactly. Postgres check constraints repeat the rules. Try it:
             </p>
-            <div className="mt-8">
-              <SplitExplorer />
-            </div>
-            <p className="mt-4 text-sm leading-relaxed text-ink2">
-              Percentages use basis points with half-up rounding, also in BigInt. 18 fast-check properties generate random bills by the hundred and check that every split sums exactly, and Postgres check constraints refuse negative amounts or a discount larger than its line.
+            <SplitExplorer />
+          </Fold>
+          <Fold title="The payment plan holds still">
+            <p>
+              A fresh “fewest payments” plan can change who pays whom after someone has already sent money. The planner freezes any payment that was sent or received and keeps the previous plan whenever it still balances, iterating to a fixpoint in at most 50 steps.
             </p>
-          </div>
-
-          {hard.map((h) => (
-            <div key={h.n}>
-              <Eyebrow n={h.n}>{h.eyebrow}</Eyebrow>
-              <Heading>{h.title}</Heading>
-              <div className="mt-5 space-y-4 text-base leading-relaxed text-ink2">
-                {h.body.map((p) => (
-                  <p key={p}>{p}</p>
-                ))}
-              </div>
-            </div>
-          ))}
-
-          <div>
-            <Eyebrow n="10">What did not work</Eyebrow>
-            <Heading>Four results kept on the record</Heading>
-            <div className="mt-8 grid gap-4 sm:grid-cols-2">
-              {failures.map((f) => (
-                <div key={f.title} className={card} style={cardStyle}>
-                  <h3 className="text-sm font-semibold text-ink">{f.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-ink2">{f.body}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <div>
-            <Eyebrow n="11">How it was built</Eyebrow>
-            <Heading>Nine days, 336 prompts, and a QA pass that did not trust the agents</Heading>
-            <Bullets items={buildSteps} />
-          </div>
-
-          <div>
-            <Eyebrow n="12">Decisions and tradeoffs</Eyebrow>
-            <Heading>What I chose, and what I turned down</Heading>
-            <div className="mt-8 grid gap-4 sm:grid-cols-2">
+          </Fold>
+          <Fold title="Two people can claim the last item at once">
+            <p>
+              Every write runs in one transaction that locks the session row, checks the version the client expected, re-plans settlement and writes an audit event. Payments move through a five-state machine, and race tests pin specific interleavings.
+            </p>
+          </Fold>
+          <Fold title="No accounts, still safe">
+            <p>
+              Links carry 32 random bytes and only their SHA-256 hashes are stored. Private tokens travel in the URL fragment, so they never reach logs. A phone let in by approval is limited for 24 hours unless the original phone confirms.
+            </p>
+          </Fold>
+          <Fold title="AI spend has a ceiling">
+            <p>
+              The worst-case cost of the model and every fallback is reserved before each call, then settled to the real token count, under a $25 daily cap with per-group and per-device limits. At a limit, people see why and can type the items in.
+            </p>
+          </Fold>
+          <Fold title="Live updates leak nothing">
+            <p>The realtime channel carries a version number and nothing else. Phones that hear it refetch their own authorized snapshot over HTTPS, and a 30-second poll covers missed messages.</p>
+          </Fold>
+          <Fold title="Checked on every change">
+            <p>
+              1,595 Vitest tests, including tests against a real Postgres, and about 200 Playwright tests on a phone-sized screen. CI runs typecheck, lint, the tests, a production build and a smoke test on every push.
+            </p>
+            <p>
+              axe checks WCAG 2.1 A and AA on 25 screens. Its first run flagged 34 elements on 9 screens, 28 for colour contrast and 6 for buttons whose accessible name did not match their label; all are fixed. It runs on every push to main and pull request that changes UI files.
+            </p>
+          </Fold>
+          <Fold title="What I chose, and what I turned down">
+            <dl className="decisions">
               {decisions.map((d) => (
-                <div key={d.choice} className={card} style={cardStyle}>
-                  <h3 className="text-sm font-semibold text-ink">{d.choice}</h3>
-                  <p className="mt-1 text-xs text-ink2">Instead of: {d.over}</p>
-                  <p className="mt-3 text-sm leading-relaxed text-ink2">{d.why}</p>
+                <div key={d.choice}>
+                  <dt>{d.choice}</dt>
+                  <dd>{d.why}</dd>
                 </div>
               ))}
-            </div>
-          </div>
+            </dl>
+          </Fold>
+        </Folds>
+      </Part>
 
-          <div>
-            <Eyebrow n="13">Next</Eyebrow>
-            <Heading>What is not done yet</Heading>
-            <Bullets items={next} />
-          </div>
+      <Part id="numbers" title="Measured on 94 US receipts">
+        <MetricTable
+          caption="Receipt reading on 94 US receipts"
+          columns={['Receipt reading', 'Result']}
+          rows={[
+            { label: 'Item precision', values: ['99.0%'] },
+            { label: 'Item recall', values: ['98.5%'] },
+            { label: 'Prices exact to the cent', values: ['99.7%'] },
+            { label: 'Median time', values: ['5.7 s'] },
+            { label: 'Cost per receipt', values: ['$0.024'] },
+          ]}
+          note="From the December 1 offline evaluation, before scans moved to a lower reasoning effort. In tests the model is replaced by fixtures, and the server refuses to start in fixture mode in production."
+        />
+      </Part>
 
-          <div className={card} style={cardStyle}>
-            <p className="text-sm font-semibold text-ink">Try it with your own receipt</p>
-            <p className="mt-2 text-sm leading-relaxed text-ink2">
-              Open Tali on your phone, scan any receipt, and send the link to a second phone to watch claims arrive live. The source is private; I am happy to walk through it.
-            </p>
-            <div className="mt-4 flex flex-wrap gap-3">
-              {project.links.live && (
-                <Button href={project.links.live} external>
-                  Open talisplit.com <ArrowUpRight className="h-4 w-4" />
-                </Button>
-              )}
-              <Button href="/contact" variant="secondary">
-                Ask for a walkthrough
-              </Button>
-            </div>
-          </div>
-        </div>
-      </Section>
+      <Part id="wrong" title="What did not work">
+        <Folds>
+          <Fold title="The first savings figure flattered the app">
+            <p>“3 payments instead of 12” compared against one payment per expense. Measured against debts that were already netted between pairs, it is 3 instead of 6, and that is the number Tali shows.</p>
+          </Fold>
+          <Fold title="International receipts still miss">
+            <p>Receipts with tax already in the prices added up only 70.4% of the time. They stay out of accuracy claims until the holdout set is run.</p>
+          </Fold>
+          <Fold title="Budget reservations used an estimated price">
+            <p>Reserving spend at an estimate could undercount a fallback to a pricier model. Reservations now use each model’s real price across the whole fallback chain.</p>
+          </Fold>
+          <Fold title="Refund chains can still wobble the plan">
+            <p>With chained refunds the planner can reorder open payments between runs. Sent and received payments never move, so it is listed as a known issue.</p>
+          </Fold>
+        </Folds>
+      </Part>
 
-      <Section className="pb-20 pt-0">
-        <div className="text-center">
-          <Button href="/projects" variant="secondary">
-            <ArrowLeft className="h-4 w-4" /> Back to All Projects
-          </Button>
-        </div>
-      </Section>
-    </div>
+      <Part id="next" title="What is not done yet">
+        <Lines
+          items={[
+            'Run the 59-receipt holdout set, including 13 international receipts.',
+            'Measure whether fewer people leave while a scan runs.',
+            'Finish Google Play closed testing for the Android app.',
+            'Add a staging environment and field performance data.',
+          ]}
+        />
+      </Part>
+    </CaseShell>
   );
 }

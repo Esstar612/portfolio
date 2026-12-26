@@ -1,0 +1,17 @@
+.case-part { scroll-margin-top: 24px }
+.table-scroll { overflow-x: auto }
+.table-scroll .t { min-width: 420px }
+.bar-grid { display: grid; grid-template-columns: minmax(0, 1fr) 118px; gap: 8px 14px; align-items: center }
+.ladder { display: flex; flex-wrap: wrap; gap: 10px }
+.ladder li { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--note); color: var(--note); font-weight: 650 }
+.slots { display: flex; flex-wrap: wrap; gap: 8px }
+.slots span { width: 34px; height: 44px; border-radius: 5px; border: 2px solid var(--dot) }
+.slots span.hit { border-color: var(--act); background: var(--act) }
+.ship-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 28px; align-items: start }
+.ship-grid.wide { grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)) }
+.ship-grid figure { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; min-width: 0 }
+.ship-grid figure .shot { width: 100% }
+.decisions { display: grid; gap: 0 }
+.decisions > div { padding: 18px 0; border-top: 1px solid var(--line) }
+.decisions dt { font-weight: 650 }
+.decisions dd { color: var(--ink2); margin-top: 6px; max-width: 66ch }

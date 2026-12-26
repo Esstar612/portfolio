@@ -27,3 +27,25 @@ for (const colorScheme of ['dark', 'light'] as const) {
     });
   }
 }
+
+for (const colorScheme of ['dark', 'light'] as const) {
+  test.describe(`${colorScheme} case study states`, () => {
+    test.use({ colorScheme, viewport: { width: 1440, height: 900 } });
+
+    for (const route of ['/projects/tali', '/projects/algodojo', '/projects/the-newspaper']) {
+      test(`axe ${route} with every fold open and the board views shown`, async ({ page }) => {
+        await page.goto(route, { waitUntil: 'networkidle' });
+        await page.evaluate(() => document.querySelectorAll('details').forEach((d) => d.setAttribute('open', '')));
+        for (const toggle of await page.getByRole('button', { name: 'Design board' }).all()) await toggle.click();
+        if (route === '/projects/the-newspaper') {
+          await page.getByRole('combobox').focus();
+          await page.keyboard.press('ArrowDown');
+        }
+        const { violations } = await new AxeBuilder({ page })
+          .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'])
+          .analyze();
+        expect(violations.map((v) => ({ id: v.id, targets: v.nodes.map((n) => n.target.join(' ')) }))).toEqual([]);
+      });
+    }
+  });
+}

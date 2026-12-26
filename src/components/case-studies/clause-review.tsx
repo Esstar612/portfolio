@@ -1,9 +1,7 @@
-import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowLeft, ArrowUpRight, FileText, Github } from 'lucide-react';
+import { FileText, Github } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Tag } from '@/components/ui/tag';
-import { Section } from '@/components/ui/section';
+import { CaseHeader, CaseShell, Facts } from '@/components/case-studies/case-layout';
 import type { CustomProject } from '@/data/projects';
 
 const IMG = '/images/projects/clause-review';
@@ -232,7 +230,7 @@ function Eyebrow({ n, children }: { n: string; children: React.ReactNode }) {
 }
 
 function Heading({ children }: { children: React.ReactNode }) {
-  return <h2 className="font-display text-2xl font-normal tracking-tight text-ink md:text-3xl">{children}</h2>;
+  return <h2 className="d2">{children}</h2>;
 }
 
 function Deeper({ summary, children }: { summary: string; children: React.ReactNode }) {
@@ -327,45 +325,32 @@ function Shot({ src, alt, priority, sizes }: { src: string; alt: string; priorit
   );
 }
 
+const toc = [
+  { id: 'the-problem', label: 'The problem' },
+  { id: 'how-the-numbers-were-kept-honest', label: 'How the numbers were kept honest' },
+  { id: 'the-contenders', label: 'The contenders' },
+  { id: 'results', label: 'Results' },
+  { id: 'what-it-means-for-a-firm', label: 'What it means for a firm' },
+  { id: 'the-product', label: 'The product' },
+  { id: 'shipping-it', label: 'Shipping it' },
+  { id: 'in-production', label: 'In production' },
+  { id: 'what-did-not-work', label: 'What did not work' },
+  { id: 'decisions-and-tradeoffs', label: 'Decisions and tradeoffs' },
+  { id: 'next', label: 'Next' },
+];
+
 export function ClauseReviewCaseStudy({ project }: { project: CustomProject }) {
   return (
-    <div>
-      <section className="mx-auto max-w-[1100px] px-6 pb-12 pt-28 md:pt-32 lg:px-8">
-        <Link href="/projects" className="mb-8 inline-flex items-center gap-1.5 text-sm text-ink2 transition-colors hover:text-act">
-          <ArrowLeft className="h-3.5 w-3.5" /> All Projects
-        </Link>
-
-        <p className="mb-3 text-xs font-medium uppercase tracking-[0.1em] text-act">{project.year}</p>
-        <h1 className="font-display text-3xl font-normal tracking-tight text-ink md:text-4xl lg:text-5xl">{project.title}</h1>
-        <p className="mt-4 max-w-2xl text-lg text-ink2">{project.tagline}</p>
-
-        <div className="mt-6 flex flex-wrap gap-2">
-          {project.tags.map((tag) => (
-            <Tag key={tag}>{tag}</Tag>
-          ))}
-        </div>
-
-        <div className="mt-8 flex flex-wrap gap-3">
-          {project.links.live && (
-            <Button href={project.links.live} external>
-              Open the live app <ArrowUpRight className="h-4 w-4" />
-            </Button>
-          )}
-          {project.links.github && (
-            <Button href={project.links.github} variant="secondary" external>
-              <Github className="h-4 w-4" /> View Source
-            </Button>
-          )}
-          <Button href={RESULTS} variant="secondary" external>
-            <FileText className="h-4 w-4" /> Full results
-          </Button>
-        </div>
-        <p className="mt-4 max-w-2xl text-sm text-ink2">
-          The app&rsquo;s server sleeps when idle, so the first review can take about a minute to start.
-        </p>
-      </section>
-
-      <div className="mx-auto max-w-[1100px] px-6 lg:px-8">
+    <CaseShell
+      toc={toc}
+      header={
+        <>
+          <CaseHeader title={project.title} lead={project.tagline} actions={[...(project.links.live ? [{ label: 'Open the live app', href: project.links.live }] : []), ...(project.links.github ? [{ label: 'View source', href: project.links.github, secondary: true, icon: 'github' as const }] : []), { label: 'Full results', href: RESULTS, secondary: true }]} note={<>The app&rsquo;s server sleeps when idle, so the first review can take about a minute to start.</>} />
+          <Facts items={facts} />
+        </>
+      }
+      hero={
+      <div>
         <Shot src={`${IMG}/results.jpg`} alt="Clause Review flagging Expiration Date, Anti-Assignment and Governing Law in a marketing agreement" sizes="(max-width: 1100px) 100vw, 1100px" priority />
 
         <div className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-4">
@@ -378,9 +363,10 @@ export function ClauseReviewCaseStudy({ project }: { project: CustomProject }) {
           ))}
         </div>
       </div>
-
-      <Section divider className="py-16 md:py-20">
-        <div className="mx-auto max-w-3xl space-y-20">
+      }
+    >
+      <div style={{ marginTop: 96 }}>
+        <div className="space-y-20">
           <div className="space-y-4 text-lg leading-relaxed text-ink">
             <p>
               Clause Review reads a commercial contract and points a lawyer to the clauses worth checking: governing law, change of control, caps on liability and 30 other types.
@@ -390,16 +376,7 @@ export function ClauseReviewCaseStudy({ project }: { project: CustomProject }) {
             </p>
           </div>
 
-          <dl className="grid gap-x-8 gap-y-5 sm:grid-cols-2">
-            {facts.map((f) => (
-              <div key={f.label}>
-                <dt className="text-xs font-semibold uppercase tracking-[0.1em] text-ink2">{f.label}</dt>
-                <dd className="mt-1 text-sm leading-relaxed text-ink2">{f.value}</dd>
-              </div>
-            ))}
-          </dl>
-
-          <div>
+          <div id="the-problem" className="case-part">
             <Eyebrow n="01">The problem</Eyebrow>
             <Heading>In contract review, the expensive mistake is the clause nobody flagged</Heading>
             <div className="mt-5 space-y-4 text-base leading-relaxed text-ink2">
@@ -412,7 +389,7 @@ export function ClauseReviewCaseStudy({ project }: { project: CustomProject }) {
             </div>
           </div>
 
-          <div>
+          <div id="how-the-numbers-were-kept-honest" className="case-part">
             <Eyebrow n="02">How the numbers were kept honest</Eyebrow>
             <Heading>Five rules, fixed before any model was scored</Heading>
             <div className="mt-8 grid gap-4 sm:grid-cols-2">
@@ -433,7 +410,7 @@ export function ClauseReviewCaseStudy({ project }: { project: CustomProject }) {
             </div>
           </div>
 
-          <div>
+          <div id="the-contenders" className="case-part">
             <Eyebrow n="03">The contenders</Eyebrow>
             <Heading>Six ways to find a clause</Heading>
             <p className="mt-5 text-base leading-relaxed text-ink2">
@@ -450,7 +427,7 @@ export function ClauseReviewCaseStudy({ project }: { project: CustomProject }) {
             </div>
           </div>
 
-          <div>
+          <div id="results" className="case-part">
             <Eyebrow n="04">Results</Eyebrow>
             <Heading>Gemini leads, and the intervals say how much that means</Heading>
             <p className="mt-5 text-base leading-relaxed text-ink2">
@@ -519,7 +496,7 @@ export function ClauseReviewCaseStudy({ project }: { project: CustomProject }) {
             </Deeper>
           </div>
 
-          <div>
+          <div id="what-it-means-for-a-firm" className="case-part">
             <Eyebrow n="05">What it means for a firm</Eyebrow>
             <Heading>Five things the comparison settles</Heading>
             <div className="mt-8 space-y-4">
@@ -532,10 +509,10 @@ export function ClauseReviewCaseStudy({ project }: { project: CustomProject }) {
             </div>
           </div>
         </div>
-      </Section>
+      </div>
 
-      <section className="mx-auto max-w-[1100px] px-6 pb-16 lg:px-8">
-        <div className="mx-auto max-w-3xl">
+      <div style={{ marginTop: 96 }}>
+        <div id="the-product" className="case-part mx-auto max-w-3xl">
           <Eyebrow n="06">The product</Eyebrow>
           <Heading>A review aid a lawyer can use without trusting it blindly</Heading>
           <p className="mt-5 text-base leading-relaxed text-ink2">
@@ -558,11 +535,11 @@ export function ClauseReviewCaseStudy({ project }: { project: CustomProject }) {
             On a phone the layout stacks, the notices stay at the top, and the flag panel sits at the bottom of the screen. Clause definitions are CUAD&rsquo;s own category descriptions, so the tool never paraphrases what a clause type means.
           </p>
         </div>
-      </section>
+      </div>
 
-      <Section divider className="py-16 md:py-20">
-        <div className="mx-auto max-w-3xl space-y-20">
-          <div>
+      <div style={{ marginTop: 96 }}>
+        <div className="space-y-20">
+          <div id="shipping-it" className="case-part">
             <Eyebrow n="07">Shipping it</Eyebrow>
             <Heading>The deployed models give the evaluated answers, exactly</Heading>
             <p className="mt-5 text-base leading-relaxed text-ink2">
@@ -623,7 +600,7 @@ export function ClauseReviewCaseStudy({ project }: { project: CustomProject }) {
             </Deeper>
           </div>
 
-          <div>
+          <div id="in-production" className="case-part">
             <Eyebrow n="08">In production</Eyebrow>
             <Heading>Logging, a shadow model, search and agent access</Heading>
             <p className="mt-5 text-base leading-relaxed text-ink2">
@@ -639,7 +616,7 @@ export function ClauseReviewCaseStudy({ project }: { project: CustomProject }) {
             </div>
           </div>
 
-          <div>
+          <div id="what-did-not-work" className="case-part">
             <Eyebrow n="09">What did not work</Eyebrow>
             <Heading>Seven results I would rather not have, kept on the record</Heading>
             <div className="mt-8 grid gap-4 sm:grid-cols-2">
@@ -652,7 +629,7 @@ export function ClauseReviewCaseStudy({ project }: { project: CustomProject }) {
             </div>
           </div>
 
-          <div>
+          <div id="decisions-and-tradeoffs" className="case-part">
             <Eyebrow n="10">Decisions and tradeoffs</Eyebrow>
             <Heading>What I chose, and what I turned down</Heading>
             <div className="mt-8 grid gap-4 sm:grid-cols-2">
@@ -666,7 +643,7 @@ export function ClauseReviewCaseStudy({ project }: { project: CustomProject }) {
             </div>
           </div>
 
-          <div>
+          <div id="next" className="case-part">
             <Eyebrow n="11">Next</Eyebrow>
             <Heading>A test no model has seen</Heading>
             <div className="mt-5 space-y-4 text-base leading-relaxed text-ink2">
@@ -697,15 +674,7 @@ export function ClauseReviewCaseStudy({ project }: { project: CustomProject }) {
             </div>
           </div>
         </div>
-      </Section>
-
-      <Section className="pb-20 pt-0">
-        <div className="text-center">
-          <Button href="/projects" variant="secondary">
-            <ArrowLeft className="h-4 w-4" /> Back to All Projects
-          </Button>
-        </div>
-      </Section>
-    </div>
+      </div>
+    </CaseShell>
   );
 }

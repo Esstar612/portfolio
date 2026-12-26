@@ -1,0 +1,18 @@
+.ask { width: 100%; max-width: 620px; padding: 20px; border-radius: 18px; background: #faf9f5; color: #1b1b1f; color-scheme: light; font-size: 16px; line-height: 1.45; box-shadow: 0 1px 2px rgba(23, 19, 43, 0.14), 0 28px 56px -28px rgba(23, 19, 43, 0.5) }
+.ask-label { display: block; margin-bottom: 8px; font-weight: 600 }
+.ask-in { display: flex; align-items: center; gap: 8px; min-height: 56px; padding: 0 6px 0 16px; border: 1px solid #8c8b86; border-radius: 14px; background: #fff }
+.ask-in:focus-within { border-color: #1d3fb0; outline: 3px solid #1d3fb0; outline-offset: 3px }
+.ask-in input { flex: 1 1 0; min-width: 0; height: 48px; border: 0; background: transparent; color: inherit; font: inherit; outline: none !important }
+.ask-key { padding: 1px 7px; border: 1px solid #8c8b86; border-radius: 5px; color: #5a5954; font-size: 13px; font-family: inherit }
+.ask-in button { min-height: 44px; padding: 0 20px; border: 0; border-radius: 10px; background: #1d3fb0; color: #fff; font-weight: 600; cursor: pointer }
+.ask-in button:focus-visible { outline-color: #1d3fb0 }
+.ask-list { margin-top: 10px }
+.ask-list li { display: block; padding: 11px 14px; border-radius: 10px; cursor: pointer; scroll-margin: 8px }
+.ask-list li[aria-selected='true'] { background: #e4e9f8; box-shadow: inset 0 0 0 2px #1d3fb0 }
+.ask-t { display: block; font-weight: 600 }
+.ask-t.serif, .ask-res-t, .ask-res-b { font-family: var(--font-display), Georgia, serif }
+.ask-s { display: block; font-size: 14px; color: #5a5954 }
+.ask-res { margin-top: 16px; padding: 16px; border-radius: 12px; background: #fff; border: 1px solid #dedcd3 }
+.ask-res-t { font-weight: 600; font-size: 21px; line-height: 1.25 }
+.ask-res-b { margin-top: 8px; font-size: 18px; line-height: 1.5 }
+.hear { margin-top: 14px; padding: 12px 14px; border-radius: 10px; background: #fbe4ee; color: #7e0b40; font-size: 15px }

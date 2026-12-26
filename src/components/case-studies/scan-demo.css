@@ -1,0 +1,14 @@
+.sd { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 32px }
+.sd-p { display: flex; flex-direction: column; gap: 14px; height: 478px; padding: 52px 20px 26px; border-radius: 28px; background: #f7f5fb; color: #29213f; color-scheme: light; font-size: 15px; line-height: 1.4; box-shadow: 0 1px 2px rgba(23, 19, 43, 0.14), 0 26px 50px -28px rgba(23, 19, 43, 0.5) }
+.sd-t { font-family: var(--font-body), sans-serif; font-weight: 750; font-size: 24px; letter-spacing: -0.6px; line-height: 1.15; text-align: center }
+.sd-c { text-align: center; color: #615a75 }
+.sd-w { text-align: center; font-weight: 600; color: #5a3fc0 }
+.sd-dim { color: #615a75 }
+.sd-l { background: #fff; border: 1px solid #e3ddf1; border-radius: 18px; padding: 2px 16px }
+.sd-l li { display: flex; gap: 12px; align-items: center; min-height: 42px; border-top: 1px solid #f0ecf8 }
+.sd-l li:first-child { border-top: 0 }
+.sd-dot { flex: none; width: 20px; height: 20px; border-radius: 50%; border: 2px solid #cfc6ec }
+.sd-dot.ok { border-color: #28764c; background: #28764c }
+.sd-dot.ok::after { content: ''; display: block; width: 5px; height: 9px; margin: 1px 0 0 5px; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(42deg) }
+.sd-dot.now { border-color: #6246c7; border-right-color: #e3ddf1 }
+.sd-out { margin-top: auto; text-align: center; font-weight: 600; font-size: 14px; color: #5a3fc0 }
