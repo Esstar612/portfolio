@@ -12,7 +12,7 @@ const IMG = '/images/projects/algodojo';
 const stats = [
   { value: '150', label: 'problems, fully built', note: 'The NeetCode 150 across 13 worlds, each with its own grader package, walkthroughs, hints, flashcards and games' },
   { value: '1,094', label: 'grader calibration checks', note: 'Every reference answer must grade optimal and every planted wrong answer must fail, on each grader version' },
-  { value: '2,507', label: 'automated tests', note: '1,772 unit, 458 against a real Postgres test project, and 277 Playwright flows on desktop and phone' },
+  { value: '2,507', label: 'automated tests', note: '1,772 unit, 458 against a real Postgres database, and 277 Playwright flows on desktop and phone' },
   { value: '3 days', label: 'spec to production', note: '353 commits from 30 November to 2 December 2026, with a written spec, plan and decision record up front' },
 ];
 
@@ -467,7 +467,7 @@ export function AlgoDojoCaseStudy({ project }: { project: CustomProject }) {
             <Heading>A faster, steadier test pipeline</Heading>
             <div className="mt-5 space-y-4 text-base leading-relaxed text-theme-fg-muted">
               <p>
-                A CI workflow now runs the type check, the unit tests, the build, the database tests on their own test project and the Playwright flows in 4 shards on every push to main and every pull request. Next is getting its slowest database tests under their 30 second limit, so every run comes back green.
+                A CI workflow now runs on every push to main: the type check and unit tests report in about 3 minutes, and each database and Playwright job starts its own local Supabase stack, so the full run, 6 Playwright shards plus one for grading real code, finishes in about 7 minutes and comes back green.
               </p>
               <p>
                 After that: a bot check on guest sign-in, the two practice games still marked Soon, and a human pass over the content the agents wrote.
