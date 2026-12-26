@@ -12,7 +12,7 @@ const IMG = '/images/projects/algodojo';
 const stats = [
   { value: '150', label: 'problems, fully built', note: 'The NeetCode 150 across 13 worlds, each with its own grader package, walkthroughs, hints, flashcards and games' },
   { value: '1,094', label: 'grader calibration checks', note: 'Every reference answer must grade optimal and every planted wrong answer must fail, on each grader version' },
-  { value: '2,507', label: 'automated tests', note: '1,772 unit, 458 against a real Postgres database, and 277 Playwright flows on desktop and phone' },
+  { value: '2,508', label: 'automated tests', note: '1,772 unit, 458 against a real Postgres database, and 278 Playwright flows on desktop and phone' },
   { value: '3 days', label: 'spec to production', note: '353 commits from 30 November to 2 December 2026, with a written spec, plan and decision record up front' },
 ];
 
