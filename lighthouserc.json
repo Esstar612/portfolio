@@ -1,0 +1,34 @@
+{
+  "ci": {
+    "collect": {
+      "startServerCommand": "npx next start -p 4320",
+      "startServerReadyPattern": "Ready",
+      "url": [
+        "http://localhost:4320/",
+        "http://localhost:4320/projects",
+        "http://localhost:4320/projects/tali",
+        "http://localhost:4320/projects/algodojo",
+        "http://localhost:4320/about",
+        "http://localhost:4320/contact"
+      ],
+      "numberOfRuns": 3,
+      "settings": {
+        "chromeFlags": "--headless=new --no-sandbox",
+        "blockedUrlPatterns": ["*/_vercel/insights/*", "*/_vercel/speed-insights/*", "*va.vercel-scripts.com*"]
+      }
+    },
+    "assert": {
+      "aggregationMethod": "median-run",
+      "assertions": {
+        "categories:performance": ["error", { "minScore": 0.95 }],
+        "categories:accessibility": ["error", { "minScore": 1 }],
+        "categories:best-practices": ["error", { "minScore": 1 }],
+        "categories:seo": ["error", { "minScore": 1 }]
+      }
+    },
+    "upload": {
+      "target": "filesystem",
+      "outputDir": ".lighthouseci"
+    }
+  }
+}
