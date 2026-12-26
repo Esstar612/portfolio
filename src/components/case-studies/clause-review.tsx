@@ -22,8 +22,8 @@ const stats = [
 const facts = [
   { label: 'Role', value: 'Solo: data, labeling rules, models, evaluation, service, deployment, front end' },
   { label: 'Data', value: 'CUAD v1: 510 commercial contracts labeled by lawyers, 33 clause types used, CC BY 4.0' },
-  { label: 'Built with', value: 'Python, scikit-learn, PyTorch and Hugging Face, Claude, Gemini and Fireworks APIs, FastAPI, Docker, Cloud Run, GKE, Vercel' },
-  { label: 'Record', value: '23 September to 4 October 2026: over 70 commits, a dated build log, every plan reviewed before code, 267 tests' },
+  { label: 'Built with', value: 'Python, scikit-learn, PyTorch and Hugging Face, Claude, Gemini and Fireworks APIs, FastAPI, PostgreSQL, Elasticsearch, MCP, React and Vite, Docker, Cloud Run, GKE, Vercel' },
+  { label: 'Record', value: '23 September to 4 October 2026: over 70 commits, a dated build log, every plan reviewed before code, 267 tests. Extended on 26 December with production logging, search and agent access' },
 ];
 
 const rules = [
@@ -149,12 +149,43 @@ const failures = [
     body: 'The first run of the parity check on GKE lost one request to a silently dropped connection, so it fails by the pre-registered rule. The fix changed only the connection handling, with no retries added. The rerun passed, and both runs are kept.',
   },
   {
+    title: 'Int8 quantization failed its own gates',
+    body: 'Quantizing the tuned legal-BERT to int8 cut its weights from 438.1 MB to 181.5 MB, but test macro-F1 fell from 0.6695 to 0.6572 and a document took 5.6 times as long on Apple Silicon. Both pre-registered gates failed, so the full-precision model stays served. Cloud Run’s x86 CPUs were not measured.',
+  },
+  {
     title: 'A test cluster outlived its test',
     body: 'The GKE cluster stayed up for about two and a half days after the check, which accounts for nearly all of the $11.69 cloud bill. The script now deletes the cluster itself, even after a failure.',
   },
   {
     title: 'Ten gigabytes almost went to the build',
     body: 'An ignore file that re-included folders swept the LLM caches and all 20 model checkpoints into a 10.1 GiB upload. It was stopped before anything was stored, and the file became a plain exclusion list of 86 files.',
+  },
+];
+
+const operations = [
+  {
+    title: 'A prediction log in PostgreSQL',
+    body: 'Every review is logged in the background: endpoint, model version, latency, and each flagged clause with its label, score and span. Contract text is not stored, only its SHA-256 and length, and a database outage drops log rows without failing a review.',
+  },
+  {
+    title: 'Gemini in shadow mode',
+    body: 'The tuned legal-BERT answers; Gemini reads the same contract in the background with its frozen prompt and thresholds, under a spend cap, and its flags are logged beside the served ones. A mode where Gemini answers, falling back to the local model on a timeout, an error or the cap, is built and switched off.',
+  },
+  {
+    title: 'Reports from the log',
+    body: 'One report gives volume, latency percentiles and each label’s flag rate against the served model’s validation predictions, marking large drifts. Another gives shadow agreement per clause type, with Cohen’s kappa, latency and cost.',
+  },
+  {
+    title: 'Search across contracts',
+    body: 'Elasticsearch 9 indexes 25,618 segments from 221 held-out contracts with their predicted clause types. A query such as “indemnify” in Uncapped Liability clauses matches the words and the label in the same segment, grouped by contract with highlights.',
+  },
+  {
+    title: 'An MCP server for AI agents',
+    body: 'Claude Code, Claude Desktop or any MCP client can review a contract, list and explain the 33 clause types and list the models, against the live service or with the models run locally so the text stays on the machine.',
+  },
+  {
+    title: 'A React front end',
+    body: 'The review screen was rebuilt in React 19 and TypeScript with Vite, at parity with the static page it replaced, with component tests. The rebuild also fixed a phone layout that scrolled sideways.',
   },
 ];
 
@@ -185,9 +216,9 @@ const decisions = [
     why: 'The image digest pins the code and the models together, and the service refuses to start if a model file does not match the version that was evaluated.',
   },
   {
-    choice: 'The LLM off in the public app',
-    over: 'Shipping an API key to the cloud',
-    why: 'A public link and a paid API key do not mix. The two local models need no key; a key-protected LLM option is logged for later.',
+    choice: 'Gemini in shadow mode',
+    over: 'Letting the top-scoring model answer',
+    why: 'The tuned legal-BERT ties Claude on test macro-F1 and trails Gemini by 0.054, at no API cost. So it answers every request, and Gemini is measured beside it on real contracts before it is trusted with the answer.',
   },
 ];
 
@@ -443,6 +474,16 @@ export function ClauseReviewCaseStudy({ project }: { project: CustomProject }) {
               CUAD has been public since 2021, so Claude, Gemini and DeepSeek may have seen these contracts in training, which would make their scores optimistic. The shift set comes from the same release.
             </p>
 
+            <Deeper summary="Where each model goes wrong, on validation">
+              <ul className="space-y-2">
+                <li>The first legal-BERT made the most false positives, 933, and only 26% of them fell on segments with no true label. Its low thresholds let term and renewal clauses collect rare labels such as Change Of Control.</li>
+                <li>The tuned successor removes that pattern. What remains is confusion inside the license family, such as Affiliate License predicted on License Grant clauses.</li>
+                <li>DeepSeek, run on Gemini&rsquo;s prompt, has Gemini&rsquo;s error profile: the same share of false positives on unlabeled segments, the same Affiliate License pairs and the same weakest clause type.</li>
+                <li>For all six models, License Grant, Exclusivity and Post-Termination Services are among the most missed, and 70% to 83% of misses are segments where the model predicted no label at all.</li>
+              </ul>
+              <p className="mt-4">Written after every held-out run, so it changes no model, and test errors are not examined.</p>
+            </Deeper>
+
             <Deeper summary="All scores, both metrics, with intervals">
               <div className="-mx-1 overflow-x-auto">
                 <table className="w-full min-w-[640px] text-left text-xs">
@@ -530,8 +571,8 @@ export function ClauseReviewCaseStudy({ project }: { project: CustomProject }) {
 
             <div className="mt-8 space-y-3 text-sm">
               <div className={`${card} text-center`} style={cardStyle}>
-                <p className="font-semibold text-theme-fg">Static front end on Vercel</p>
-                <p className="mt-1 text-theme-fg-muted">Plain HTML, CSS and JavaScript. Text reaches the page only as text, never as markup.</p>
+                <p className="font-semibold text-theme-fg">React front end on Vercel</p>
+                <p className="mt-1 text-theme-fg-muted">React 19 and TypeScript, built with Vite into static files. Text reaches the page only as text, never as markup.</p>
               </div>
               <p className="text-center font-mono text-xs text-theme-fg-dim">JSON over HTTPS, one allowed origin</p>
               <div className={card} style={{ ...cardStyle, borderColor: 'var(--color-accent)' }}>
@@ -583,8 +624,24 @@ export function ClauseReviewCaseStudy({ project }: { project: CustomProject }) {
           </div>
 
           <div>
-            <Eyebrow n="08">What did not work</Eyebrow>
-            <Heading>Six results I would rather not have, kept on the record</Heading>
+            <Eyebrow n="08">In production</Eyebrow>
+            <Heading>Logging, a shadow model, search and agent access</Heading>
+            <p className="mt-5 text-base leading-relaxed text-theme-fg-muted">
+              An evaluation says how a model did on CUAD. Running it for real needs a record of what it flagged, a way to compare it with a stronger model without handing over the answer, and ways to use the results beyond one contract at a time.
+            </p>
+            <div className="mt-8 grid gap-4 sm:grid-cols-2">
+              {operations.map((o) => (
+                <div key={o.title} className={card} style={cardStyle}>
+                  <h3 className="text-sm font-semibold text-theme-fg">{o.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-theme-fg-muted">{o.body}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <Eyebrow n="09">What did not work</Eyebrow>
+            <Heading>Seven results I would rather not have, kept on the record</Heading>
             <div className="mt-8 grid gap-4 sm:grid-cols-2">
               {failures.map((f) => (
                 <div key={f.title} className={card} style={cardStyle}>
@@ -596,7 +653,7 @@ export function ClauseReviewCaseStudy({ project }: { project: CustomProject }) {
           </div>
 
           <div>
-            <Eyebrow n="09">Decisions and tradeoffs</Eyebrow>
+            <Eyebrow n="10">Decisions and tradeoffs</Eyebrow>
             <Heading>What I chose, and what I turned down</Heading>
             <div className="mt-8 grid gap-4 sm:grid-cols-2">
               {decisions.map((d) => (
@@ -610,7 +667,7 @@ export function ClauseReviewCaseStudy({ project }: { project: CustomProject }) {
           </div>
 
           <div>
-            <Eyebrow n="10">Next</Eyebrow>
+            <Eyebrow n="11">Next</Eyebrow>
             <Heading>A test no model has seen</Heading>
             <div className="mt-5 space-y-4 text-base leading-relaxed text-theme-fg-muted">
               <p>

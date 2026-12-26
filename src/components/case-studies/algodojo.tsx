@@ -12,7 +12,7 @@ const IMG = '/images/projects/algodojo';
 const stats = [
   { value: '150', label: 'problems, fully built', note: 'The NeetCode 150 across 13 worlds, each with its own grader package, walkthroughs, hints, flashcards and games' },
   { value: '1,094', label: 'grader calibration checks', note: 'Every reference answer must grade optimal and every planted wrong answer must fail, on each grader version' },
-  { value: '832', label: 'automated tests', note: '471 unit, 235 against a real Postgres test project, and 126 Playwright flows on desktop and phone' },
+  { value: '2,507', label: 'automated tests', note: '1,772 unit, 458 against a real Postgres test project, and 277 Playwright flows on desktop and phone' },
   { value: '3 days', label: 'spec to production', note: '353 commits from 30 November to 2 December 2026, with a written spec, plan and decision record up front' },
 ];
 
@@ -413,6 +413,11 @@ export function AlgoDojoCaseStudy({ project }: { project: CustomProject }) {
                 </div>
               ))}
             </div>
+
+            <h3 className="mt-12 text-sm font-semibold text-theme-fg">The code editor loads only where you code</h3>
+            <p className="mt-2 text-sm leading-relaxed text-theme-fg-muted">
+              Home and Training used to warm the Monaco editor in the background, so every visit downloaded about 1.2 MB of editor files that flashcard and GRE visitors never use. Now only the Battle warms it, during the problem brief, so it is usually ready by the time the clock starts. Measured on a local production build with 4x CPU slowdown, medians of 5 cold loads: Home went from 1,318 kB of JavaScript transferred to 228 kB, total blocking time from 390 ms to 37 ms, and largest contentful paint from 3.3 s to 0.5 s. A Playwright test fails if Home or Training fetches an editor file.
+            </p>
           </div>
 
           <div>
@@ -459,10 +464,10 @@ export function AlgoDojoCaseStudy({ project }: { project: CustomProject }) {
 
           <div>
             <Eyebrow n="09">Next</Eyebrow>
-            <Heading>A test pipeline on every push</Heading>
+            <Heading>A faster, steadier test pipeline</Heading>
             <div className="mt-5 space-y-4 text-base leading-relaxed text-theme-fg-muted">
               <p>
-                The suites run before every deploy, but by hand. Next is a CI workflow that runs the type check, the unit and database tests, local calibration and the Playwright flows on every push, with the database tests on their own test project.
+                A CI workflow now runs the type check, the unit tests, the build, the database tests on their own test project and the Playwright flows in 4 shards on every push. Next is getting its slowest database tests under their 30 second limit, so every run comes back green.
               </p>
               <p>
                 After that: a bot check on guest sign-in, the two practice games still marked Soon, and a human pass over the content the agents wrote.
