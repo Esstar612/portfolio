@@ -13,7 +13,7 @@ const stats = [
   { value: '99.0%', label: 'receipt item precision', note: '98.5% recall and 99.7% of prices exact to the cent, on 94 US receipts' },
   { value: '$0.024', label: 'per receipt scan', note: 'median 5.7 s, with spend reserved before every model call' },
   { value: '9 days', label: 'prototype to production', note: 'a clickable design prototype on Nov 23, live at talisplit.com by Dec 1' },
-  { value: '1,090', label: 'automated tests', note: 'Vitest against a real Postgres, plus about 100 Playwright tests on a phone' },
+  { value: '1,797', label: 'automated tests', note: '1,595 Vitest, including tests against a real Postgres, plus 202 Playwright tests on a phone-sized screen' },
 ];
 
 const facts = [

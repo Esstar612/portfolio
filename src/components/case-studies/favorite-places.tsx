@@ -12,7 +12,7 @@ const stats = [
   { value: '192', label: 'scored agent runs gate every agent deploy', note: '32 cases x 3 repetitions x 2 providers' },
   { value: '1.000', label: 'grounded, on both providers', note: 'no invented or foreign place in any gated run' },
   { value: '39%', label: 'lower Claude input cost', note: '$2.19 to $1.34 on 96 runs, from prompt caching' },
-  { value: '421', label: 'automated tests', note: '290 agent (pytest) and 131 app (Flutter)' },
+  { value: '422', label: 'automated tests', note: '291 agent (pytest) and 131 app (Flutter)' },
 ];
 
 const facts = [
@@ -59,7 +59,7 @@ const flow = [
 ];
 
 const pipeline = [
-  { job: 'pytest', detail: '290 tests, no credentials or network' },
+  { job: 'pytest', detail: '291 tests, no credentials or network' },
   { job: 'container', detail: 'build the image, check /health, a 401 without a token, and the non-root user' },
   { job: 'evals', detail: '192 agent runs in LangSmith; fails on any gate or per-provider threshold' },
   { job: 'deploy', detail: 'keyless push to Artifact Registry and Cloud Run, then a smoke check on the live URL' },
@@ -450,7 +450,7 @@ export function FavoritePlacesCaseStudy({ project }: { project: CustomProject })
             </ul>
             <p className="mt-8 text-sm font-semibold text-theme-fg">Next</p>
             <p className="mt-2 text-sm leading-relaxed text-theme-fg-muted">
-              An LLM judge for note faithfulness, since the deterministic scorers cannot catch a reason that bends a note (a &ldquo;long, slow lunch&rdquo; presented as dinner). Pooling several eval runs to tighten thresholds, which today come from one run each. Measuring caching on production traffic, which is not traced today because it reads real users&rsquo; notes. And the web search cases, which the deploy gate runs with search off: a first single run of all six passed both perfect-score gates, but the agent also searched on 2 of the 2 cases that needed no live check, cited sources on 3 of 4 live answers, and asked a question instead of recommending on one; repeating them and running them in the gate is next.
+              An LLM judge for note faithfulness, since the deterministic scorers cannot catch a reason that bends a note (a &ldquo;long, slow lunch&rdquo; presented as dinner). Pooling several eval runs to tighten thresholds, which today come from one run each. Measuring caching on production traffic, which is not traced today because it reads real users&rsquo; notes. And the web search cases. The deploy gate always runs with search off, so a push never pays for live searches; only production searches. A first run showed the agent searching when no live check was needed and asking a question after a good search, so the prompt now limits search to a saved place&rsquo;s hours, opening or events, has it read the place first, and has it recommend after searching. Three repeats of all six cases then searched only where needed and cited every live answer, and a targeted rerun scored 1.000 on every scorer; a full rerun on the final prompt is next.
             </p>
           </div>
         </div>

@@ -16,7 +16,7 @@ const stats = [
   { value: '0.969', label: 'retrieval recall@5', note: 'Pinecone search on 40 labelled questions over a 1,027-article snapshot' },
   { value: '0.943', label: 'citation precision', note: 'Claude Sonnet 5.5, chosen over Sonnet 5 (0.859) by the eval' },
   { value: '0.417 → 0.917', label: 'follow-up recall@5', note: 'joining the previous question to a follow-up before searching' },
-  { value: '449', label: 'unit tests', note: 'plus 24 Playwright flows on Chromium, Firefox and iPhone in CI' },
+  { value: '475', label: 'unit tests', note: 'plus 24 Playwright flows on Chromium, Firefox and iPhone in CI' },
 ];
 
 const facts = [
@@ -434,7 +434,7 @@ export function TheNewspaperCaseStudy({ project }: { project: CustomProject }) {
                 Before cleanup deletes an article past its year, it writes the full record to Amazon S3, and only articles whose upload succeeded are deleted. A failed upload keeps the article for the next night and reports the run as failed to Datadog. The upload signs in through Vercel OIDC to an IAM role that can only write to the archive, so no AWS key is stored.
               </p>
               <p>
-                Every cron run and every question reports to Datadog, and eight monitors are kept as code. One caught a real failure: the provider refused the nightly price job for all ten symbols. The job now logs the reason per symbol, and later runs recovered. When the Datadog trial ended, alerting moved to UptimeRobot: each nightly job records its last run, and a health endpoint that checks every job and the archive is watched every five minutes.
+                Every cron run and every question reports to Datadog, and eight monitors are kept as code. One caught a real failure: the provider refused the nightly price job for all ten symbols. The job now logs the reason per symbol, and later runs recovered. When the Datadog trial ended, alerting moved to UptimeRobot: each nightly job records its last run, and a health endpoint watched every five minutes checks every job, the archive, any news feed that came back empty, and the daily cap on paid questions.
               </p>
             </div>
           </div>
@@ -446,7 +446,7 @@ export function TheNewspaperCaseStudy({ project }: { project: CustomProject }) {
               {[
                 'Every feature started as a written plan. A separate reviewer agent checked it against the code, and nothing was built until it approved, often after two or three rounds. Two of the six failures above were caught there; the eval and browser checks found the rest.',
                 'Tests came first and were seen failing. Before a change shipped, its key guards were removed on purpose to prove a test would fail without them.',
-                '449 unit tests across 39 files with Vitest, React Testing Library and MSW, which stands in for every outside API. 24 Playwright flows run against a production build and a seeded MongoDB, and fail if any request leaves the site.',
+                '475 unit tests across 39 files with Vitest, React Testing Library and MSW, which stands in for every outside API. 24 Playwright flows run against a production build and a seeded MongoDB, and fail if any request leaves the site.',
                 'Claude Code hooks run as the code is written: each edited file is linted, edits to env files and keys are blocked, and the type check and related tests run before a turn ends. A second model reviews each diff against the plan before it is committed.',
                 'GitHub Actions runs the type check, lint, unit tests and the Playwright suite on Chromium, Firefox and an iPhone profile for every pull request, and Claude reviews each one against the project rules and its plan, posting findings as inline comments.',
                 'A dated build log records every figure, decision and mistake, including the ones on this page.',
