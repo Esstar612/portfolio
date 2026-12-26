@@ -162,5 +162,25 @@ test.describe('case studies', () => {
       await expect(page.getByText('Finished at 13.5 seconds')).toBeVisible();
       await expect(page.getByText('Everything read')).toBeVisible();
     });
+    });
+  });
+});
+
+test.describe('design boards', () => {
+  test('board buttons and Next work from the keyboard and update the shown board', async ({ page }) => {
+    await page.goto('/design', { waitUntil: 'networkidle' });
+    const picker = page.getByRole('region', { name: /boards$/ });
+    const second = picker.getByRole('button', { name: 'Remind' });
+    await second.focus();
+    await expectVisibleFocusRing(second);
+    await page.keyboard.press('Enter');
+    await expect(second).toHaveAttribute('aria-pressed', 'true');
+    await expect(picker.getByRole('heading', { level: 2, name: 'Remind' })).toBeVisible();
+
+    const next = picker.getByRole('button', { name: 'Next board' });
+    await next.focus();
+    await page.keyboard.press('Space');
+    await expect(picker.getByRole('button', { name: 'Claim' })).toHaveAttribute('aria-pressed', 'true');
+    await expect(picker.getByRole('heading', { level: 2, name: 'Claim' })).toBeVisible();
   });
 });
