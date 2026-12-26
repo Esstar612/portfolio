@@ -450,7 +450,7 @@ export function FavoritePlacesCaseStudy({ project }: { project: CustomProject })
             </ul>
             <p className="mt-8 text-sm font-semibold text-theme-fg">Next</p>
             <p className="mt-2 text-sm leading-relaxed text-theme-fg-muted">
-              An LLM judge for note faithfulness, since the deterministic scorers cannot catch a reason that bends a note (a &ldquo;long, slow lunch&rdquo; presented as dinner). Pooling several eval runs to tighten thresholds, which today come from one run each. Measuring caching on production traffic, which is not traced today because it reads real users&rsquo; notes. And running the six web search eval cases, which score when the agent searches and whether it cites its sources; the deploy gate runs with web search off, so they have no scores yet.
+              An LLM judge for note faithfulness, since the deterministic scorers cannot catch a reason that bends a note (a &ldquo;long, slow lunch&rdquo; presented as dinner). Pooling several eval runs to tighten thresholds, which today come from one run each. Measuring caching on production traffic, which is not traced today because it reads real users&rsquo; notes. And the web search cases, which the deploy gate runs with search off: a first single run of all six passed both perfect-score gates, but the agent also searched on 2 of the 2 cases that needed no live check, cited sources on 3 of 4 live answers, and asked a question instead of recommending on one; repeating them and running them in the gate is next.
             </p>
           </div>
         </div>
