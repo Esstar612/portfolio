@@ -124,7 +124,7 @@ export const projects: Project[] = [
     tagline: 'A front page for the New York Times and the BBC that answers questions with cited sources, measured on a labelled eval before it shipped.',
     description:
       'Ask the news a question and get an answer built only from the coverage, with every claim linked to its article. Retrieval in Pinecone, answers from Claude with citations checked in code, follow-up threads, and a related-stories cutoff chosen on labelled data. Readers can sign in with GitHub to sync a watchlist, and every expired article is archived to S3 before it is deleted. Playwright on three browser engines, an AI review on every pull request, and Datadog monitors that caught a real failure.',
-    tags: ['Next.js', 'TypeScript', 'RAG', 'Pinecone', 'Claude', 'MongoDB', 'Auth.js', 'AWS S3', 'Playwright', 'Vitest', 'Datadog', 'GitHub Actions', 'Vercel'],
+    tags: ['Next.js', 'TypeScript', 'RAG', 'Pinecone', 'Claude', 'MongoDB', 'Auth.js', 'AWS S3', 'Playwright', 'Vitest', 'Datadog', 'UptimeRobot', 'GitHub Actions', 'Vercel'],
     thumbnail: '/images/projects/newspaper/home.jpg',
     featured: true,
     year: '2026',
