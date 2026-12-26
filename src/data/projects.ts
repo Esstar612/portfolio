@@ -108,7 +108,7 @@ export const projects: Project[] = [
     tagline: 'Six contract-clause classifiers, compared under rules written before the results existed, and a live review tool that serves the two that run locally.',
     description:
       'A contract review aid that flags 33 clause types for a lawyer to check. Behind it: six models compared on CUAD’s lawyer-labeled contracts, scored on 124 held-out contracts with pre-registered rules and contract-level intervals, and a deployment verified to reproduce the evaluated predictions flag for flag. In production, every review is logged to PostgreSQL with Gemini running in shadow beside the served model, and contracts are searchable in Elasticsearch and reachable by AI agents through an MCP server.',
-    tags: ['Python', 'PyTorch', 'Hugging Face', 'LLM evaluation', 'Claude', 'Gemini', 'FastAPI', 'PostgreSQL', 'Elasticsearch', 'MCP', 'React', 'Docker', 'Cloud Run', 'GKE'],
+    tags: ['Python', 'PyTorch', 'Hugging Face', 'LLM evaluation', 'Claude', 'Gemini', 'FastAPI', 'PostgreSQL', 'Elasticsearch', 'MCP', 'React', 'Docker', 'Cloud Run', 'GKE', 'GitHub Actions'],
     thumbnail: '/images/projects/clause-review/results.jpg',
     featured: true,
     year: '2026',

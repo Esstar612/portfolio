@@ -12,7 +12,7 @@ const stats = [
   { value: '192', label: 'scored agent runs gate every agent deploy', note: '32 cases x 3 repetitions x 2 providers' },
   { value: '1.000', label: 'grounded, on both providers', note: 'no invented or foreign place in any gated run' },
   { value: '39%', label: 'lower Claude input cost', note: '$2.19 to $1.34 on 96 runs, from prompt caching' },
-  { value: '422', label: 'automated tests', note: '291 agent (pytest) and 131 app (Flutter)' },
+  { value: '487', label: 'automated tests', note: '291 agent (pytest), 65 backend (Vitest) and 131 app (Flutter)' },
 ];
 
 const facts = [
@@ -315,7 +315,7 @@ export function FavoritePlacesCaseStudy({ project }: { project: CustomProject })
                 </div>
                 <div className={card} style={cardStyle}>
                   <p className="font-semibold text-theme-fg">Express backend</p>
-                  <p className="mt-1 text-theme-fg-muted">Node.js on Cloud Run. Gemini on Vertex AI for summaries, tags and smart search; geocoding; export and account deletion.</p>
+                  <p className="mt-1 text-theme-fg-muted">Node.js on Cloud Run. Gemini on Vertex AI for summaries, tags and smart search; geocoding; export and account deletion. 65 tests run before every deploy, and a failure stops it.</p>
                 </div>
                 <div className={card} style={{ ...cardStyle, borderColor: 'var(--color-accent)' }}>
                   <p className="font-semibold text-theme-fg">Outing agent</p>

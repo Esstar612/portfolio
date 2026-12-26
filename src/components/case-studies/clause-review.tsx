@@ -23,7 +23,7 @@ const facts = [
   { label: 'Role', value: 'Solo: data, labeling rules, models, evaluation, service, deployment, front end' },
   { label: 'Data', value: 'CUAD v1: 510 commercial contracts labeled by lawyers, 33 clause types used, CC BY 4.0' },
   { label: 'Built with', value: 'Python, scikit-learn, PyTorch and Hugging Face, Claude, Gemini and Fireworks APIs, FastAPI, PostgreSQL, Elasticsearch, MCP, React and Vite, Docker, Cloud Run, GKE, Vercel' },
-  { label: 'Record', value: '23 September to 4 October 2026: over 70 commits, a dated build log, every plan reviewed before code, 267 tests. Extended on 26 December with production logging, search and agent access' },
+  { label: 'Record', value: '23 September to 4 October 2026: over 70 commits, a dated build log, every plan reviewed before code, 267 tests. Extended on 26 December with production logging, search and agent access, and GitHub Actions CI that rebuilds the CUAD data from its public release and runs 374 tests and the React tests on every push' },
 ];
 
 const rules = [
