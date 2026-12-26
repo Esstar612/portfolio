@@ -137,9 +137,9 @@ export const projects: Project[] = [
     slug: 'favorite-places',
     layout: 'custom',
     title: 'Favorite Places',
-    tagline: 'Save the places you love, then ask a tool-calling agent to plan an outing from them. Every deploy is gated on 192 scored eval runs.',
+    tagline: 'Save the places you love, then ask a tool-calling agent to plan an outing from them. Every agent deploy is gated on 192 scored eval runs.',
     description:
-      'A Flutter app for Android and the web, rebuilt around an outing planner: a Python agent on FastAPI and LangGraph that runs on Claude or GPT behind one provider interface, reads only your own saved places, asks one clarifying question when a request is vague, and shows every tool call it made. An eval suite in LangSmith scores tool use and answers on both providers before every Cloud Run deploy.',
+      'A Flutter app for Android and the web, rebuilt around an outing planner: a Python agent on FastAPI and LangGraph that runs on Claude or GPT behind one provider interface, reads only your own saved places, asks one clarifying question when a request is vague, and shows every tool call it made. An eval suite in LangSmith scores tool use and answers on both providers before every agent deploy.',
     tags: ['Flutter', 'Python', 'LangGraph', 'FastAPI', 'LangSmith', 'Claude', 'OpenAI', 'Gemini', 'Firebase', 'Cloud Run', 'GitHub Actions'],
     thumbnail: '/images/projects/favorite-places/v2-cover.jpg',
     featured: true,

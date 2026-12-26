@@ -9,7 +9,7 @@ import type { CustomProject } from '@/data/projects';
 const IMG = '/images/projects/favorite-places';
 
 const stats = [
-  { value: '192', label: 'scored agent runs gate every deploy', note: '32 cases x 3 repetitions x 2 providers' },
+  { value: '192', label: 'scored agent runs gate every agent deploy', note: '32 cases x 3 repetitions x 2 providers' },
   { value: '1.000', label: 'grounded, on both providers', note: 'no invented or foreign place in any gated run' },
   { value: '39%', label: 'lower Claude input cost', note: '$2.19 to $1.34 on 96 runs, from prompt caching' },
   { value: '394', label: 'automated tests', note: '263 agent (pytest) and 131 app (Flutter)' },
@@ -18,8 +18,8 @@ const stats = [
 const facts = [
   { label: 'Role', value: 'Solo: product, design, app, backend, agent, evals, infrastructure' },
   { label: 'Built with', value: 'Flutter, Python, FastAPI, LangGraph, LangSmith, Node.js, Firebase, Cloud Run' },
-  { label: 'Models', value: 'Claude Sonnet 5 and GPT-6 Sol for the agent, Gemini on Vertex AI for notes and search' },
-  { label: 'Shipped', value: '101 merged pull requests, each small enough to review in one sitting' },
+  { label: 'Models', value: 'Claude Sonnet 5 for the agent in production, GPT-6 Sol alongside it in evals, Gemini 2.5 Flash-Lite on Vertex AI for notes, tags and search' },
+  { label: 'Shipped', value: '101 merged pull requests, split into small stacked PRs' },
 ];
 
 const pillars = [
@@ -36,7 +36,7 @@ const pillars = [
   {
     kicker: 'The platform',
     title: 'Evals, deploys and credentials treated as product work',
-    body: 'Every agent deploy waits on a LangSmith eval suite across both providers. Deploys authenticate through Workload Identity Federation, the backend moved to Vertex AI on its own service account, and no long-lived Google Cloud key remains in the project.',
+    body: 'Every agent deploy waits on a LangSmith eval suite across both providers. CI deploys authenticate through Workload Identity Federation, the backend moved to Vertex AI on its own service account, and no service account key remains in the project.',
   },
 ];
 
@@ -87,7 +87,7 @@ const iterations = [
   },
   {
     title: 'Fixing the tool, not raising the budget',
-    body: 'About 1 in 6 runs went over the tool-call budget. The runs showed both models calling plan_route once per leg, because it always reordered stops nearest-first. Making it keep the order asked for took Claude from 0.827 to 0.973 and GPT from 0.840 to 0.907.',
+    body: 'About 1 in 6 runs went over the tool-call budget. The runs showed both models calling plan_route once per leg, because it always reordered stops nearest-first. Making it keep the order asked for, with a prompt to call it once, took Claude from 0.827 to 0.973 and GPT from 0.840 to 0.907.',
   },
   {
     title: 'Pass bars written before the run',
@@ -125,7 +125,7 @@ const decisions = [
     why: 'Recruiters try the app as guests. Since a new guest costs nothing, spend is capped by a global hourly limit, a workspace spend limit and a billing alert, not by the per-user limit.',
   },
   {
-    choice: 'Workload Identity Federation for every deploy',
+    choice: 'Workload Identity Federation for every CI deploy',
     over: 'Service account keys in GitHub secrets',
     why: 'Short-lived credentials, limited to this repository’s ID and the main branch. The backend then moved from a Gemini API key to Vertex AI on its own service account.',
   },
@@ -351,7 +351,7 @@ export function FavoritePlacesCaseStudy({ project }: { project: CustomProject })
             <Eyebrow n="06">Evals as a deploy gate</Eyebrow>
             <Heading>No agent change ships without 192 scored runs</Heading>
             <p className="mt-5 text-base leading-relaxed text-theme-fg-muted">
-              Every push to main that changes agent code runs the full suite on both providers: 32 cases over fixture users, including multi-stop day plans, requests nothing fits, a user with no notes, another user&rsquo;s data, and vague requests that should get a question. Two gates must be perfect, and every other scorer must clear its provider&rsquo;s threshold.
+              Every push to main that changes agent code runs the full suite on both providers: 32 cases over fixture users, including multi-stop day plans, requests nothing fits, places with no notes, another user&rsquo;s data, and vague requests that should get a question. Two gates must be perfect, and every other scorer must clear its provider&rsquo;s threshold.
             </p>
 
             <div className="mt-8 grid gap-3 sm:grid-cols-4">
@@ -439,7 +439,7 @@ export function FavoritePlacesCaseStudy({ project }: { project: CustomProject })
                 'Live on Firebase Hosting and Cloud Run. A guest can plan an outing from the sample places with no sign-up and see every tool call behind the answer.',
                 'Across every gated deploy, neither model recommended a place the user had not saved or that belonged to someone else.',
                 'Turning on Anthropic prompt caching cut the eval suite’s Claude input cost from $2.19 to $1.34 on the same 96 runs, with every quality gate still passing.',
-                'No long-lived Google Cloud keys remain: deploys use Workload Identity Federation, and both services use their own service accounts.',
+                'No service account keys remain: CI deploys use Workload Identity Federation, and both services use their own service accounts.',
               ].map((r) => (
                 <li key={r} className="flex items-start gap-3 text-sm leading-relaxed text-theme-fg-muted">
                   <span className="mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-theme-accent" />
@@ -449,7 +449,7 @@ export function FavoritePlacesCaseStudy({ project }: { project: CustomProject })
             </ul>
             <p className="mt-8 text-sm font-semibold text-theme-fg">Next</p>
             <p className="mt-2 text-sm leading-relaxed text-theme-fg-muted">
-              An LLM judge for note faithfulness, since the deterministic scorers cannot catch a reason that bends a note (a &ldquo;long, slow lunch&rdquo; presented as dinner). Pooling several runs per prompt to tighten thresholds. And measuring caching on production traffic, which is not traced today because it reads real users&rsquo; notes.
+              An LLM judge for note faithfulness, since the deterministic scorers cannot catch a reason that bends a note (a &ldquo;long, slow lunch&rdquo; presented as dinner). Pooling several eval runs to tighten thresholds, which today come from one run each. And measuring caching on production traffic, which is not traced today because it reads real users&rsquo; notes.
             </p>
           </div>
         </div>
