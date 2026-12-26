@@ -1,515 +1,211 @@
-import Link from 'next/link';
-import Image from 'next/image';
-import { ArrowLeft, ArrowUpRight, FileText, Github } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { Tag } from '@/components/ui/tag';
-import { Section } from '@/components/ui/section';
+import { BoardFigure, BoardFrame, NoteTag, ShipBoard } from '@/components/ui';
+import { CaseHeader, CaseShell, Facts, Fold, Folds, MetricTable, Part, Piece, Prose } from '@/components/case-studies/case-layout';
+import { AskDemo } from '@/components/case-studies/ask-demo';
 import { CutoffExplorer } from '@/components/case-studies/cutoff-explorer';
 import type { CustomProject } from '@/data/projects';
 
 const IMG = '/images/projects/newspaper';
-const REPO = 'https://github.com/Esstar612/newspaper';
-const RESULTS = `${REPO}#-measured-not-guessed`;
+const BOARDS = `${IMG}/boards`;
+const BOARD = { width: 1600, height: 1125, phone: false } as const;
+const LIVE = { width: 1600, height: 1000, phone: false } as const;
+const RETRIEVED = 8;
 
-// Every figure on this page is in the newspaper repo's README or comes from its eval files.
-const stats = [
-  { value: '0.969', label: 'retrieval recall@5', note: 'Pinecone search on 40 labelled questions over a 1,027-article snapshot' },
-  { value: '0.943', label: 'citation precision', note: 'Claude Sonnet 5.5, chosen over Sonnet 5 (0.859) by the eval' },
-  { value: '0.417 → 0.917', label: 'follow-up recall@5', note: 'joining the previous question to a follow-up before searching' },
-  { value: '475', label: 'unit tests', note: 'plus 24 Playwright flows on Chromium, Firefox and iPhone in CI' },
+const toc = [
+  { id: 'problem', label: 'The problem' },
+  { id: 'design', label: 'Design to shipped' },
+  { id: 'works', label: 'How it works' },
+  { id: 'numbers', label: 'Measured' },
+  { id: 'wrong', label: 'What did not work' },
 ];
 
 const facts = [
   { label: 'Role', value: 'Solo: ingestion, search, the answer pipeline, evaluation, interface, tests, CI and monitoring' },
-  { label: 'Data', value: 'Eleven New York Times and BBC RSS feeds, about 120 to 210 new articles a day, kept for a year' },
-  { label: 'Built with', value: 'Next.js 16, TypeScript, MongoDB Atlas, Pinecone, Claude Sonnet 5.5, Auth.js, Amazon S3, Vitest, Playwright, GitHub Actions, Claude Code, Datadog, UptimeRobot, Vercel' },
-  { label: 'Record', value: '29 September to 4 October 2026: 26 merged pull requests, every feature planned and reviewed before code' },
-];
-
-const pipeline = [
-  { step: 'Ask', body: 'One box searches headlines as you type and asks on Enter, scoped to the open section and a chosen window: any time, past week, month or year.' },
-  { step: 'Search', body: 'Pinecone finds the 8 articles nearest the question, filtered by section and date. A follow-up searches together with the question before it.' },
-  { step: 'Read', body: 'MongoDB supplies each article’s headline and summary. Claude sees only these, as search results with citations enabled.' },
-  { step: 'Answer', body: 'Claude Sonnet 5.5 is told to answer only from the results and to say so plainly when they do not answer the question.' },
-  { step: 'Check', body: 'A citation survives only if it quotes a result exactly. Links come only from the retrieved articles, and the page renders text, never HTML.' },
-  { step: 'Show', body: 'The answer with numbered sources, then the related stories that clear a measured relevance cutoff, newest first.' },
-];
-
-const models = [
-  { measure: 'Citation precision', a: '0.859', b: '0.943' },
-  { measure: 'Refusal accuracy (8 unanswerable)', a: '0.75', b: '0.875' },
-  { measure: 'Rubric, of 5 (blind judge)', a: '4.47', b: '4.69' },
-  { measure: 'Output tokens for 40 answers', a: '5,366', b: '3,773' },
-];
-
-const followups = [
-  { label: 'Follow-up alone', recall: 0.417, mrr: 0.375 },
-  { label: 'Joined with the previous question', recall: 0.917, mrr: 0.611 },
-];
-
-const pages = [
-  {
-    title: 'Home',
-    src: `${IMG}/home.jpg`,
-    alt: 'The Newspaper front page in light mode: the masthead and date, a markets ticker, a lead story and feature cards',
-    summary: 'A printed front page, rebuilt every visit from the database.',
-    points: [
-      'The 22 newest stories: the newest one with a picture leads, then nine features and twelve in brief. A story without a photo never leads; it goes to the text column.',
-      'A markets ticker under the date, linking to the Markets page.',
-      'Rendered on the server from MongoDB on each request, so it shows whatever last night’s ingest brought in.',
-    ],
-  },
-  {
-    title: 'News',
-    src: `${IMG}/ask-suggestions.jpg`,
-    alt: 'The News page with the search box open: an Ask option above five matching headlines',
-    summary: 'Seven sections, one box that searches and answers.',
-    points: [
-      'Top Stories, World, Business, Technology, Science, Health and Sports, from eleven New York Times and BBC RSS feeds kept for a year. The section lives in the URL, and arrow keys move between tabs.',
-      'Typing lists matching headlines; Enter asks the question and returns a cited answer with related stories, covered in detail below.',
-      'The When filter narrows search and Ask to the past week, month or year. Stories load 20 at a time with no duplicates.',
-    ],
-  },
-  {
-    title: 'Markets',
-    src: `${IMG}/markets.jpg`,
-    alt: 'The Markets page in light mode: an Apple price chart over three months beside a watchlist of ten stocks',
-    summary: 'A watchlist and price charts that survive a provider outage.',
-    points: [
-      'Ten stocks from marketdata.app. Quotes are cached for five minutes on the server and in the browser, so a return visit shows prices at once and refreshes them in the background.',
-      'When the provider fails, the page shows the last known prices under a banner, or a retry button when there are none. The chart reads stored history, so it keeps working.',
-      'One month to one year of price history, saved to MongoDB by a nightly job. Prices convert to any currency Frankfurter lists.',
-      'Readers can remove or add any of the ten symbols. Signed out, the list is saved on the device; signed in with GitHub, it follows the account, and a device’s saved list is merged in the first time it signs in.',
-      'Four Playwright flows, including a quote outage that must leave the chart on screen.',
-    ],
-  },
-  {
-    title: 'Weather',
-    src: `${IMG}/weather.jpg`,
-    alt: 'The Weather page for London: current conditions, then temperature and humidity forecast charts',
-    summary: 'Any city, or wherever you are.',
-    points: [
-      'City search suggests up to five places as you type. With location permission, the page loads your local weather on arrival and names the place by reverse geocoding.',
-      'Current conditions with the local time, then five-day charts of temperature and humidity and a breakdown of conditions.',
-      'OpenWeatherMap sits behind server routes, so the API key never reaches the browser. Six tests on the weather route and two Playwright flows cover it.',
-    ],
-  },
-];
-
-const failures = [
-  {
-    title: 'Telling Claude the date made answers worse',
-    body: 'Giving each result its publication date and the model today’s date dropped citation precision from 0.943 to 0.885 and the rubric from 4.69 to 4.32: answers volunteered dates the cited text did not contain. The change was reverted, and dates moved into the interface as the When filter.',
-  },
-  {
-    title: 'A cleanup plan would have deleted every article',
-    body: 'Keeping a year of news meant an unfiltered delete query limited to the nightly count, and MongoDB reads a limit of 0 as no limit. Plan review caught it before any code: the first night would have emptied both databases. The route now skips the query, and a test fails without that guard.',
-  },
-  {
-    title: 'The first related stories were mostly noise',
-    body: 'Showing all 8 retrieved articles under an answer gave 7 unrelated stories for a question about Scott Bessent’s tax settlement. A cutoff measured on the labelled set cut it to the one article the answer cited.',
-  },
-  {
-    title: 'Questions matched no headlines',
-    body: 'The first design filtered the grid by the question’s exact words, so a real question returned zero stories. The grid now shows what search found by meaning, and keyword matching is only the fallback.',
-  },
-  {
-    title: 'Development mode would have doubled paid calls',
-    body: 'React runs page-load effects twice in development, so starting the request when the answer panel loaded would have sent two paid calls per question. The request starts from the submit handler, and a test proves one call per question.',
-  },
-  {
-    title: 'A new model rejected the settings the old one took',
-    body: 'Sonnet 5.5 answers a request with thinking disabled with an error. The eval found it on its first run, before any reader did, and the code now sends each model the setting it accepts.',
-  },
+  { label: 'Stack', value: 'Next.js, TypeScript, MongoDB, Pinecone, Claude, Auth.js, Amazon S3, Vitest, Playwright, GitHub Actions' },
+  { label: 'Outcome', value: '0.969 retrieval recall@5 and 0.943 citation precision on labelled questions, measured before it shipped' },
+  { label: 'Checked', value: '480 unit tests and 47 Playwright tests in CI on Chromium, Firefox and an iPhone profile, including axe on 11 page states in both themes' },
 ];
 
 const decisions = [
-  {
-    choice: 'Citations checked in code',
-    over: 'Trusting what the model says it cited',
-    why: 'Every citation must quote a retrieved result exactly, or it is dropped. A link can only point to an article that was actually searched.',
-  },
-  {
-    choice: 'A cutoff measured on labelled data',
-    over: 'A threshold picked by eye',
-    why: 'At 0.35 the eval kept all 47 labelled answers and dropped 233 of 273 other results. Any guess between 0.3 and 0.5 would have looked reasonable.',
-  },
-  {
-    choice: 'Dates in the interface',
-    over: 'Dates in the prompt',
-    why: 'The prompt version measured worse. A reader choosing "past week" gets recent results without the model narrating dates it cannot cite.',
-  },
-  {
-    choice: 'A year of news, with a ceiling',
-    over: 'Seven days of retention',
-    why: 'A year is about 91 MB at the busiest measured day, 18% of the free database tier, and a 100,000-article ceiling caps it near a quarter.',
-  },
-  {
-    choice: 'A text layout for stories without a photo',
-    over: 'Scraping publisher pages for images',
-    why: 'About one story in thirty arrives from its feed without a picture. It never leads the page; it moves to the text column, as a printed paper would do.',
-  },
-  {
-    choice: 'RSS feeds and a nightly price cron',
-    over: 'Live news and market APIs on every request',
-    why: 'The news APIs failed silently from production, and the market provider allows one IP. Feeds need no key, and charts read MongoDB.',
-  },
+  { choice: 'Citations checked in code', why: 'Every citation must quote a retrieved result exactly, or it is dropped. A link can only point to an article that was actually searched.' },
+  { choice: 'Dates in the interface, not the prompt', why: 'The prompt version measured worse. A reader choosing “past week” gets recent results without the model narrating dates it cannot cite.' },
+  { choice: 'A year of news, with a ceiling', why: 'A year is about 91 MB at the busiest measured day, 18% of the free database tier, and a 100,000-article ceiling caps it near a quarter.' },
+  { choice: 'RSS feeds and a nightly price job', why: 'The news APIs failed silently from production, and the market provider allows one IP. Feeds need no key, and charts read MongoDB.' },
 ];
 
-function Eyebrow({ n, children }: { n: string; children: React.ReactNode }) {
+function Slots({ hits, total, label }: { hits: number; total: number; label: string }) {
   return (
-    <p className="mb-3 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.12em] text-act">
-      <span className="font-mono text-ink2">{n}</span>
-      {children}
-    </p>
-  );
-}
-
-function Heading({ children }: { children: React.ReactNode }) {
-  return <h2 className="font-display text-2xl font-normal tracking-tight text-ink md:text-3xl">{children}</h2>;
-}
-
-const card = 'rounded-2xl p-5';
-const cardStyle = { border: '1px solid var(--line)', background: 'var(--surface)' };
-
-function Shot({ src, alt, priority, sizes }: { src: string; alt: string; priority?: boolean; sizes: string }) {
-  return (
-    <div className="relative aspect-[1360/900] overflow-hidden rounded-2xl" style={{ border: '1px solid var(--line)', background: 'var(--board)' }}>
-      <Image src={src} alt={alt} fill sizes={sizes} quality={90} className="object-cover object-top" priority={priority} />
+    <div className="slots" role="img" aria-label={label}>
+      {Array.from({ length: total }, (_, i) => (
+        <span key={i} className={i < hits ? 'hit' : undefined} />
+      ))}
     </div>
-  );
-}
-
-function FollowupChart() {
-  return (
-    <figure className={card} style={cardStyle}>
-      <div className="space-y-5">
-        {followups.map((f) => (
-          <div key={f.label}>
-            <p className="text-xs font-medium text-ink">{f.label}</p>
-            {[
-              { name: 'Recall@5', value: f.recall },
-              { name: 'MRR@8', value: f.mrr },
-            ].map((m) => (
-              <div key={m.name} className="mt-2 grid grid-cols-[4.5rem_1fr_3rem] items-center gap-3">
-                <span className="text-xs text-ink2">{m.name}</span>
-                <div className="h-2 rounded-full" style={{ background: 'var(--board)' }}>
-                  <div
-                    className="h-2 rounded-full"
-                    role="img"
-                    aria-label={`${f.label}, ${m.name} ${m.value.toFixed(3)}`}
-                    style={{ width: `${m.value * 100}%`, background: f.recall > 0.5 ? 'var(--act)' : 'var(--ink2)' }}
-                  />
-                </div>
-                <span className="text-right font-mono text-xs text-ink">{m.value.toFixed(3)}</span>
-              </div>
-            ))}
-          </div>
-        ))}
-      </div>
-      <figcaption className="mt-5 text-xs leading-relaxed text-ink2">
-        Six labelled follow-ups such as &ldquo;Who is taking over as chief executive of Mattel?&rdquo; then &ldquo;What is the outgoing chief going to do next?&rdquo;. With the join, every follow-up had a labelled answer in its top 3. Retrieval only, no model calls.
-      </figcaption>
-    </figure>
   );
 }
 
 export function TheNewspaperCaseStudy({ project }: { project: CustomProject }) {
+  const actions = [
+    ...(project.links.live ? [{ label: 'Ask a question', href: `${project.links.live}/news` }] : []),
+    ...(project.links.github ? [{ label: 'Code', href: project.links.github, secondary: true, icon: 'github' as const }] : []),
+  ];
   return (
-    <div>
-      <section className="mx-auto max-w-[1100px] px-6 pb-12 pt-28 md:pt-32 lg:px-8">
-        <Link href="/projects" className="mb-8 inline-flex items-center gap-1.5 text-sm text-ink2 transition-colors hover:text-act">
-          <ArrowLeft className="h-3.5 w-3.5" /> All Projects
-        </Link>
-
-        <p className="mb-3 text-xs font-medium uppercase tracking-[0.1em] text-act">{project.year}</p>
-        <h1 className="font-display text-3xl font-normal tracking-tight text-ink md:text-4xl lg:text-5xl">{project.title}</h1>
-        <p className="mt-4 max-w-2xl text-lg text-ink2">{project.tagline}</p>
-
-        <div className="mt-6 flex flex-wrap gap-2">
-          {project.tags.map((tag) => (
-            <Tag key={tag}>{tag}</Tag>
-          ))}
-        </div>
-
-        <div className="mt-8 flex flex-wrap gap-3">
-          {project.links.live && (
-            <Button href={`${project.links.live}/news`} external>
-              Ask it something <ArrowUpRight className="h-4 w-4" />
-            </Button>
-          )}
-          {project.links.github && (
-            <Button href={project.links.github} variant="secondary" external>
-              <Github className="h-4 w-4" /> View Source
-            </Button>
-          )}
-          <Button href={RESULTS} variant="secondary" external>
-            <FileText className="h-4 w-4" /> Eval results
-          </Button>
-        </div>
-        <p className="mt-4 max-w-2xl text-sm text-ink2">
-          Ask shares a daily limit across all visitors, so it may tell you to try again later.
-        </p>
-      </section>
-
-      <div className="mx-auto max-w-[1100px] px-6 lg:px-8">
-        <Shot
-          src={`${IMG}/ask-thread.jpg`}
-          alt="A follow-up thread in The Newspaper: the first question collapsed, a cited answer to the follow-up, and the New York Times source marked as used in both answers"
-          sizes="(max-width: 1100px) 100vw, 1100px"
-          priority
-        />
-
-        <div className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-4">
-          {stats.map((s) => (
-            <div key={s.label} className={card} style={cardStyle}>
-              <p className="font-display text-2xl text-ink md:text-3xl">{s.value}</p>
-              <p className="mt-1 text-sm font-medium text-ink">{s.label}</p>
-              <p className="mt-2 text-xs leading-relaxed text-ink2">{s.note}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      <Section divider className="py-16 md:py-20">
-        <div className="mx-auto max-w-3xl space-y-20">
-          <div className="space-y-4 text-lg leading-relaxed text-ink">
-            <p>The Newspaper is a news site built on the New York Times and the BBC, with markets and weather pages beside it. You can ask its news pages a question, and every answer shows the articles it came from.</p>
-            <p className="text-base text-ink2">
-              Behind the box is a retrieval pipeline measured on a labelled set before it shipped: which model answers, how follow-ups search, and which related stories appear were each decided by a number, not a demo.
-            </p>
-          </div>
-
-          <dl className="grid gap-x-8 gap-y-5 sm:grid-cols-2">
-            {facts.map((f) => (
-              <div key={f.label}>
-                <dt className="text-xs font-semibold uppercase tracking-[0.1em] text-ink2">{f.label}</dt>
-                <dd className="mt-1 text-sm leading-relaxed text-ink2">{f.value}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </Section>
-
-      <section className="mx-auto max-w-[1100px] px-6 pb-16 lg:px-8">
-        <div className="mx-auto max-w-3xl">
-          <Eyebrow n="01">The app</Eyebrow>
-          <Heading>Four pages: home, news, markets and weather</Heading>
-          <p className="mt-5 text-base leading-relaxed text-ink2">
-            Each page has its own data source and its own plan for when that source fails. All four share one header, light and dark themes that clear WCAG AA contrast, and an end-to-end suite that runs them on desktop and phone browsers.
+    <CaseShell
+      toc={toc}
+      header={
+        <>
+          <CaseHeader title={project.title} lead="A front page for the New York Times and the BBC that answers questions, and shows the articles every answer came from." actions={actions} />
+          <Facts items={facts} />
+        </>
+      }
+      hero={
+        <BoardFrame layout="pics">
+          <BoardFigure
+            big
+            label="Shipped: the front page"
+            src={`${IMG}/home.jpg`}
+            alt="The Newspaper front page: the masthead and date, a markets ticker, a lead story and feature cards"
+            width={2720}
+            height={1800}
+            priority
+            sizes="(max-width: 1040px) 92vw, 960px"
+            figureWidth="min(960px, 100%)"
+          />
+        </BoardFrame>
+      }
+    >
+      <Part id="problem" title="A news site tells you what is new, not what happened" first>
+        <Prose>
+          <p className="prose">
+            To find out what was settled, or why it matters, you have to find the right article and read it. A chatbot answers at once, and may invent the answer.
           </p>
-        </div>
-        <div className="mt-12 space-y-16">
-          {pages.map((p, i) => (
-            <div key={p.title} className={`grid items-center gap-8 md:gap-10 ${i % 2 ? 'md:grid-cols-[1fr_1.7fr]' : 'md:grid-cols-[1.7fr_1fr]'}`}>
-              <div className={i % 2 ? 'md:order-2' : undefined}>
-                <Shot src={p.src} alt={p.alt} sizes="(max-width: 768px) 100vw, 680px" />
-              </div>
-              <div>
-                <p className="font-mono text-xs text-ink2">{String(i + 1).padStart(2, '0')} / 04</p>
-                <h3 className="mt-1 font-display text-2xl text-ink">{p.title}</h3>
-                <p className="mt-2 text-base text-ink">{p.summary}</p>
-                <ul className="mt-4 space-y-2.5">
-                  {p.points.map((point) => (
-                    <li key={point} className="flex gap-3 text-sm leading-relaxed text-ink2">
-                      <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-act" aria-hidden />
-                      {point}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
+          <p className="prose">So the question was whether every sentence could be traced to coverage the site holds, and whether the site would say so when it could not answer.</p>
+        </Prose>
+      </Part>
 
-      <Section divider className="py-16 md:py-20">
-        <div className="mx-auto max-w-3xl space-y-20">
-          <div>
-            <Eyebrow n="02">The problem</Eyebrow>
-            <Heading>A news site tells you what is new, not what happened</Heading>
-            <div className="mt-5 space-y-4 text-base leading-relaxed text-ink2">
-              <p>
-                Headlines answer &ldquo;what is new?&rdquo;. A reader who wants to know what Bessent settled with the I.R.S., or why it matters, has to find the right article and read it. A chatbot will answer instantly, and may invent the answer.
+      <Part id="design" title="Design to shipped" lead="I direct the design on boards made in Claude Design, then build and test it. One box, an honest list under the answer, and a header that only states what it knows.">
+        <Piece title="Search and Ask became one box">
+          <div className="split">
+            <div className="stack" style={{ gap: 16 }}>
+              <p className="prose">
+                Search and Ask used to be two toggles, so you had to decide first. Now one ARIA combobox searches headlines as you type and asks when you press Enter. Arrow keys move, Escape closes, / jumps to the box, and focus never leaves the field.
               </p>
-              <p>
-                So the question here was not &ldquo;can a model summarise news?&rdquo; but &ldquo;can every sentence be traced to coverage the site actually holds, and can the system say so when it cannot answer?&rdquo;
-              </p>
+              <p className="prose">This is a working copy. Put the mouse down and try it. The pink line shows what a screen reader announces at each step.</p>
+            </div>
+            <div className="board" style={{ padding: 28 }}>
+              <AskDemo />
             </div>
           </div>
+          <ShipBoard
+            name="Search box"
+            board={[{ src: `${BOARDS}/board-D2-HeaderTyping.webp`, alt: 'The open search box: an Ask row above one matching article', ...BOARD }]}
+            shipped={[{ src: `${BOARDS}/live-D2-typing-headline-matches-dark.webp`, alt: 'The shipped box typing Christmas: Ask first, then five articles, with keyboard hints underneath', ...LIVE }]}
+          />
+        </Piece>
 
-          <div>
-            <Eyebrow n="03">How an answer is made</Eyebrow>
-            <Heading>Six steps, and the model only writes one of them</Heading>
-            <ol className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              {pipeline.map((p, i) => (
-                <li key={p.step} className={card} style={i === 4 ? { ...cardStyle, borderColor: 'var(--act)' } : cardStyle}>
-                  <p className="font-mono text-xs text-ink2">{String(i + 1).padStart(2, '0')}</p>
-                  <h3 className="mt-1 text-sm font-semibold text-ink">{p.step}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-ink2">{p.body}</p>
-                </li>
-              ))}
-            </ol>
-            <p className="mt-6 text-sm leading-relaxed text-ink2">
-              Questions are rate-limited before any paid call, ten per visitor an hour and 200 a day for the site. When Ask is over its limit or unavailable, the same box falls back to keyword search, so the page never dead-ends.
+        <Piece title="Fewer stories under the answer, and a truer label">
+          <div className="split">
+            <div className="stack" style={{ gap: 14 }}>
+              <NoteTag className="self-start">First version: every search result</NoteTag>
+              <Slots hits={1} total={RETRIEVED} label="Eight stories shown, one of them related" />
+              <p className="soft">Search always returns eight. For a question about Scott Bessent’s tax settlement, seven of them had nothing to do with it.</p>
+            </div>
+            <div className="stack" style={{ gap: 14 }}>
+              <NoteTag className="self-start">Shipped: related stories</NoteTag>
+              <Slots hits={1} total={1} label="One story shown, the one the answer cites" />
+              <p className="soft">A relevance cutoff measured on labelled questions keeps the one the answer cites.</p>
+            </div>
+          </div>
+          <p className="prose">
+            At a cutoff of 0.35, every one of 47 labelled answers stayed and 233 of 273 other results went. The board called the list “stories matching your question”; the shipped page says “related”, because search ranks by meaning, not by matching words. Drag the cutoff yourself:
+          </p>
+          <CutoffExplorer />
+          <BoardFrame layout="pics">
+            <BoardFigure big label="Board: an answer" src={`${BOARDS}/board-D3-HeaderAnswer.webp`} alt="An answer to What did Bessent settle with the IRS, with one cited article and Stories matching your question below" {...BOARD} sizes="(max-width: 980px) 88vw, 820px" figureWidth="min(820px, 100%)" />
+          </BoardFrame>
+        </Piece>
+
+        <Piece title="A header that states only what it knows">
+          <p className="prose">
+            The board’s header said “Updated 4 min ago”, a time the page had no data for. The shipped header shows one the database does have: when the newest story was published.
+          </p>
+          <ShipBoard
+            name="News header"
+            board={[{ src: `${BOARDS}/board-D1-HeaderRest.webp`, alt: 'Latest News at rest: the search box, section tabs, and 20 articles, Updated 4 min ago', ...BOARD }]}
+            shipped={[{ src: `${BOARDS}/live-D1-news-at-rest-dark.webp`, alt: 'The shipped Latest News page: the same box and tabs, with 20 articles and Newest story 11 hours ago', ...LIVE }]}
+          />
+        </Piece>
+
+        <Piece title="A follow-up stays inside the answer">
+          <p className="prose">
+            The first answer folds up, the next one opens under it, and sources keep their numbers. Behind it, search joins the new question to the one before, which took recall@5 on follow-ups from 0.417 to 0.917.
+          </p>
+          <ShipBoard
+            name="Follow-up thread"
+            board={[{ src: `${BOARDS}/board-D4-HeaderFollowUp.webp`, alt: 'A follow-up thread: the first question collapsed above the second answer', ...BOARD }]}
+            shipped={[{ src: `${IMG}/ask-thread.jpg`, alt: 'The shipped thread: Why does it matter that he oversees the IRS, under the first question, with one article used in both answers', width: 2720, height: 1800, phone: false }]}
+          />
+        </Piece>
+      </Part>
+
+      <Part id="works" title="How it works" lead="Open the parts you care about.">
+        <Folds>
+          <Fold title="Six steps, and the model only writes one">
+            <p>Ask, search, read, answer, check, show. Pinecone finds the 8 nearest articles, MongoDB supplies their headline and summary, and Claude answers only from those.</p>
+          </Fold>
+          <Fold title="A citation survives only if it quotes a result exactly">
+            <p>Links come only from the retrieved articles, and the page renders text, never HTML.</p>
+          </Fold>
+          <Fold title="When something fails, the site says so">
+            <p>Over its limit or offline, Ask falls back to keyword search in the same box. Markets shows the last known prices under a banner. A broken feed cannot empty the site.</p>
+          </Fold>
+          <Fold title="Tests that are proven to catch bugs">
+            <p>
+              480 unit tests and 47 Playwright tests on Chromium, Firefox and an iPhone profile. Before a change ships, its guards are removed on purpose to prove a test would fail.
             </p>
-          </div>
-
-          <div>
-            <Eyebrow n="04">Measured, not guessed</Eyebrow>
-            <Heading>An eval decided the model, the search and the cutoff</Heading>
-            <p className="mt-5 text-base leading-relaxed text-ink2">
-              The eval runs on a 1,027-article snapshot of production and 40 questions: 32 with the articles that answer them labelled, and 8 the snapshot cannot answer. Search is scored on its own, then answers are scored for citation precision, honest refusals and a blind rubric graded by Claude Opus 5.5.
-            </p>
-
-            <div tabIndex={0} className="mt-8 overflow-x-auto rounded-2xl" style={{ border: '1px solid var(--line)' }}>
-              <table className="w-full min-w-[480px] text-left text-sm">
-                <caption className="sr-only">Answer model comparison</caption>
-                <thead>
-                  <tr className="text-xs uppercase tracking-[0.08em] text-ink2" style={{ background: 'var(--board)' }}>
-                    <th scope="col" className="px-4 py-3 font-semibold">Measure</th>
-                    <th scope="col" className="px-4 py-3 font-semibold">Sonnet 5</th>
-                    <th scope="col" className="px-4 py-3 font-semibold text-act">Sonnet 5.5, shipped</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {models.map((m) => (
-                    <tr key={m.measure} style={{ borderTop: '1px solid var(--line)' }}>
-                      <td className="px-4 py-2.5 text-xs text-ink">{m.measure}</td>
-                      <td className="px-4 py-2.5 font-mono text-xs text-ink2">{m.a}</td>
-                      <td className="px-4 py-2.5 font-mono text-xs text-ink">{m.b}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-            <p className="mt-3 text-xs leading-relaxed text-ink2">
-              Retrieval for both: recall@5 0.969 and MRR@8 0.969, the same with and without the section filter. Precision below 1 is mostly the models citing related articles the labels leave out.
-            </p>
-
-            <h3 className="mt-12 text-sm font-semibold text-ink">Follow-ups search with the question before them</h3>
-            <p className="mt-2 text-sm leading-relaxed text-ink2">
-              &ldquo;What is the outgoing chief going to do next?&rdquo; means nothing on its own. Searching it together with the previous question more than doubled how often the right article came back.
-            </p>
-            <div className="mt-5">
-              <FollowupChart />
-            </div>
-          </div>
-
-          <div>
-            <Eyebrow n="05">Choosing the cutoff</Eyebrow>
-            <Heading>Which related stories deserve a place under the answer?</Heading>
-            <p className="mt-5 text-base leading-relaxed text-ink2">
-              Search always returns 8 results, related or not. The first version showed all of them. Drag the line to see what each cutoff would have kept, using the real scores from the eval.
-            </p>
-            <div className="mt-8">
-              <CutoffExplorer />
-            </div>
-          </div>
-
-          <div>
-            <Eyebrow n="06">What did not work</Eyebrow>
-            <Heading>Six results I would rather not have, kept on the record</Heading>
-            <div className="mt-8 grid gap-4 sm:grid-cols-2">
-              {failures.map((f) => (
-                <div key={f.title} className={card} style={cardStyle}>
-                  <h3 className="text-sm font-semibold text-ink">{f.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-ink2">{f.body}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <div>
-            <Eyebrow n="07">Built to outlast its providers</Eyebrow>
-            <Heading>Every outside service failed at least once, and the site said so</Heading>
-            <div className="mt-5 space-y-4 text-base leading-relaxed text-ink2">
-              <p>
-                The news APIs the first version used failed in ways that looked like success: one returned nothing from a deployed site, the other answered rate limits with HTTP 200. Eleven per-section RSS feeds replaced them, and the feed requested is the section, so nothing is guessed.
-              </p>
-              <p>
-                The market data provider allows one IP per account and does not support serverless hosting, so a nightly job fetches price history in one sequential run and every chart reads MongoDB. Cleanup refuses to delete when nothing new has arrived for 48 hours, so a broken feed cannot empty the site.
-              </p>
-              <p>
-                Before cleanup deletes an article past its year, it writes the full record to Amazon S3, and only articles whose upload succeeded are deleted. A failed upload keeps the article for the next night and reports the run as failed to Datadog. The upload signs in through Vercel OIDC to an IAM role that can only write to the archive, so no AWS key is stored.
-              </p>
-              <p>
-                Every cron run and every question reports to Datadog, and eight monitors are kept as code. One caught a real failure: the provider refused the nightly price job for all ten symbols. The job now logs the reason per symbol, and later runs recovered. When the Datadog trial ended, alerting moved to UptimeRobot: each nightly job records its last run, and a health endpoint watched every five minutes checks every job, the archive, any news feed that came back empty, and the daily cap on paid questions.
-              </p>
-            </div>
-          </div>
-
-          <div>
-            <Eyebrow n="08">How it was built</Eyebrow>
-            <Heading>Plans reviewed before code, tests that are proven to catch bugs</Heading>
-            <ul className="mt-8 space-y-4">
-              {[
-                'Every feature started as a written plan. A separate reviewer agent checked it against the code, and nothing was built until it approved, often after two or three rounds. Two of the six failures above were caught there; the eval and browser checks found the rest.',
-                'Tests came first and were seen failing. Before a change shipped, its key guards were removed on purpose to prove a test would fail without them.',
-                '475 unit tests across 39 files with Vitest, React Testing Library and MSW, which stands in for every outside API. 24 Playwright flows run against a production build and a seeded MongoDB, and fail if any request leaves the site.',
-                'Claude Code hooks run as the code is written: each edited file is linted, edits to env files and keys are blocked, and the type check and related tests run before a turn ends. A second model reviews each diff against the plan before it is committed.',
-                'GitHub Actions runs the type check, lint, unit tests and the Playwright suite on Chromium, Firefox and an iPhone profile for every pull request, and Claude reviews each one against the project rules and its plan, posting findings as inline comments.',
-                'A dated build log records every figure, decision and mistake, including the ones on this page.',
-              ].map((item) => (
-                <li key={item} className="flex items-start gap-3 text-sm leading-relaxed text-ink2">
-                  <span className="mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-act" />
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div>
-            <Eyebrow n="09">Decisions and tradeoffs</Eyebrow>
-            <Heading>What I chose, and what I turned down</Heading>
-            <div className="mt-8 grid gap-4 sm:grid-cols-2">
+            <p>22 of the Playwright tests are axe checks of WCAG 2.1 A and AA on 11 page states, in light and dark, and they run in CI on all three browsers.</p>
+          </Fold>
+          <Fold title="What I chose, and what I turned down">
+            <dl className="decisions">
               {decisions.map((d) => (
-                <div key={d.choice} className={card} style={cardStyle}>
-                  <h3 className="text-sm font-semibold text-ink">{d.choice}</h3>
-                  <p className="mt-1 text-xs text-ink2">Instead of: {d.over}</p>
-                  <p className="mt-3 text-sm leading-relaxed text-ink2">{d.why}</p>
+                <div key={d.choice}>
+                  <dt>{d.choice}</dt>
+                  <dd>{d.why}</dd>
                 </div>
               ))}
-            </div>
-          </div>
+            </dl>
+          </Fold>
+        </Folds>
+      </Part>
 
-          <div>
-            <Eyebrow n="10">Next</Eyebrow>
-            <Heading>Measuring &ldquo;what is the latest?&rdquo;</Heading>
-            <div className="mt-5 space-y-4 text-base leading-relaxed text-ink2">
-              <p>
-                The eval snapshot covers about a week of news, so it cannot test questions about recency. Once the archive spans 30 days, a new snapshot and a set of &ldquo;latest on X&rdquo; questions will measure the When filter and decide whether search should favour recent articles by default.
-              </p>
-              <p>
-                Keyword search is a phrase match with no index behind it. It is fast at today&rsquo;s size; when the archive passes 10,000 articles it gets re-measured and moved to a text index.
-              </p>
-            </div>
-          </div>
+      <Part id="numbers" title="An eval picked the model">
+        <MetricTable
+          caption="Sonnet 5 against Sonnet 5.5 on 40 labelled questions"
+          columns={['40 questions', 'Sonnet 5', 'Sonnet 5.5, shipped']}
+          rows={[
+            { label: 'Citation precision', values: ['0.859', <strong key="p">0.943</strong>] },
+            { label: 'Refuses when it should', values: ['0.75', <strong key="r">0.875</strong>] },
+            { label: 'Blind rubric, out of 5', values: ['4.47', <strong key="b">4.69</strong>] },
+            { label: 'Output tokens for 40 answers', values: ['5,366', <strong key="o">3,773</strong>] },
+          ]}
+          note="Retrieval recall@5 was 0.969 on the same questions, over a 1,027-article snapshot."
+        />
+      </Part>
 
-          <div className={card} style={cardStyle}>
-            <p className="text-sm font-semibold text-ink">Check any number on this page</p>
-            <p className="mt-2 text-sm leading-relaxed text-ink2">
-              The repository&rsquo;s README lists the eval results, test counts and monitors, and the eval script and golden questions are in the repo.
-            </p>
-            <div className="mt-4 flex flex-wrap gap-3">
-              <Button href={RESULTS} variant="secondary" external>
-                <FileText className="h-4 w-4" /> Eval results
-              </Button>
-              <Button href={REPO} variant="secondary" external>
-                <Github className="h-4 w-4" /> Repository
-              </Button>
-            </div>
-          </div>
-        </div>
-      </Section>
-
-      <Section className="pb-20 pt-0">
-        <div className="text-center">
-          <Button href="/projects" variant="secondary">
-            <ArrowLeft className="h-4 w-4" /> Back to All Projects
-          </Button>
-        </div>
-      </Section>
-    </div>
+      <Part id="wrong" title="What did not work">
+        <Folds>
+          <Fold title="Telling Claude the date made answers worse">
+            <p>Citation precision fell from 0.943 to 0.885, because answers volunteered dates the text did not contain. Dates moved into the interface as a filter.</p>
+          </Fold>
+          <Fold title="A cleanup plan would have deleted every article">
+            <p>MongoDB reads a limit of 0 as no limit. Plan review caught it before any code, and a test now fails without the guard.</p>
+          </Fold>
+          <Fold title="Questions matched no headlines">
+            <p>The first design filtered by the question’s exact words, so a real question returned nothing. The grid now shows what search found by meaning.</p>
+          </Fold>
+          <Fold title="Development mode would have doubled paid calls">
+            <p>React runs page-load effects twice in development, so the request starts from the submit handler, and a test proves one call per question.</p>
+          </Fold>
+        </Folds>
+      </Part>
+    </CaseShell>
   );
 }

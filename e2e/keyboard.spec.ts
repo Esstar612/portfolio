@@ -103,3 +103,64 @@ test.describe('phone menu', () => {
     await expect(page.getByRole('button', { name: 'Menu' })).toBeFocused();
   });
 });
+
+test.describe('case studies', () => {
+  test('the Ask demo is a keyboard combobox', async ({ page }) => {
+    await page.goto('/projects/the-newspaper', { waitUntil: 'networkidle' });
+    const box = page.getByRole('combobox', { name: 'Search headlines or ask a question' });
+    await page.locator('body').click({ position: { x: 1, y: 1 } });
+    await page.keyboard.press('/');
+    await expect(box).toBeFocused();
+    await expect(box).toHaveAttribute('aria-expanded', 'true');
+    const listbox = page.getByRole('listbox', { name: 'Ask, or jump to an article' });
+    const options = listbox.getByRole('option');
+    await expect(options.first()).toHaveAttribute('aria-selected', 'true');
+    await expect(box).toHaveAttribute('aria-activedescendant', (await options.first().getAttribute('id')) ?? '');
+
+    await page.keyboard.press('ArrowDown');
+    await expect(options.nth(1)).toHaveAttribute('aria-selected', 'true');
+    await expect(box).toHaveAttribute('aria-activedescendant', (await options.nth(1).getAttribute('id')) ?? '');
+    await page.keyboard.press('ArrowUp');
+    await expect(options.first()).toHaveAttribute('aria-selected', 'true');
+
+    await page.keyboard.press('Escape');
+    await expect(box).toHaveAttribute('aria-expanded', 'false');
+    await expect(box).not.toHaveAttribute('aria-activedescendant');
+    await expect(box).toBeFocused();
+
+    await page.keyboard.press('ArrowDown');
+    await expect(options.first()).toHaveAttribute('aria-selected', 'true');
+    await page.keyboard.press('Enter');
+    await expect(box).toHaveAttribute('aria-expanded', 'false');
+    await expect(page.locator('.ask-res')).toContainText('The coverage doesn’t say what the tax issue was.');
+  });
+
+  test('the contents mark the section in view', async ({ page }) => {
+    await page.goto('/projects/tali', { waitUntil: 'networkidle' });
+    const toc = page.getByRole('navigation', { name: 'On this page' });
+    await expect(toc.getByRole('link', { name: 'The problem' })).toHaveAttribute('aria-current', 'true');
+    await toc.getByRole('link', { name: 'Measured' }).focus();
+    await page.keyboard.press('Enter');
+    await expect(toc.getByRole('link', { name: 'Measured' })).toHaveAttribute('aria-current', 'true');
+    await expect(toc.locator('[aria-current]')).toHaveCount(1);
+  });
+
+  test('folds open from the keyboard', async ({ page }) => {
+    await page.goto('/projects/algodojo', { waitUntil: 'networkidle' });
+    const fold = page.locator('details.fold').first();
+    await fold.locator('summary').focus();
+    await page.keyboard.press('Enter');
+    await expect(fold).toHaveAttribute('open', '');
+  });
+
+  test.describe('reduced motion', () => {
+    test.use({ reducedMotion: 'reduce' });
+
+    test('the scan demo jumps to the end', async ({ page }) => {
+      await page.goto('/projects/tali', { waitUntil: 'networkidle' });
+      await page.getByRole('button', { name: 'Play both screens' }).click();
+      await expect(page.getByText('Finished at 13.5 seconds')).toBeVisible();
+      await expect(page.getByText('Everything read')).toBeVisible();
+    });
+  });
+});
