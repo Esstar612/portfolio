@@ -1,6 +1,8 @@
 'use client';
 
 import { useState } from 'react';
+import { track } from '@vercel/analytics';
+import { isOwner } from '@/components/analytics/owner';
 import { Button } from '@/components/ui/button';
 
 const fields = [
@@ -28,6 +30,7 @@ export function ContactForm() {
         }),
       });
       if (res.ok) {
+        if (!isOwner()) track('Contact form sent');
         setStatus('sent');
         return;
       }

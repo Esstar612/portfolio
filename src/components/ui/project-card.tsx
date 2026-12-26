@@ -78,7 +78,7 @@ export function ProjectCard({ project, className }: ProjectCardProps) {
               rel="noopener noreferrer"
               className="relative z-10 inline-flex items-center gap-1 text-[0.75rem] font-medium text-theme-fg-muted transition-colors hover:text-theme-accent"
             >
-              <span className="sr-only">{project.title} — </span>Live Demo{' '}
+              <span className="sr-only">{project.title} — </span>Live app{' '}
               <ArrowUpRight className="h-3 w-3" aria-hidden />
             </a>
           )}

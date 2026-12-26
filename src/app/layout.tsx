@@ -1,9 +1,11 @@
 import type { Metadata, Viewport } from 'next';
 import { Sora, Lora, JetBrains_Mono } from 'next/font/google';
-import { Analytics } from '@vercel/analytics/next';
 import { ThemeProvider } from '@/components/layout/theme-provider';
 import { Header } from '@/components/layout/header';
 import { Footer } from '@/components/layout/footer';
+import { SiteAnalytics } from '@/components/analytics/site-analytics';
+import { ClickTracker, type TrackedLink } from '@/components/analytics/click-tracker';
+import { projects } from '@/data/projects';
 import { siteConfig } from '@/data/site-config';
 import '@/styles/globals.css';
 
@@ -52,6 +54,12 @@ export const metadata: Metadata = {
   },
 };
 
+const trackedLinks: TrackedLink[] = projects.flatMap(({ slug, links }) => [
+  ...(links.live ? [{ prefix: links.live, project: slug, kind: 'Live app opened' as const }] : []),
+  ...(links.androidDemo ? [{ prefix: links.androidDemo, project: slug, kind: 'Android app opened' as const }] : []),
+  ...(links.github ? [{ prefix: links.github, project: slug, kind: 'Code opened' as const }] : []),
+]);
+
 export const viewport: Viewport = {
   themeColor: [
     { media: '(prefers-color-scheme: light)', color: '#f9f7fc' },
@@ -99,7 +107,8 @@ export default function RootLayout({
             <Footer />
           </div>
         </ThemeProvider>
-        <Analytics />
+        <SiteAnalytics />
+        <ClickTracker links={trackedLinks} />
       </body>
     </html>
   );

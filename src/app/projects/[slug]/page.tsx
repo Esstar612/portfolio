@@ -64,7 +64,7 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
 
         <div className="mt-8 flex flex-wrap gap-3">
           {project.links.live && (
-            <Button href={project.links.live} external>Live Demo <ArrowUpRight className="h-4 w-4" /></Button>
+            <Button href={project.links.live} external>Open the live app <ArrowUpRight className="h-4 w-4" /></Button>
           )}
           {project.links.androidDemo && (
             <Button href={project.links.androidDemo} variant="secondary" external>

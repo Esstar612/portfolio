@@ -303,7 +303,7 @@ export const projects: Project[] = [
       live: 'https://esstar612.github.io/bored/',
     },
     sourceNote:
-      'Source lives in a private RPI course repository and can be shared on request. The authentication system described below sits on a feature branch there, so the public demo build runs an earlier version of it.',
+      'Source lives in a private RPI course repository and can be shared on request. The authentication system described below sits on a feature branch there, so the public build runs an earlier version of it.',
     problem:
       'When people are bored, they waste time deciding what to do rather than actually doing something. Generic recommendation engines don\'t account for personal taste, current weather, or location. Users end up cycling through the same activities instead of discovering new ones tailored to their interests and context.',
     solution:

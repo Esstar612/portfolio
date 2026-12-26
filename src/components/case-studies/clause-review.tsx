@@ -175,9 +175,9 @@ const decisions = [
     why: 'Clauses from one contract share drafting style and labelers. Resampling clauses would make the intervals look narrower than the evidence supports.',
   },
   {
-    choice: 'Cloud Run for the live demo, GKE for the check',
+    choice: 'Cloud Run for the live app, GKE for the check',
     over: 'Keeping a Kubernetes cluster running',
-    why: 'Cloud Run scales to zero, so the demo costs nothing while idle. GKE showed the same image gives the same answers on a second platform, then it was deleted.',
+    why: 'Cloud Run scales to zero, so the app costs nothing while idle. GKE showed the same image gives the same answers on a second platform, then it was deleted.',
   },
   {
     choice: 'Models baked into the image',
@@ -185,7 +185,7 @@ const decisions = [
     why: 'The image digest pins the code and the models together, and the service refuses to start if a model file does not match the version that was evaluated.',
   },
   {
-    choice: 'The LLM off in the public demo',
+    choice: 'The LLM off in the public app',
     over: 'Shipping an API key to the cloud',
     why: 'A public link and a paid API key do not mix. The two local models need no key; a key-protected LLM option is logged for later.',
   },
@@ -317,7 +317,7 @@ export function ClauseReviewCaseStudy({ project }: { project: CustomProject }) {
         <div className="mt-8 flex flex-wrap gap-3">
           {project.links.live && (
             <Button href={project.links.live} external>
-              Try the live demo <ArrowUpRight className="h-4 w-4" />
+              Open the live app <ArrowUpRight className="h-4 w-4" />
             </Button>
           )}
           {project.links.github && (
@@ -330,7 +330,7 @@ export function ClauseReviewCaseStudy({ project }: { project: CustomProject }) {
           </Button>
         </div>
         <p className="mt-4 max-w-2xl text-sm text-theme-fg-muted">
-          The demo&rsquo;s server sleeps when idle, so the first review can take about a minute to start.
+          The app&rsquo;s server sleeps when idle, so the first review can take about a minute to start.
         </p>
       </section>
 
@@ -498,7 +498,7 @@ export function ClauseReviewCaseStudy({ project }: { project: CustomProject }) {
           <Eyebrow n="06">The product</Eyebrow>
           <Heading>A review aid a lawyer can use without trusting it blindly</Heading>
           <p className="mt-5 text-base leading-relaxed text-theme-fg-muted">
-            The live demo serves the baseline and the tuned legal-BERT. Upload a PDF or paste text, and the contract comes back as a document with its flags in place.
+            The live app serves the baseline and the tuned legal-BERT. Upload a PDF or paste text, and the contract comes back as a document with its flags in place.
           </p>
         </div>
         <div className="mt-10 grid gap-x-6 gap-y-10 md:grid-cols-2">
@@ -525,7 +525,7 @@ export function ClauseReviewCaseStudy({ project }: { project: CustomProject }) {
             <Eyebrow n="07">Shipping it</Eyebrow>
             <Heading>The deployed models give the evaluated answers, exactly</Heading>
             <p className="mt-5 text-base leading-relaxed text-theme-fg-muted">
-              A model can pass its evaluation and still change in production: a different library, different hardware, a file that did not make it into the image. So before linking the demo, a pre-registered check sent 20 validation contracts to the live service and compared every flag with the predictions that were evaluated.
+              A model can pass its evaluation and still change in production: a different library, different hardware, a file that did not make it into the image. So before linking the app, a pre-registered check sent 20 validation contracts to the live service and compared every flag with the predictions that were evaluated.
             </p>
 
             <div className="mt-8 space-y-3 text-sm">
