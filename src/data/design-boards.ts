@@ -147,8 +147,8 @@ export const designBoards: readonly DesignBoard[] = [
     change:
       'The new direction set one identity for the whole app: Kata, a small sensei who reacts to what you do, a day and a night theme for learning, a dark editor for battles, and one palette and type pairing. Every screen then built from the same shared pieces: pressable buttons, answer choices, status chips and a colour and emblem for each algorithm world.',
     pics: [
-      wide('algodojo-direction-identity.webp', 'Board: identity', 'AlgoDojo’s new direction: Kata’s reactions, learning by day and by night beside a dark coding battle, the colour palette and the two type styles', 1440, 2105),
-      wide('algodojo-direction-components.webp', 'Board: shared components', 'Shared pieces: pressable buttons, answer choices, status chips and a progress bar, the twelve algorithm worlds with their emblems, and four principles', 1440, 1093),
+      wide('algodojo-direction-identity.webp', 'Board: identity', 'AlgoDojo’s new direction: Kata’s reactions, learning by day and by night beside a dark coding battle, the colour palette and the two type styles', 1440, 2110),
+      wide('algodojo-direction-components.webp', 'Board: shared components', 'Shared pieces: pressable buttons, answer choices, status chips and a progress bar, the twelve algorithm worlds with their emblems, and four principles', 1440, 1246),
     ],
     links: dojo,
   },
