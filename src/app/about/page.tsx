@@ -1,119 +1,105 @@
 import { Metadata } from 'next';
 import { FileText } from 'lucide-react';
-import { Section } from '@/components/ui/section';
-import { Button } from '@/components/ui/button';
+import { Button } from '@/components/ui';
+import { StackLayers } from '@/components/about/stack-layers';
 import { createMetadata } from '@/lib/metadata';
 import { siteConfig } from '@/data/site-config';
+import './about.css';
 
 export const metadata: Metadata = createMetadata({
   title: 'About',
   description:
-    'Full-stack software engineer and RPI graduate, building production-grade web and mobile applications.',
+    'Full-stack software engineer and RPI graduate, now at Mommy’s Heart Inc., building production web and mobile applications.',
   path: '/about',
 });
 
 const timeline = [
   {
-    year: '2026–Present',
-    title: 'Mommy\'s Heart Inc.',
-    desc: 'Building the case management system its staff use, from the design boards to the shipped screens.',
+    when: '2024 to now',
+    title: 'Magic Grid',
+    text: 'Open source contributor on a layout library with 3.1K+ stars and 246K+ downloads. I led its React port.',
   },
   {
-    year: 'Summer 2026',
-    title: 'Software Engineering Intern — Dandy',
-    desc: 'Product Lines team shipping features across Dandy\'s digital dental platform (React, Node.js), including a coupons admin redesign that began as my own mockups and a clickable prototype.',
+    when: 'May 2026',
+    title: 'Rensselaer Polytechnic Institute',
+    text: 'B.S. in Computer Science and IT/Web Sciences, with a minor in Cognitive Science.',
   },
   {
-    year: '2024–Present',
-    title: 'Open Source Contributor — Magic Grid',
-    desc: 'Shipping features for a 3.1K+ star, 246K+ download JavaScript library. Led development of use-magic-grid, the React port.',
+    when: 'Summer 2026',
+    title: 'Dandy',
+    text: 'Software engineering intern on the Product Lines team. I redesigned the coupons admin, starting from my own mockups and a clickable prototype.',
   },
   {
-    year: '2026',
-    title: 'B.S. Computer Science & IT/Web Sciences — RPI',
-    desc: 'Minor in Cognitive Science. Focus on full-stack development, HCI, and database systems.',
+    when: '2026 to now',
+    title: 'Mommy’s Heart Inc.',
+    text: 'I’m building the case management system its staff use, from the design boards to the shipped screens.',
+    now: true,
   },
 ];
 
 export default function AboutPage() {
   return (
-    <div className="pt-20 md:pt-24">
-      <Section divider className="pt-6 md:pt-8">
-        <div className="mx-auto max-w-3xl">
-          <h1 className="font-display text-[2.5rem] font-normal tracking-tight text-ink md:text-[3rem]">
-            About <em className="text-accent">Me</em>
+    <div className="pg-about wrap">
+      <div className="rule" aria-hidden="true" />
+      <div className="intro">
+        <div className="stack" style={{ gap: 32 }}>
+          <h1 className="d1">
+            About <em>Me</em>
           </h1>
-
-          <div className="mt-10 space-y-6 text-[1rem] font-light leading-[1.8] text-ink2">
-            <p>
-              I&apos;m a full-stack software engineer who cares deeply about the
-              intersection of engineering rigor and product impact. I graduated in May
-              2026 from Rensselaer Polytechnic Institute with a dual major in Computer
-              Science and IT/Web Sciences, plus a minor in Cognitive Science.
-            </p>
-            <p>
-              I now work at <strong className="font-semibold text-ink">Mommy&apos;s Heart Inc.</strong>,
-              building the system its staff use to manage cases. Before that I spent the
-              summer as a software engineering intern at{' '}
-              <strong className="font-semibold text-ink">Dandy</strong> on the Product Lines team,
-              where I redesigned the coupons admin from my own mockups. I&apos;m drawn to
-              environments where engineers own the product surface they touch and
-              shipping matters.
-            </p>
-            <p>
-              I&apos;m also an active open source contributor — I help maintain{' '}
-              <strong className="font-semibold text-ink">Magic Grid</strong> (3.1K+ stars, 246K+
-              npm downloads) and led development of its official React port. I believe
-              the best way to grow as an engineer is to build in public and give back
-              to the tools you rely on.
-            </p>
-            <p>
-              My work spans the entire stack: Next.js and React on the frontend,
-              Node.js and Express on the backend, MongoDB and PostgreSQL for data,
-              Flutter for mobile, and cloud infrastructure on GCP, Vercel, and
-              Firebase. I care about clean architecture, measurable outcomes, and
-              making software that feels alive.
-            </p>
-          </div>
-
-          {/* Resume button */}
-          <div className="mt-10">
-            <Button href={siteConfig.links.resume} external size="lg">
-              <FileText className="h-4 w-4" />
+          <p className="say">
+            Engineer first. <em>Product thinker</em> always.
+          </p>
+          <div className="row" style={{ gap: 14 }}>
+            <a className="btn" href={siteConfig.links.resume}>
+              <FileText size={17} aria-hidden="true" />
               Download Resume
+            </a>
+            <Button href="/contact" variant="secondary">
+              Get in touch
             </Button>
           </div>
         </div>
-      </Section>
-
-      {/* Timeline */}
-      <Section divider>
-        <div className="mx-auto max-w-3xl">
-          <h2 className="font-display text-[1.75rem] font-normal text-ink">
-            <em className="text-accent">Timeline</em>
-          </h2>
-
-          <div className="mt-10 space-y-8">
-            {timeline.map((item, i) => (
-              <div
-                key={i}
-                className="flex gap-6 rounded-2xl p-5 transition duration-300"
-                style={{ border: '1px solid var(--line)' }}
-              >
-                <span className="shrink-0 text-xs font-medium uppercase tracking-[0.1em] text-act">
-                  {item.year}
-                </span>
-                <div>
-                  <h3 className="font-display text-[1.05rem] text-ink">{item.title}</h3>
-                  <p className="mt-1 text-[0.85rem] font-light leading-relaxed text-ink2">
-                    {item.desc}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
+        <div className="stack" style={{ gap: 22 }}>
+          <p className="lead">
+            I’m a full-stack software engineer who cares deeply about the intersection of engineering rigor and
+            product impact. I graduated in May 2026 from Rensselaer Polytechnic Institute with a dual major in
+            Computer Science and IT/Web Sciences, plus a minor in Cognitive Science.
+          </p>
+          <p className="lead">
+            I now work at <strong>Mommy’s Heart Inc.</strong>, building the system its staff use to manage cases.
+            Before that I spent the summer as a software engineering intern at <strong>Dandy</strong> on the Product
+            Lines team, where I redesigned the coupons admin from my own mockups and a clickable prototype. I’m
+            drawn to environments where engineers own the product surface they touch and shipping matters.
+          </p>
+          <p className="lead">
+            I also help maintain <strong>Magic Grid</strong> and led development of its official React port. I
+            believe the best way to grow as an engineer is to build in public and give back to the tools you rely
+            on.
+          </p>
         </div>
-      </Section>
+      </div>
+
+      <section className="sec" aria-labelledby="stack-title">
+        <h2 id="stack-title" className="d2" style={{ marginBottom: 32 }}>
+          The whole <em>stack</em>
+        </h2>
+        <StackLayers />
+      </section>
+
+      <section className="sec" aria-labelledby="time-title">
+        <h2 id="time-title" className="d2">
+          <em>Timeline</em>
+        </h2>
+        <ol className="path">
+          {timeline.map((stop) => (
+            <li key={stop.title} className={stop.now ? 'stop now' : 'stop'}>
+              <p className="yr">{stop.when}</p>
+              <h3 className="d3">{stop.title}</h3>
+              <p className="soft sm">{stop.text}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
     </div>
   );
 }
