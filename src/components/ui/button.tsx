@@ -1,8 +1,9 @@
 import Link from 'next/link';
+import { Icon, type IconName } from '@/components/ui/icons';
 import { cn } from '@/lib/utils';
 
-type ButtonVariant = 'primary' | 'secondary' | 'ghost';
-type ButtonSize = 'sm' | 'md' | 'lg';
+type ButtonVariant = 'primary' | 'secondary';
+type ButtonSize = 'md' | 'sm' | 'lg';
 
 interface ButtonProps {
   children: React.ReactNode;
@@ -10,24 +11,18 @@ interface ButtonProps {
   variant?: ButtonVariant;
   size?: ButtonSize;
   external?: boolean;
+  icon?: IconName;
+  iconFirst?: boolean;
   className?: string;
   onClick?: () => void;
   type?: 'button' | 'submit';
   disabled?: boolean;
+  track?: string;
 }
 
-const variantStyles: Record<ButtonVariant, string> = {
-  primary: 'bg-theme-accent text-theme-bg hover:bg-theme-accent-soft shadow-sm',
-  secondary:
-    'border text-theme-fg-muted hover:text-theme-fg hover:border-theme-fg-dim',
-  ghost: 'text-theme-fg-muted hover:text-theme-fg',
-};
-
-const sizeStyles: Record<ButtonSize, string> = {
-  sm: 'px-4 py-1.5 text-sm',
-  md: 'px-6 py-2.5 text-sm',
-  lg: 'px-8 py-3 text-base',
-};
+export function buttonClass(variant: ButtonVariant = 'primary', size: ButtonSize = 'md', className?: string) {
+  return cn('btn', variant === 'secondary' && 'line', size === 'sm' && 's', className);
+}
 
 export function Button({
   children,
@@ -35,39 +30,42 @@ export function Button({
   variant = 'primary',
   size = 'md',
   external = false,
+  icon,
+  iconFirst = false,
   className,
   onClick,
   type = 'button',
   disabled = false,
+  track,
 }: ButtonProps) {
-  const styles = cn(
-    'inline-flex items-center justify-center gap-2 rounded-full font-semibold font-body tracking-wide transition duration-300',
-    'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-theme-accent',
-    variantStyles[variant],
-    sizeStyles[size],
-    variant === 'secondary' && 'border-theme-border-hover',
-    disabled && 'opacity-50 cursor-not-allowed',
-    className
+  const styles = buttonClass(variant, size, className);
+  const glyph = icon ? <Icon name={icon} size={size === 'sm' ? (icon === 'github' ? 17 : 15) : 16} /> : null;
+  const content = (
+    <>
+      {iconFirst && glyph}
+      {children}
+      {!iconFirst && glyph}
+    </>
   );
 
   if (href) {
-    if (external) {
+    if (external || /^(https?:|mailto:)/.test(href) || href.endsWith('.pdf')) {
       return (
-        <a href={href} target="_blank" rel="noopener noreferrer" className={styles}>
-          {children}
+        <a href={href} className={styles} data-track={track} onClick={onClick}>
+          {content}
         </a>
       );
     }
     return (
-      <Link href={href} className={styles}>
-        {children}
+      <Link href={href} className={styles} data-track={track} onClick={onClick}>
+        {content}
       </Link>
     );
   }
 
   return (
-    <button type={type} onClick={onClick} disabled={disabled} className={styles}>
-      {children}
+    <button type={type} onClick={onClick} disabled={disabled} className={styles} data-track={track}>
+      {content}
     </button>
   );
 }

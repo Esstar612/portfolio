@@ -169,15 +169,15 @@ const practices = [
 
 function Eyebrow({ n, children }: { n: string; children: React.ReactNode }) {
   return (
-    <p className="mb-3 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.12em] text-theme-accent">
-      <span className="font-mono text-theme-fg-dim">{n}</span>
+    <p className="mb-3 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.12em] text-act">
+      <span className="font-mono text-ink2">{n}</span>
       {children}
     </p>
   );
 }
 
 function Heading({ children }: { children: React.ReactNode }) {
-  return <h2 className="font-display text-2xl font-normal tracking-tight text-theme-fg md:text-3xl">{children}</h2>;
+  return <h2 className="font-display text-2xl font-normal tracking-tight text-ink md:text-3xl">{children}</h2>;
 }
 
 function Code({ children }: { children: string }) {
@@ -186,7 +186,7 @@ function Code({ children }: { children: string }) {
     <>
       {parts.map((part, i) =>
         i % 2 ? (
-          <code key={i} className="rounded px-1 py-0.5 font-mono text-[0.85em]" style={{ background: 'var(--color-bg-elevated)' }}>
+          <code key={i} className="rounded px-1 py-0.5 font-mono text-[0.85em]" style={{ background: 'var(--board)' }}>
             {part}
           </code>
         ) : (
@@ -198,11 +198,11 @@ function Code({ children }: { children: string }) {
 }
 
 const card = 'rounded-2xl p-5';
-const cardStyle = { border: '1px solid var(--color-border)', background: 'var(--color-bg-card)' };
+const cardStyle = { border: '1px solid var(--line)', background: 'var(--surface)' };
 
 function Shot({ src, alt, priority, sizes }: { src: string; alt: string; priority?: boolean; sizes: string }) {
   return (
-    <div className="relative aspect-[1360/900] overflow-hidden rounded-2xl" style={{ border: '1px solid var(--color-border)', background: 'var(--color-bg-elevated)' }}>
+    <div className="relative aspect-[1360/900] overflow-hidden rounded-2xl" style={{ border: '1px solid var(--line)', background: 'var(--board)' }}>
       <Image src={src} alt={alt} fill sizes={sizes} quality={90} className="object-cover object-top" priority={priority} />
     </div>
   );
@@ -210,15 +210,15 @@ function Shot({ src, alt, priority, sizes }: { src: string; alt: string; priorit
 
 export function AlgoDojoCaseStudy({ project }: { project: CustomProject }) {
   return (
-    <div className="page-enter">
+    <div>
       <section className="mx-auto max-w-[1100px] px-6 pb-12 pt-28 md:pt-32 lg:px-8">
-        <Link href="/projects" className="mb-8 inline-flex items-center gap-1.5 text-sm text-theme-fg-muted transition-colors hover:text-theme-accent">
+        <Link href="/projects" className="mb-8 inline-flex items-center gap-1.5 text-sm text-ink2 transition-colors hover:text-act">
           <ArrowLeft className="h-3.5 w-3.5" /> All Projects
         </Link>
 
-        <p className="mb-3 text-xs font-medium uppercase tracking-[0.1em] text-theme-accent">{project.year}</p>
-        <h1 className="font-display text-3xl font-normal tracking-tight text-theme-fg md:text-4xl lg:text-5xl">{project.title}</h1>
-        <p className="mt-4 max-w-2xl text-lg text-theme-fg-muted">{project.tagline}</p>
+        <p className="mb-3 text-xs font-medium uppercase tracking-[0.1em] text-act">{project.year}</p>
+        <h1 className="font-display text-3xl font-normal tracking-tight text-ink md:text-4xl lg:text-5xl">{project.title}</h1>
+        <p className="mt-4 max-w-2xl text-lg text-ink2">{project.tagline}</p>
 
         <div className="mt-6 flex flex-wrap gap-2">
           {project.tags.map((tag) => (
@@ -233,12 +233,12 @@ export function AlgoDojoCaseStudy({ project }: { project: CustomProject }) {
             </Button>
           )}
         </div>
-        <p className="mt-4 max-w-2xl text-sm text-theme-fg-muted">
+        <p className="mt-4 max-w-2xl text-sm text-ink2">
           One click, no sign-up. A guest starts with five days of sample progress so every step can be tried at once, gets 10 graded submissions a day, and is deleted after seven days.
         </p>
         {project.sourceNote && (
-          <p className="mt-3 flex max-w-2xl items-start gap-2 text-sm text-theme-fg-muted">
-            <Lock className="mt-0.5 h-3.5 w-3.5 flex-shrink-0 text-theme-fg-dim" aria-hidden />
+          <p className="mt-3 flex max-w-2xl items-start gap-2 text-sm text-ink2">
+            <Lock className="mt-0.5 h-3.5 w-3.5 flex-shrink-0 text-ink2" aria-hidden />
             {project.sourceNote}
           </p>
         )}
@@ -255,9 +255,9 @@ export function AlgoDojoCaseStudy({ project }: { project: CustomProject }) {
         <div className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-4">
           {stats.map((s) => (
             <div key={s.label} className={card} style={cardStyle}>
-              <p className="font-display text-2xl text-theme-fg md:text-3xl">{s.value}</p>
-              <p className="mt-1 text-sm font-medium text-theme-fg">{s.label}</p>
-              <p className="mt-2 text-xs leading-relaxed text-theme-fg-muted">{s.note}</p>
+              <p className="font-display text-2xl text-ink md:text-3xl">{s.value}</p>
+              <p className="mt-1 text-sm font-medium text-ink">{s.label}</p>
+              <p className="mt-2 text-xs leading-relaxed text-ink2">{s.note}</p>
             </div>
           ))}
         </div>
@@ -265,9 +265,9 @@ export function AlgoDojoCaseStudy({ project }: { project: CustomProject }) {
 
       <Section divider className="py-16 md:py-20">
         <div className="mx-auto max-w-3xl space-y-20">
-          <div className="space-y-4 text-lg leading-relaxed text-theme-fg">
+          <div className="space-y-4 text-lg leading-relaxed text-ink">
             <p>AlgoDojo is how I prepare for coding interviews. It takes each of the NeetCode 150 problems through four steps, grades my Python for correctness and for time and space complexity, and brings every solved problem back on a spaced schedule until I can write it cold.</p>
-            <p className="text-base text-theme-fg-muted">
+            <p className="text-base text-ink2">
               The hard part is the grader. Telling an O(n) answer from an O(n log n) one by running it, without ever calling an honest answer slow, took a decision table over six kinds of evidence, three versions of rules, and a calibration suite that every one of the 150 problems has to pass.
             </p>
           </div>
@@ -275,8 +275,8 @@ export function AlgoDojoCaseStudy({ project }: { project: CustomProject }) {
           <dl className="grid gap-x-8 gap-y-5 sm:grid-cols-2">
             {facts.map((f) => (
               <div key={f.label}>
-                <dt className="text-xs font-semibold uppercase tracking-[0.1em] text-theme-fg-dim">{f.label}</dt>
-                <dd className="mt-1 text-sm leading-relaxed text-theme-fg-muted">{f.value}</dd>
+                <dt className="text-xs font-semibold uppercase tracking-[0.1em] text-ink2">{f.label}</dt>
+                <dd className="mt-1 text-sm leading-relaxed text-ink2">{f.value}</dd>
               </div>
             ))}
           </dl>
@@ -287,7 +287,7 @@ export function AlgoDojoCaseStudy({ project }: { project: CustomProject }) {
         <div className="mx-auto max-w-3xl">
           <Eyebrow n="01">The app</Eyebrow>
           <Heading>Train, battle, study and learn</Heading>
-          <p className="mt-5 text-base leading-relaxed text-theme-fg-muted">
+          <p className="mt-5 text-base leading-relaxed text-ink2">
             Four places, one set of rules. The server owns every clock, rest and credit, so the app behaves the same on a laptop, a tablet and a phone, and offline practice syncs back without counting twice.
           </p>
         </div>
@@ -298,13 +298,13 @@ export function AlgoDojoCaseStudy({ project }: { project: CustomProject }) {
                 <Shot src={p.src} alt={p.alt} sizes="(max-width: 768px) 100vw, 680px" />
               </div>
               <div>
-                <p className="font-mono text-xs text-theme-fg-dim">{String(i + 1).padStart(2, '0')} / 04</p>
-                <h3 className="mt-1 font-display text-2xl text-theme-fg">{p.title}</h3>
-                <p className="mt-2 text-base text-theme-fg">{p.summary}</p>
+                <p className="font-mono text-xs text-ink2">{String(i + 1).padStart(2, '0')} / 04</p>
+                <h3 className="mt-1 font-display text-2xl text-ink">{p.title}</h3>
+                <p className="mt-2 text-base text-ink">{p.summary}</p>
                 <ul className="mt-4 space-y-2.5">
                   {p.points.map((point) => (
-                    <li key={point} className="flex gap-3 text-sm leading-relaxed text-theme-fg-muted">
-                      <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-theme-accent" aria-hidden />
+                    <li key={point} className="flex gap-3 text-sm leading-relaxed text-ink2">
+                      <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-act" aria-hidden />
                       <span>
                         <Code>{point}</Code>
                       </span>
@@ -322,7 +322,7 @@ export function AlgoDojoCaseStudy({ project }: { project: CustomProject }) {
           <div>
             <Eyebrow n="02">The problem</Eyebrow>
             <Heading>Solving a problem once is not knowing it</Heading>
-            <div className="mt-5 space-y-4 text-base leading-relaxed text-theme-fg-muted">
+            <div className="mt-5 space-y-4 text-base leading-relaxed text-ink2">
               <p>
                 Grinding a problem list feels like progress until an interviewer asks for one you solved three weeks ago. Reading the answer, nodding, and moving on teaches recognition, not recall. And most practice sites only tell you the tests passed, not that your solution was O(n²) where O(n) was expected.
               </p>
@@ -338,13 +338,13 @@ export function AlgoDojoCaseStudy({ project }: { project: CustomProject }) {
             <ol className="mt-8 grid gap-3 sm:grid-cols-2">
               {steps.map((s, i) => (
                 <li key={s.step} className={card} style={cardStyle}>
-                  <p className="font-mono text-xs text-theme-fg-dim">{String(i + 1).padStart(2, '0')}</p>
-                  <h3 className="mt-1 text-sm font-semibold text-theme-fg">{s.step}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-theme-fg-muted">{s.body}</p>
+                  <p className="font-mono text-xs text-ink2">{String(i + 1).padStart(2, '0')}</p>
+                  <h3 className="mt-1 text-sm font-semibold text-ink">{s.step}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-ink2">{s.body}</p>
                 </li>
               ))}
             </ol>
-            <p className="mt-6 text-sm leading-relaxed text-theme-fg-muted">
+            <p className="mt-6 text-sm leading-relaxed text-ink2">
               Reviews are a 15-minute recode with the title, hints and old code hidden; design problems get a renamed starter so the class name gives nothing away. A failed review sends the problem back through Rebuild and a fresh Recall. Rests adapt to how a pattern has gone, but never drop below 30 and 60 minutes. All of it is pure domain code, unit tested against a clock passed in as an argument.
             </p>
           </div>
@@ -352,21 +352,21 @@ export function AlgoDojoCaseStudy({ project }: { project: CustomProject }) {
           <div>
             <Eyebrow n="04">The grader</Eyebrow>
             <Heading>Six steps to a complexity verdict</Heading>
-            <p className="mt-5 text-base leading-relaxed text-theme-fg-muted">
+            <p className="mt-5 text-base leading-relaxed text-ink2">
               Line counts cannot see work done inside a built-in, timing alone is noisy, and memory alone says nothing about time. So no single signal decides. Each one is banded against the problem&rsquo;s accepted bounds, and a decision table combines them.
             </p>
             <ol className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {grader.map((g, i) => (
-                <li key={g.step} className={card} style={i === 4 ? { ...cardStyle, borderColor: 'var(--color-accent)' } : cardStyle}>
-                  <p className="font-mono text-xs text-theme-fg-dim">{String(i + 1).padStart(2, '0')}</p>
-                  <h3 className="mt-1 text-sm font-semibold text-theme-fg">{g.step}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-theme-fg-muted">
+                <li key={g.step} className={card} style={i === 4 ? { ...cardStyle, borderColor: 'var(--act)' } : cardStyle}>
+                  <p className="font-mono text-xs text-ink2">{String(i + 1).padStart(2, '0')}</p>
+                  <h3 className="mt-1 text-sm font-semibold text-ink">{g.step}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-ink2">
                     <Code>{g.body}</Code>
                   </p>
                 </li>
               ))}
             </ol>
-            <p className="mt-6 text-sm leading-relaxed text-theme-fg-muted">
+            <p className="mt-6 text-sm leading-relaxed text-ink2">
               Grading runs after the response from a queue in Postgres: each submission is claimed with a lease, every write is conditioned on that claim, and a checkpoint after the correctness tests lets an interrupted grade pick up where it stopped.
             </p>
           </div>
@@ -374,48 +374,48 @@ export function AlgoDojoCaseStudy({ project }: { project: CustomProject }) {
           <div>
             <Eyebrow n="05">Measured, not guessed</Eyebrow>
             <Heading>The sandbox was chosen by benchmark, and the rules by calibration</Heading>
-            <p className="mt-5 text-base leading-relaxed text-theme-fg-muted">
+            <p className="mt-5 text-base leading-relaxed text-ink2">
               Before any grading code, both ways of running untrusted Python were tried on the same fixtures, including an infinite loop, a memory bomb and attempts to reach the environment.
             </p>
-            <div tabIndex={0} className="mt-8 overflow-x-auto rounded-2xl" style={{ border: '1px solid var(--color-border)' }}>
+            <div tabIndex={0} className="mt-8 overflow-x-auto rounded-2xl" style={{ border: '1px solid var(--line)' }}>
               <table className="w-full min-w-[520px] text-left text-sm">
                 <caption className="sr-only">Grading backend comparison</caption>
                 <thead>
-                  <tr className="text-xs uppercase tracking-[0.08em] text-theme-fg-dim" style={{ background: 'var(--color-bg-elevated)' }}>
+                  <tr className="text-xs uppercase tracking-[0.08em] text-ink2" style={{ background: 'var(--board)' }}>
                     <th scope="col" className="px-4 py-3 font-semibold">Measure</th>
                     <th scope="col" className="px-4 py-3 font-semibold">Pyodide in Node</th>
-                    <th scope="col" className="px-4 py-3 font-semibold text-theme-accent">Vercel Sandbox, shipped</th>
+                    <th scope="col" className="px-4 py-3 font-semibold text-act">Vercel Sandbox, shipped</th>
                   </tr>
                 </thead>
                 <tbody>
                   {backends.map((m) => (
-                    <tr key={m.measure} style={{ borderTop: '1px solid var(--color-border)' }}>
-                      <td className="px-4 py-2.5 text-xs text-theme-fg">{m.measure}</td>
-                      <td className="px-4 py-2.5 text-xs text-theme-fg-muted">{m.a}</td>
-                      <td className="px-4 py-2.5 text-xs text-theme-fg">{m.b}</td>
+                    <tr key={m.measure} style={{ borderTop: '1px solid var(--line)' }}>
+                      <td className="px-4 py-2.5 text-xs text-ink">{m.measure}</td>
+                      <td className="px-4 py-2.5 text-xs text-ink2">{m.a}</td>
+                      <td className="px-4 py-2.5 text-xs text-ink">{m.b}</td>
                     </tr>
                   ))}
                 </tbody>
               </table>
             </div>
 
-            <h3 className="mt-12 text-sm font-semibold text-theme-fg">Every rule change is versioned and recalibrated</h3>
-            <p className="mt-2 text-sm leading-relaxed text-theme-fg-muted">
+            <h3 className="mt-12 text-sm font-semibold text-ink">Every rule change is versioned and recalibrated</h3>
+            <p className="mt-2 text-sm leading-relaxed text-ink2">
               Each package carries at least two correct approaches and a set of planted wrong ones: a brute force that must come out suboptimal, an off-by-one that must come out incorrect. A grader change is accepted only when all 1,094 checks across the 150 packages still come out as expected.
             </p>
             <div className="mt-5 space-y-3">
               {versions.map((v) => (
                 <div key={v.v} className={`${card} flex gap-4`} style={cardStyle}>
-                  <p className="font-mono text-sm text-theme-accent">v{v.v}</p>
-                  <p className="text-sm leading-relaxed text-theme-fg-muted">
+                  <p className="font-mono text-sm text-act">v{v.v}</p>
+                  <p className="text-sm leading-relaxed text-ink2">
                     <Code>{v.what}</Code>
                   </p>
                 </div>
               ))}
             </div>
 
-            <h3 className="mt-12 text-sm font-semibold text-theme-fg">The code editor loads only where you code</h3>
-            <p className="mt-2 text-sm leading-relaxed text-theme-fg-muted">
+            <h3 className="mt-12 text-sm font-semibold text-ink">The code editor loads only where you code</h3>
+            <p className="mt-2 text-sm leading-relaxed text-ink2">
               Home and Training used to warm the Monaco editor in the background, so every visit downloaded about 1.2 MB of editor files that flashcard and GRE visitors never use. Now only the Battle warms it, during the problem brief, so it is usually ready by the time the clock starts. Measured on a local production build with 4x CPU slowdown, medians of 5 cold loads: Home went from 1,318 kB of JavaScript transferred to 228 kB, total blocking time from 390 ms to 37 ms, and largest contentful paint from 3.3 s to 0.5 s. A Playwright test fails if Home or Training fetches an editor file.
             </p>
           </div>
@@ -426,8 +426,8 @@ export function AlgoDojoCaseStudy({ project }: { project: CustomProject }) {
             <div className="mt-8 grid gap-4 sm:grid-cols-2">
               {failures.map((f) => (
                 <div key={f.title} className={card} style={cardStyle}>
-                  <h3 className="text-sm font-semibold text-theme-fg">{f.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-theme-fg-muted">
+                  <h3 className="text-sm font-semibold text-ink">{f.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-ink2">
                     <Code>{f.body}</Code>
                   </p>
                 </div>
@@ -440,8 +440,8 @@ export function AlgoDojoCaseStudy({ project }: { project: CustomProject }) {
             <Heading>A spec first, then parallel work that had to pass the grader</Heading>
             <ul className="mt-8 space-y-4">
               {practices.map((item) => (
-                <li key={item} className="flex items-start gap-3 text-sm leading-relaxed text-theme-fg-muted">
-                  <span className="mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-theme-accent" />
+                <li key={item} className="flex items-start gap-3 text-sm leading-relaxed text-ink2">
+                  <span className="mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-act" />
                   {item}
                 </li>
               ))}
@@ -454,9 +454,9 @@ export function AlgoDojoCaseStudy({ project }: { project: CustomProject }) {
             <div className="mt-8 grid gap-4 sm:grid-cols-2">
               {decisions.map((d) => (
                 <div key={d.choice} className={card} style={cardStyle}>
-                  <h3 className="text-sm font-semibold text-theme-fg">{d.choice}</h3>
-                  <p className="mt-1 text-xs text-theme-fg-muted">Instead of: {d.over}</p>
-                  <p className="mt-3 text-sm leading-relaxed text-theme-fg-muted">{d.why}</p>
+                  <h3 className="text-sm font-semibold text-ink">{d.choice}</h3>
+                  <p className="mt-1 text-xs text-ink2">Instead of: {d.over}</p>
+                  <p className="mt-3 text-sm leading-relaxed text-ink2">{d.why}</p>
                 </div>
               ))}
             </div>
@@ -465,7 +465,7 @@ export function AlgoDojoCaseStudy({ project }: { project: CustomProject }) {
           <div>
             <Eyebrow n="09">Next</Eyebrow>
             <Heading>A faster, steadier test pipeline</Heading>
-            <div className="mt-5 space-y-4 text-base leading-relaxed text-theme-fg-muted">
+            <div className="mt-5 space-y-4 text-base leading-relaxed text-ink2">
               <p>
                 A CI workflow now runs on every push to main: the type check and unit tests report in about 3 minutes, and each database and Playwright job starts its own local Supabase stack, so the full run, 6 Playwright shards plus one for grading real code, finishes in about 7 minutes and comes back green.
               </p>
@@ -476,8 +476,8 @@ export function AlgoDojoCaseStudy({ project }: { project: CustomProject }) {
           </div>
 
           <div className={card} style={cardStyle}>
-            <p className="text-sm font-semibold text-theme-fg">Try it yourself</p>
-            <p className="mt-2 text-sm leading-relaxed text-theme-fg-muted">
+            <p className="text-sm font-semibold text-ink">Try it yourself</p>
+            <p className="mt-2 text-sm leading-relaxed text-ink2">
               Guest mode opens with a Recall and a Rebuild ready, so you can feel the method in five minutes. Submit something slow and see what the grader says.
             </p>
             {project.links.live && (

@@ -8,17 +8,17 @@ export function AboutPreview() {
       <div className="grid items-center gap-16 md:grid-cols-2">
         {/* Left — content */}
         <div>
-          <h2 className="font-display text-[2.25rem] font-normal leading-[1.15] text-theme-fg">
+          <h2 className="font-display text-[2.25rem] font-normal leading-[1.15] text-ink">
             Engineer first.
             <br />
-            <em className="text-theme-accent-soft">Product thinker</em> always.
+            <em className="text-accent">Product thinker</em> always.
           </h2>
-          <p className="mt-6 text-[0.95rem] font-light leading-[1.8] text-theme-fg-muted">
+          <p className="mt-6 text-[0.95rem] font-light leading-[1.8] text-ink2">
             Full-stack software engineer with an RPI degree, a
             dual major in Computer Science and IT/Web Sciences. I build and ship
             production-grade web and mobile applications across the entire stack.
           </p>
-          <p className="mt-4 text-[0.95rem] font-light leading-[1.8] text-theme-fg-muted">
+          <p className="mt-4 text-[0.95rem] font-light leading-[1.8] text-ink2">
             I now work at Mommy&apos;s Heart Inc., building the system its staff
             use to manage cases. Before that I interned at Dandy on the Product
             Lines team.
@@ -41,14 +41,14 @@ export function AboutPreview() {
               key={stat.label}
               className="rounded-2xl p-5 text-center transition duration-300"
               style={{
-                background: 'var(--color-bg-card)',
-                border: '1px solid var(--color-border)',
+                background: 'var(--surface)',
+                border: '1px solid var(--line)',
               }}
             >
-              <span className="font-display text-[1.8rem] text-theme-accent-soft">
+              <span className="font-display text-[1.8rem] text-accent">
                 {stat.value}
               </span>
-              <span className="mt-1 block text-xs font-medium uppercase tracking-[0.1em] text-theme-fg-dim">
+              <span className="mt-1 block text-xs font-medium uppercase tracking-[0.1em] text-ink2">
                 {stat.label}
               </span>
             </div>

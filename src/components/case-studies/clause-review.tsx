@@ -224,25 +224,25 @@ const decisions = [
 
 function Eyebrow({ n, children }: { n: string; children: React.ReactNode }) {
   return (
-    <p className="mb-3 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.12em] text-theme-accent">
-      <span className="font-mono text-theme-fg-dim">{n}</span>
+    <p className="mb-3 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.12em] text-act">
+      <span className="font-mono text-ink2">{n}</span>
       {children}
     </p>
   );
 }
 
 function Heading({ children }: { children: React.ReactNode }) {
-  return <h2 className="font-display text-2xl font-normal tracking-tight text-theme-fg md:text-3xl">{children}</h2>;
+  return <h2 className="font-display text-2xl font-normal tracking-tight text-ink md:text-3xl">{children}</h2>;
 }
 
 function Deeper({ summary, children }: { summary: string; children: React.ReactNode }) {
   return (
-    <details className="group mt-6 rounded-2xl" style={{ border: '1px solid var(--color-border)', background: 'var(--color-bg-card)' }}>
-      <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-2xl px-5 py-4 text-sm font-semibold text-theme-fg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)] [&::-webkit-details-marker]:hidden">
+    <details className="group mt-6 rounded-2xl" style={{ border: '1px solid var(--line)', background: 'var(--surface)' }}>
+      <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-2xl px-5 py-4 text-sm font-semibold text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--act)] [&::-webkit-details-marker]:hidden">
         {summary}
-        <span aria-hidden className="font-mono text-theme-fg-dim transition-transform group-open:rotate-45">+</span>
+        <span aria-hidden className="font-mono text-ink2 transition-transform group-open:rotate-45">+</span>
       </summary>
-      <div className="px-5 pb-5 text-sm leading-relaxed text-theme-fg-muted">{children}</div>
+      <div className="px-5 pb-5 text-sm leading-relaxed text-ink2">{children}</div>
     </details>
   );
 }
@@ -252,8 +252,8 @@ const HI = 0.78;
 const pos = (x: number) => `${((x - LO) / (HI - LO)) * 100}%`;
 const TICKS = [0.4, 0.5, 0.6, 0.7];
 const SERIES = [
-  { key: 'test' as const, label: 'Held-out test, 96 contracts', color: 'var(--color-accent)' },
-  { key: 'shift' as const, label: 'Unseen contract types, 28 contracts', color: 'var(--color-fg-dim)' },
+  { key: 'test' as const, label: 'Held-out test, 96 contracts', color: 'var(--act)' },
+  { key: 'shift' as const, label: 'Unseen contract types, 28 contracts', color: 'var(--ink2)' },
 ];
 
 function Interval({ value, color, label }: { value: [number, number, number]; color: string; label: string }) {
@@ -271,7 +271,7 @@ function IntervalChart() {
     <figure className={card} style={cardStyle}>
       <div className="mb-5 flex flex-wrap gap-x-6 gap-y-2">
         {SERIES.map((sr) => (
-          <span key={sr.key} className="flex items-center gap-2 text-xs text-theme-fg-muted">
+          <span key={sr.key} className="flex items-center gap-2 text-xs text-ink2">
             <span className="h-2.5 w-2.5 rounded-full" style={{ background: sr.color }} aria-hidden />
             {sr.label}
           </span>
@@ -280,18 +280,18 @@ function IntervalChart() {
       <div className="space-y-4">
         {macro.map((r) => (
           <div key={r.model} className="grid grid-cols-[6.5rem_1fr] items-center gap-3 sm:grid-cols-[8.5rem_1fr_6.5rem]">
-            <span className={`text-xs ${r.best ? 'font-semibold text-theme-fg' : 'text-theme-fg-muted'}`}>{r.model}</span>
+            <span className={`text-xs ${r.best ? 'font-semibold text-ink' : 'text-ink2'}`}>{r.model}</span>
             <div className="relative space-y-1.5">
               <div className="pointer-events-none absolute inset-0" aria-hidden>
                 {TICKS.map((t) => (
-                  <span key={t} className="absolute inset-y-0 w-px" style={{ left: pos(t), background: 'var(--color-border)' }} />
+                  <span key={t} className="absolute inset-y-0 w-px" style={{ left: pos(t), background: 'var(--line)' }} />
                 ))}
               </div>
               {SERIES.map((sr) => (
                 <Interval key={sr.key} value={r[sr.key]} color={sr.color} label={`${r.model}, ${sr.label}`} />
               ))}
             </div>
-            <span className="hidden text-right font-mono text-xs leading-[1.35rem] text-theme-fg-muted sm:block">
+            <span className="hidden text-right font-mono text-xs leading-[1.35rem] text-ink2 sm:block">
               {r.test[0].toFixed(4)}
               <br />
               {r.shift[0].toFixed(4)}
@@ -301,7 +301,7 @@ function IntervalChart() {
       </div>
       <div className="mt-3 grid grid-cols-[6.5rem_1fr] gap-3 sm:grid-cols-[8.5rem_1fr_6.5rem]">
         <span />
-        <div className="relative h-4 font-mono text-xs text-theme-fg-dim">
+        <div className="relative h-4 font-mono text-xs text-ink2">
           {TICKS.map((t) => (
             <span key={t} className="absolute -translate-x-1/2" style={{ left: pos(t) }}>
               {t.toFixed(1)}
@@ -309,7 +309,7 @@ function IntervalChart() {
           ))}
         </div>
       </div>
-      <figcaption className="mt-4 text-xs leading-relaxed text-theme-fg-muted">
+      <figcaption className="mt-4 text-xs leading-relaxed text-ink2">
         Macro-F1 with 95% contract-bootstrap intervals. Test covers the 26 clause types with enough test contracts; the shift set covers the 17 types common enough to measure there, so the two dots are not a like-for-like drop. Section 05 gives that on the same 17 types.
       </figcaption>
     </figure>
@@ -317,11 +317,11 @@ function IntervalChart() {
 }
 
 const card = 'rounded-2xl p-5';
-const cardStyle = { border: '1px solid var(--color-border)', background: 'var(--color-bg-card)' };
+const cardStyle = { border: '1px solid var(--line)', background: 'var(--surface)' };
 
 function Shot({ src, alt, priority, sizes }: { src: string; alt: string; priority?: boolean; sizes: string }) {
   return (
-    <div className="relative aspect-[16/10] overflow-hidden rounded-2xl" style={{ border: '1px solid var(--color-border)', background: 'var(--color-bg-elevated)' }}>
+    <div className="relative aspect-[16/10] overflow-hidden rounded-2xl" style={{ border: '1px solid var(--line)', background: 'var(--board)' }}>
       <Image src={src} alt={alt} fill sizes={sizes} className="object-cover object-top" priority={priority} />
     </div>
   );
@@ -329,15 +329,15 @@ function Shot({ src, alt, priority, sizes }: { src: string; alt: string; priorit
 
 export function ClauseReviewCaseStudy({ project }: { project: CustomProject }) {
   return (
-    <div className="page-enter">
+    <div>
       <section className="mx-auto max-w-[1100px] px-6 pb-12 pt-28 md:pt-32 lg:px-8">
-        <Link href="/projects" className="mb-8 inline-flex items-center gap-1.5 text-sm text-theme-fg-muted transition-colors hover:text-theme-accent">
+        <Link href="/projects" className="mb-8 inline-flex items-center gap-1.5 text-sm text-ink2 transition-colors hover:text-act">
           <ArrowLeft className="h-3.5 w-3.5" /> All Projects
         </Link>
 
-        <p className="mb-3 text-xs font-medium uppercase tracking-[0.1em] text-theme-accent">{project.year}</p>
-        <h1 className="font-display text-3xl font-normal tracking-tight text-theme-fg md:text-4xl lg:text-5xl">{project.title}</h1>
-        <p className="mt-4 max-w-2xl text-lg text-theme-fg-muted">{project.tagline}</p>
+        <p className="mb-3 text-xs font-medium uppercase tracking-[0.1em] text-act">{project.year}</p>
+        <h1 className="font-display text-3xl font-normal tracking-tight text-ink md:text-4xl lg:text-5xl">{project.title}</h1>
+        <p className="mt-4 max-w-2xl text-lg text-ink2">{project.tagline}</p>
 
         <div className="mt-6 flex flex-wrap gap-2">
           {project.tags.map((tag) => (
@@ -360,7 +360,7 @@ export function ClauseReviewCaseStudy({ project }: { project: CustomProject }) {
             <FileText className="h-4 w-4" /> Full results
           </Button>
         </div>
-        <p className="mt-4 max-w-2xl text-sm text-theme-fg-muted">
+        <p className="mt-4 max-w-2xl text-sm text-ink2">
           The app&rsquo;s server sleeps when idle, so the first review can take about a minute to start.
         </p>
       </section>
@@ -371,9 +371,9 @@ export function ClauseReviewCaseStudy({ project }: { project: CustomProject }) {
         <div className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-4">
           {stats.map((s) => (
             <div key={s.label} className={card} style={cardStyle}>
-              <p className="font-display text-3xl text-theme-fg md:text-4xl">{s.value}</p>
-              <p className="mt-1 text-sm font-medium text-theme-fg">{s.label}</p>
-              <p className="mt-2 text-xs leading-relaxed text-theme-fg-muted">{s.note}</p>
+              <p className="font-display text-3xl text-ink md:text-4xl">{s.value}</p>
+              <p className="mt-1 text-sm font-medium text-ink">{s.label}</p>
+              <p className="mt-2 text-xs leading-relaxed text-ink2">{s.note}</p>
             </div>
           ))}
         </div>
@@ -381,11 +381,11 @@ export function ClauseReviewCaseStudy({ project }: { project: CustomProject }) {
 
       <Section divider className="py-16 md:py-20">
         <div className="mx-auto max-w-3xl space-y-20">
-          <div className="space-y-4 text-lg leading-relaxed text-theme-fg">
+          <div className="space-y-4 text-lg leading-relaxed text-ink">
             <p>
               Clause Review reads a commercial contract and points a lawyer to the clauses worth checking: governing law, change of control, caps on liability and 30 other types.
             </p>
-            <p className="text-base text-theme-fg-muted">
+            <p className="text-base text-ink2">
               Behind it is a comparison of six models on lawyer-labeled contracts, measured under rules written before any result existed, with the uncertainty shown on every number. The live service was then checked against that evaluation, flag by flag.
             </p>
           </div>
@@ -393,8 +393,8 @@ export function ClauseReviewCaseStudy({ project }: { project: CustomProject }) {
           <dl className="grid gap-x-8 gap-y-5 sm:grid-cols-2">
             {facts.map((f) => (
               <div key={f.label}>
-                <dt className="text-xs font-semibold uppercase tracking-[0.1em] text-theme-fg-dim">{f.label}</dt>
-                <dd className="mt-1 text-sm leading-relaxed text-theme-fg-muted">{f.value}</dd>
+                <dt className="text-xs font-semibold uppercase tracking-[0.1em] text-ink2">{f.label}</dt>
+                <dd className="mt-1 text-sm leading-relaxed text-ink2">{f.value}</dd>
               </div>
             ))}
           </dl>
@@ -402,7 +402,7 @@ export function ClauseReviewCaseStudy({ project }: { project: CustomProject }) {
           <div>
             <Eyebrow n="01">The problem</Eyebrow>
             <Heading>In contract review, the expensive mistake is the clause nobody flagged</Heading>
-            <div className="mt-5 space-y-4 text-base leading-relaxed text-theme-fg-muted">
+            <div className="mt-5 space-y-4 text-base leading-relaxed text-ink2">
               <p>
                 A lawyer reviewing a supply agreement needs to know where it restricts assignment, caps liability or lets the other side walk away. A tool that highlights those clauses saves hours, but only if the firm knows how often it misses one, and whether that holds on contracts unlike the ones it was built on.
               </p>
@@ -418,14 +418,14 @@ export function ClauseReviewCaseStudy({ project }: { project: CustomProject }) {
             <div className="mt-8 grid gap-4 sm:grid-cols-2">
               {rules.map((r, i) => (
                 <details key={r.title} className={`group ${card} ${i === rules.length - 1 ? 'sm:col-span-2' : ''}`} style={cardStyle}>
-                  <summary className="cursor-pointer list-none rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-accent)] [&::-webkit-details-marker]:hidden">
-                    <h3 className="flex items-start justify-between gap-3 text-sm font-semibold text-theme-fg">
+                  <summary className="cursor-pointer list-none rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--act)] [&::-webkit-details-marker]:hidden">
+                    <h3 className="flex items-start justify-between gap-3 text-sm font-semibold text-ink">
                       {r.title}
-                      <span aria-hidden className="font-mono text-theme-fg-dim transition-transform group-open:rotate-45">+</span>
+                      <span aria-hidden className="font-mono text-ink2 transition-transform group-open:rotate-45">+</span>
                     </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-theme-fg-muted">{r.body}</p>
+                    <p className="mt-2 text-sm leading-relaxed text-ink2">{r.body}</p>
                   </summary>
-                  <p className="mt-3 border-t pt-3 text-xs leading-relaxed text-theme-fg-muted" style={{ borderColor: 'var(--color-border)' }}>
+                  <p className="mt-3 border-t pt-3 text-xs leading-relaxed text-ink2" style={{ borderColor: 'var(--line)' }}>
                     {r.detail}
                   </p>
                 </details>
@@ -436,15 +436,15 @@ export function ClauseReviewCaseStudy({ project }: { project: CustomProject }) {
           <div>
             <Eyebrow n="03">The contenders</Eyebrow>
             <Heading>Six ways to find a clause</Heading>
-            <p className="mt-5 text-base leading-relaxed text-theme-fg-muted">
+            <p className="mt-5 text-base leading-relaxed text-ink2">
               Contracts are cut into segments of up to about 1,500 characters, and each segment can carry several of the 33 clause types or none. Every model gets per-type thresholds tuned on validation, so they are compared at their best settings, not at a default.
             </p>
             <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {models.map((m) => (
                 <div key={m.name} className={card} style={cardStyle}>
-                  <p className="text-xs font-semibold uppercase tracking-[0.1em] text-theme-accent">{m.kind}</p>
-                  <h3 className="mt-2 text-sm font-semibold text-theme-fg">{m.name}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-theme-fg-muted">{m.note}</p>
+                  <p className="text-xs font-semibold uppercase tracking-[0.1em] text-act">{m.kind}</p>
+                  <h3 className="mt-2 text-sm font-semibold text-ink">{m.name}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-ink2">{m.note}</p>
                 </div>
               ))}
             </div>
@@ -453,24 +453,24 @@ export function ClauseReviewCaseStudy({ project }: { project: CustomProject }) {
           <div>
             <Eyebrow n="04">Results</Eyebrow>
             <Heading>Gemini leads, and the intervals say how much that means</Heading>
-            <p className="mt-5 text-base leading-relaxed text-theme-fg-muted">
+            <p className="mt-5 text-base leading-relaxed text-ink2">
               Macro-F1 averages the score of each clause type, so a rare type counts as much as a common one. Dots are scores; lines are 95% intervals. Where two lines overlap a lot, the data cannot tell the models apart.
             </p>
             <div className="mt-8">
               <IntervalChart />
             </div>
 
-            <h3 className="mt-10 text-sm font-semibold text-theme-fg">What the evidence supports</h3>
+            <h3 className="mt-10 text-sm font-semibold text-ink">What the evidence supports</h3>
             <ul className="mt-4 space-y-3">
               {claims.map((c) => (
-                <li key={c} className="flex items-start gap-3 text-sm leading-relaxed text-theme-fg-muted">
-                  <span className="mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-theme-accent" />
+                <li key={c} className="flex items-start gap-3 text-sm leading-relaxed text-ink2">
+                  <span className="mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-act" />
                   {c}
                 </li>
               ))}
             </ul>
-            <p className="mt-5 text-sm leading-relaxed text-theme-fg-muted">{marginal}</p>
-            <p className="mt-4 text-xs leading-relaxed text-theme-fg-muted">
+            <p className="mt-5 text-sm leading-relaxed text-ink2">{marginal}</p>
+            <p className="mt-4 text-xs leading-relaxed text-ink2">
               CUAD has been public since 2021, so Claude, Gemini and DeepSeek may have seen these contracts in training, which would make their scores optimistic. The shift set comes from the same release.
             </p>
 
@@ -488,7 +488,7 @@ export function ClauseReviewCaseStudy({ project }: { project: CustomProject }) {
               <div tabIndex={0} className="-mx-1 overflow-x-auto">
                 <table className="w-full min-w-[640px] text-left text-xs">
                   <thead>
-                    <tr className="text-xs uppercase tracking-[0.08em] text-theme-fg-dim">
+                    <tr className="text-xs uppercase tracking-[0.08em] text-ink2">
                       <th scope="col" className="py-2 pr-3 font-semibold">Model</th>
                       <th scope="col" className="py-2 pr-3 font-semibold">Test macro-F1</th>
                       <th scope="col" className="py-2 pr-3 font-semibold">Test micro-F1</th>
@@ -498,8 +498,8 @@ export function ClauseReviewCaseStudy({ project }: { project: CustomProject }) {
                   </thead>
                   <tbody className="font-mono">
                     {table.map((t) => (
-                      <tr key={t.model} style={{ borderTop: '1px solid var(--color-border)' }}>
-                        <td className="py-2 pr-3 font-body text-theme-fg">{t.model}</td>
+                      <tr key={t.model} style={{ borderTop: '1px solid var(--line)' }}>
+                        <td className="py-2 pr-3 font-body text-ink">{t.model}</td>
                         <td className="py-2 pr-3">{t.tm}</td>
                         <td className="py-2 pr-3">{t.ti}</td>
                         <td className="py-2 pr-3">{t.sm}</td>
@@ -511,7 +511,7 @@ export function ClauseReviewCaseStudy({ project }: { project: CustomProject }) {
               </div>
               <p className="mt-4">
                 Test uses the clause types with enough test contracts (Rule A); shift uses the 17 types with at least 10 shift contracts (Rule C). Paired differences, adjusted intervals and the three marginal claims are in the{' '}
-                <a href={RESULTS} target="_blank" rel="noopener noreferrer" className="text-theme-accent underline-offset-2 hover:underline">
+                <a href={RESULTS} target="_blank" rel="noopener noreferrer" className="text-act underline-offset-2 hover:underline">
                   full results
                 </a>
                 .
@@ -524,9 +524,9 @@ export function ClauseReviewCaseStudy({ project }: { project: CustomProject }) {
             <Heading>Five things the comparison settles</Heading>
             <div className="mt-8 space-y-4">
               {meaning.map((m) => (
-                <div key={m.title} className="pl-5" style={{ borderLeft: '2px solid var(--color-accent)' }}>
-                  <h3 className="text-sm font-semibold text-theme-fg">{m.title}</h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-theme-fg-muted">{m.body}</p>
+                <div key={m.title} className="pl-5" style={{ borderLeft: '2px solid var(--act)' }}>
+                  <h3 className="text-sm font-semibold text-ink">{m.title}</h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-ink2">{m.body}</p>
                 </div>
               ))}
             </div>
@@ -538,7 +538,7 @@ export function ClauseReviewCaseStudy({ project }: { project: CustomProject }) {
         <div className="mx-auto max-w-3xl">
           <Eyebrow n="06">The product</Eyebrow>
           <Heading>A review aid a lawyer can use without trusting it blindly</Heading>
-          <p className="mt-5 text-base leading-relaxed text-theme-fg-muted">
+          <p className="mt-5 text-base leading-relaxed text-ink2">
             The live app serves the baseline and the tuned legal-BERT. Upload a PDF or paste text, and the contract comes back as a document with its flags in place.
           </p>
         </div>
@@ -546,15 +546,15 @@ export function ClauseReviewCaseStudy({ project }: { project: CustomProject }) {
           {tour.map((t) => (
             <figure key={t.src}>
               <Shot src={t.src} alt={t.caption} sizes="(max-width: 768px) 100vw, 530px" />
-              <figcaption className="mt-4 text-sm leading-relaxed text-theme-fg-muted">{t.caption}</figcaption>
+              <figcaption className="mt-4 text-sm leading-relaxed text-ink2">{t.caption}</figcaption>
             </figure>
           ))}
         </div>
         <div className="mt-10 grid items-center gap-8 md:grid-cols-[220px_1fr]">
-          <div className="relative mx-auto aspect-[390/844] w-full max-w-[220px] overflow-hidden rounded-[1.6rem]" style={{ border: '5px solid var(--color-bg-elevated)', boxShadow: '0 20px 50px rgba(0,0,0,0.25)' }}>
+          <div className="relative mx-auto aspect-[390/844] w-full max-w-[220px] overflow-hidden rounded-[1.6rem]" style={{ border: '5px solid var(--board)', boxShadow: '0 20px 50px rgba(0,0,0,0.25)' }}>
             <Image src={`${IMG}/mobile.jpg`} alt="Clause Review start screen on a phone" fill sizes="220px" className="object-cover object-top" />
           </div>
-          <p className="text-sm leading-relaxed text-theme-fg-muted">
+          <p className="text-sm leading-relaxed text-ink2">
             On a phone the layout stacks, the notices stay at the top, and the flag panel sits at the bottom of the screen. Clause definitions are CUAD&rsquo;s own category descriptions, so the tool never paraphrases what a clause type means.
           </p>
         </div>
@@ -565,29 +565,29 @@ export function ClauseReviewCaseStudy({ project }: { project: CustomProject }) {
           <div>
             <Eyebrow n="07">Shipping it</Eyebrow>
             <Heading>The deployed models give the evaluated answers, exactly</Heading>
-            <p className="mt-5 text-base leading-relaxed text-theme-fg-muted">
+            <p className="mt-5 text-base leading-relaxed text-ink2">
               A model can pass its evaluation and still change in production: a different library, different hardware, a file that did not make it into the image. So before linking the app, a pre-registered check sent 20 validation contracts to the live service and compared every flag with the predictions that were evaluated.
             </p>
 
             <div className="mt-8 space-y-3 text-sm">
               <div className={`${card} text-center`} style={cardStyle}>
-                <p className="font-semibold text-theme-fg">React front end on Vercel</p>
-                <p className="mt-1 text-theme-fg-muted">React 19 and TypeScript, built with Vite into static files. Text reaches the page only as text, never as markup.</p>
+                <p className="font-semibold text-ink">React front end on Vercel</p>
+                <p className="mt-1 text-ink2">React 19 and TypeScript, built with Vite into static files. Text reaches the page only as text, never as markup.</p>
               </div>
-              <p className="text-center font-mono text-xs text-theme-fg-dim">JSON over HTTPS, one allowed origin</p>
-              <div className={card} style={{ ...cardStyle, borderColor: 'var(--color-accent)' }}>
-                <p className="font-semibold text-theme-fg">FastAPI service on Cloud Run</p>
-                <p className="mt-1 text-theme-fg-muted">
+              <p className="text-center font-mono text-xs text-ink2">JSON over HTTPS, one allowed origin</p>
+              <div className={card} style={{ ...cardStyle, borderColor: 'var(--act)' }}>
+                <p className="font-semibold text-ink">FastAPI service on Cloud Run</p>
+                <p className="mt-1 text-ink2">
                   One Docker image with both models baked in, 2 vCPU and 8 GiB, scaling from 0 to 3 instances. It refuses to start if a model file does not match its evaluated version, and caps text and upload size.
                 </p>
               </div>
-              <p className="text-center font-mono text-xs text-theme-fg-dim">same image digest, deployed once to GKE Autopilot for the check</p>
+              <p className="text-center font-mono text-xs text-ink2">same image digest, deployed once to GKE Autopilot for the check</p>
             </div>
 
-            <div tabIndex={0} className="mt-8 overflow-x-auto rounded-2xl" style={{ border: '1px solid var(--color-border)' }}>
+            <div tabIndex={0} className="mt-8 overflow-x-auto rounded-2xl" style={{ border: '1px solid var(--line)' }}>
               <table className="w-full min-w-[560px] text-left text-sm">
                 <thead>
-                  <tr className="text-xs uppercase tracking-[0.08em] text-theme-fg-dim" style={{ background: 'var(--color-bg-elevated)' }}>
+                  <tr className="text-xs uppercase tracking-[0.08em] text-ink2" style={{ background: 'var(--board)' }}>
                     <th scope="col" className="px-4 py-3 font-semibold">Model</th>
                     <th scope="col" className="px-4 py-3 font-semibold">Setting</th>
                     <th scope="col" className="px-4 py-3 font-semibold">Flags checked</th>
@@ -597,18 +597,18 @@ export function ClauseReviewCaseStudy({ project }: { project: CustomProject }) {
                 </thead>
                 <tbody>
                   {parity.map((p) => (
-                    <tr key={`${p.model}${p.point}`} style={{ borderTop: '1px solid var(--color-border)' }}>
-                      <td className="px-4 py-2.5 text-xs text-theme-fg">{p.model}</td>
-                      <td className="px-4 py-2.5 text-xs text-theme-fg-muted">{p.point}</td>
-                      <td className="px-4 py-2.5 font-mono text-xs text-theme-fg-muted">{p.flagged}</td>
-                      <td className="px-4 py-2.5 font-mono text-xs text-theme-fg">{p.changed}</td>
-                      <td className="px-4 py-2.5 font-mono text-xs text-theme-fg-muted">{p.diff}</td>
+                    <tr key={`${p.model}${p.point}`} style={{ borderTop: '1px solid var(--line)' }}>
+                      <td className="px-4 py-2.5 text-xs text-ink">{p.model}</td>
+                      <td className="px-4 py-2.5 text-xs text-ink2">{p.point}</td>
+                      <td className="px-4 py-2.5 font-mono text-xs text-ink2">{p.flagged}</td>
+                      <td className="px-4 py-2.5 font-mono text-xs text-ink">{p.changed}</td>
+                      <td className="px-4 py-2.5 font-mono text-xs text-ink2">{p.diff}</td>
                     </tr>
                   ))}
                 </tbody>
               </table>
             </div>
-            <p className="mt-3 text-xs leading-relaxed text-theme-fg-muted">
+            <p className="mt-3 text-xs leading-relaxed text-ink2">
               Cloud Run, 3,023 segments and 99,759 (segment, clause type) decisions per row. &ldquo;Flags checked&rdquo; counts decisions flagged by either side. The tuned legal-BERT was evaluated on a Mac GPU and runs on cloud CPUs; its scores move by at most 0.0000063 across both platforms, and no flag changes. GKE gave the same result on its second run.
             </p>
 
@@ -626,14 +626,14 @@ export function ClauseReviewCaseStudy({ project }: { project: CustomProject }) {
           <div>
             <Eyebrow n="08">In production</Eyebrow>
             <Heading>Logging, a shadow model, search and agent access</Heading>
-            <p className="mt-5 text-base leading-relaxed text-theme-fg-muted">
+            <p className="mt-5 text-base leading-relaxed text-ink2">
               An evaluation says how a model did on CUAD. Running it for real needs a record of what it flagged, a way to compare it with a stronger model without handing over the answer, and ways to use the results beyond one contract at a time.
             </p>
             <div className="mt-8 grid gap-4 sm:grid-cols-2">
               {operations.map((o) => (
                 <div key={o.title} className={card} style={cardStyle}>
-                  <h3 className="text-sm font-semibold text-theme-fg">{o.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-theme-fg-muted">{o.body}</p>
+                  <h3 className="text-sm font-semibold text-ink">{o.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-ink2">{o.body}</p>
                 </div>
               ))}
             </div>
@@ -645,8 +645,8 @@ export function ClauseReviewCaseStudy({ project }: { project: CustomProject }) {
             <div className="mt-8 grid gap-4 sm:grid-cols-2">
               {failures.map((f) => (
                 <div key={f.title} className={card} style={cardStyle}>
-                  <h3 className="text-sm font-semibold text-theme-fg">{f.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-theme-fg-muted">{f.body}</p>
+                  <h3 className="text-sm font-semibold text-ink">{f.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-ink2">{f.body}</p>
                 </div>
               ))}
             </div>
@@ -658,9 +658,9 @@ export function ClauseReviewCaseStudy({ project }: { project: CustomProject }) {
             <div className="mt-8 grid gap-4 sm:grid-cols-2">
               {decisions.map((d) => (
                 <div key={d.choice} className={card} style={cardStyle}>
-                  <h3 className="text-sm font-semibold text-theme-fg">{d.choice}</h3>
-                  <p className="mt-1 text-xs text-theme-fg-muted">Instead of: {d.over}</p>
-                  <p className="mt-3 text-sm leading-relaxed text-theme-fg-muted">{d.why}</p>
+                  <h3 className="text-sm font-semibold text-ink">{d.choice}</h3>
+                  <p className="mt-1 text-xs text-ink2">Instead of: {d.over}</p>
+                  <p className="mt-3 text-sm leading-relaxed text-ink2">{d.why}</p>
                 </div>
               ))}
             </div>
@@ -669,7 +669,7 @@ export function ClauseReviewCaseStudy({ project }: { project: CustomProject }) {
           <div>
             <Eyebrow n="11">Next</Eyebrow>
             <Heading>A test no model has seen</Heading>
-            <div className="mt-5 space-y-4 text-base leading-relaxed text-theme-fg-muted">
+            <div className="mt-5 space-y-4 text-base leading-relaxed text-ink2">
               <p>
                 Every score here comes from CUAD, which the LLMs may have seen and every model has now been tested on once. The next step is a small set of new contracts from outside CUAD, labeled with the same 33 types under a written guide, with its comparisons fixed before any model sees it.
               </p>
@@ -680,8 +680,8 @@ export function ClauseReviewCaseStudy({ project }: { project: CustomProject }) {
           </div>
 
           <div className={card} style={cardStyle}>
-            <p className="text-sm font-semibold text-theme-fg">Check any number on this page</p>
-            <p className="mt-2 text-sm leading-relaxed text-theme-fg-muted">
+            <p className="text-sm font-semibold text-ink">Check any number on this page</p>
+            <p className="mt-2 text-sm leading-relaxed text-ink2">
               Each figure comes from the project&rsquo;s results file, which names the command and output behind it, and the build log records every decision, pre-registration and problem in order.
             </p>
             <div className="mt-4 flex flex-wrap gap-3">

@@ -1,108 +1,131 @@
-import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowUpRight, Github } from 'lucide-react';
-import { Tag } from '@/components/ui/tag';
+import { Icon, type IconName } from '@/components/ui/icons';
+import { Chips } from '@/components/ui/tag';
+import { Shot, type ShotSpec } from '@/components/ui/shot';
 import { cn } from '@/lib/utils';
 import type { Project } from '@/data/projects';
 
-interface ProjectCardProps {
-  project: Project;
-  className?: string;
-  headingLevel?: 'h2' | 'h3';
+export interface CardLink {
+  label: string;
+  href: string;
+  icon?: IconName;
+  iconFirst?: boolean;
 }
 
-export function ProjectCard({ project, className, headingLevel: Heading = 'h3' }: ProjectCardProps) {
+export type CardVariant = 'default' | 'small' | 'lead';
+
+interface CardProps {
+  title: string;
+  href?: string;
+  description: React.ReactNode;
+  year?: string;
+  tags?: readonly string[];
+  image?: ShotSpec;
+  links?: readonly CardLink[];
+  headingAs?: 'h2' | 'h3';
+  variant?: CardVariant;
+  imageSizes?: string;
+  priority?: boolean;
+  className?: string;
+}
+
+function isInternal(href: string) {
+  return href.startsWith('/') && !href.endsWith('.pdf');
+}
+
+function CardAnchor({ href, className, children }: { href: string; className?: string; children: React.ReactNode }) {
+  return isInternal(href) ? (
+    <Link href={href} className={className}>
+      {children}
+    </Link>
+  ) : (
+    <a href={href} className={className}>
+      {children}
+    </a>
+  );
+}
+
+export function Card({
+  title,
+  href,
+  description,
+  year,
+  tags,
+  image,
+  links = [],
+  headingAs: Heading = 'h3',
+  variant = 'default',
+  imageSizes,
+  priority,
+  className,
+}: CardProps) {
+  const lead = variant === 'lead';
   return (
-    <article
-      className={cn(
-        'card-surface group relative flex flex-col overflow-hidden rounded-2xl',
-        'hover:-translate-y-1',
-        className
-      )}
-    >
-      {/* Hover glow overlay */}
-      <div
-        className="pointer-events-none absolute inset-0 z-[1] rounded-2xl opacity-0 transition-opacity duration-400 group-hover:opacity-100"
-        style={{
-          background:
-            'linear-gradient(135deg, var(--accent-glow) 0%, transparent 50%)',
-        }}
-      />
-
-      {/* Thumbnail */}
-      <div
-        className="relative overflow-hidden aspect-[16/9]"
-        style={{
-          background: 'color-mix(in srgb, var(--color-accent) 4%, var(--color-bg-elevated))',
-        }}
-      >
-        <Image
-          src={project.thumbnail}
-          alt={`${project.title} preview`}
-          fill
-          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-          className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+    <article className={cn('card', variant === 'small' && 'small', lead && 'lead1', className)}>
+      {image && (
+        <Shot
+          {...image}
+          className="card-img"
+          bare
+          priority={priority}
+          sizes={imageSizes ?? (lead ? '(max-width: 980px) 100vw, 700px' : '(max-width: 980px) 100vw, 600px')}
         />
-      </div>
-
-      {/* Content */}
-      <div className="relative z-[2] flex flex-1 flex-col p-6">
-        <span className="mb-2 text-xs font-medium uppercase tracking-[0.1em] text-theme-accent">
-          {project.year}
-        </span>
-
-        <Heading className="font-display text-[1.35rem] font-normal text-theme-fg">
-          <Link href={`/projects/${project.slug}`} className="after:absolute after:inset-0">
-            {project.title}
-          </Link>
-        </Heading>
-
-        <p className="mt-2 flex-1 text-[0.85rem] font-light leading-relaxed text-theme-fg-muted">
-          {project.tagline}
-        </p>
-
-        <div className="mt-4 flex flex-wrap gap-1.5">
-          {project.tags.slice(0, 5).map((tag) => (
-            <Tag key={tag}>{tag}</Tag>
-          ))}
-          {project.tags.length > 5 && <Tag>+{project.tags.length - 5}</Tag>}
-        </div>
-
-        <div
-          className="mt-5 flex items-center gap-4 pt-4"
-          style={{ borderTop: '1px solid var(--color-border)' }}
-        >
-          {project.links.live && (
-            <a
-              href={project.links.live}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="relative z-10 inline-flex items-center gap-1 text-[0.75rem] font-medium text-theme-fg-muted transition-colors hover:text-theme-accent"
-            >
-              <span className="sr-only">{project.title} — </span>Live app{' '}
-              <ArrowUpRight className="h-3 w-3" aria-hidden />
-            </a>
-          )}
-          {project.links.github && (
-            <a
-              href={project.links.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="relative z-10 inline-flex items-center gap-1 text-[0.75rem] font-medium text-theme-fg-muted transition-colors hover:text-theme-accent"
-            >
-              <Github className="h-3 w-3" aria-hidden />
-              <span className="sr-only">{project.title} — </span>Code
-            </a>
-          )}
-          <Link
-            href={`/projects/${project.slug}`}
-            className="relative z-10 ml-auto inline-flex items-center gap-1 text-[0.75rem] font-medium text-theme-fg-muted transition-colors hover:text-theme-accent"
-          >
-            <span className="sr-only">{project.title} — </span>Case Study{' '}
-            <ArrowUpRight className="h-3 w-3" aria-hidden />
-          </Link>
-        </div>
+      )}
+      <div className="card-b">
+        {year && <span className="yr">{year}</span>}
+        <Heading className={lead ? 'd2' : 'd3'}>{href ? <CardAnchor href={href}>{title}</CardAnchor> : title}</Heading>
+        <p className={lead ? 'lead' : 'soft sm'}>{description}</p>
+        {tags && tags.length > 0 && <Chips items={tags} />}
+        {links.length > 0 && (
+          <div className="card-f">
+            {links.map((link) => (
+              <CardAnchor key={link.href} href={link.href}>
+                {link.iconFirst && link.icon && <Icon name={link.icon} size={link.icon === 'github' ? 16 : 14} />}
+                <span className="sr-only">{title}: </span>
+                {link.label}
+                {!link.iconFirst && link.icon && <Icon name={link.icon} size={14} />}
+              </CardAnchor>
+            ))}
+          </div>
+        )}
       </div>
     </article>
+  );
+}
+
+export function projectCardLinks(project: Project): CardLink[] {
+  return [
+    ...(project.links.live ? [{ label: 'Live app', href: project.links.live, icon: 'external' as const }] : []),
+    ...(project.links.github ? [{ label: 'Code', href: project.links.github, icon: 'github' as const, iconFirst: true }] : []),
+    { label: 'Case study', href: `/projects/${project.slug}`, icon: 'external' as const },
+  ];
+}
+
+interface ProjectCardProps {
+  project: Project;
+  headingLevel?: 'h2' | 'h3';
+  variant?: CardVariant;
+  image?: ShotSpec | null;
+  description?: React.ReactNode;
+  tagLimit?: number;
+  priority?: boolean;
+  className?: string;
+}
+
+export function ProjectCard({ project, headingLevel = 'h3', variant, image, description, tagLimit = 5, priority, className }: ProjectCardProps) {
+  return (
+    <Card
+      title={project.title}
+      href={`/projects/${project.slug}`}
+      year={project.year}
+      description={description ?? project.tagline}
+      tags={project.tags.slice(0, tagLimit)}
+      image={image === null ? undefined : image ?? { src: project.thumbnail, alt: `${project.title} preview` }}
+      links={projectCardLinks(project)}
+      headingAs={headingLevel}
+      variant={variant}
+      priority={priority}
+      className={className}
+    />
   );
 }

@@ -139,25 +139,25 @@ const next = [
 
 function Eyebrow({ n, children }: { n: string; children: React.ReactNode }) {
   return (
-    <p className="mb-3 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.12em] text-theme-accent">
-      <span className="font-mono text-theme-fg-dim">{n}</span>
+    <p className="mb-3 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.12em] text-act">
+      <span className="font-mono text-ink2">{n}</span>
       {children}
     </p>
   );
 }
 
 function Heading({ children }: { children: React.ReactNode }) {
-  return <h2 className="font-display text-2xl font-normal tracking-tight text-theme-fg md:text-3xl">{children}</h2>;
+  return <h2 className="font-display text-2xl font-normal tracking-tight text-ink md:text-3xl">{children}</h2>;
 }
 
 const card = 'rounded-2xl p-5';
-const cardStyle = { border: '1px solid var(--color-border)', background: 'var(--color-bg-card)' };
+const cardStyle = { border: '1px solid var(--line)', background: 'var(--surface)' };
 
 function Phone({ src, alt, priority }: { src: string; alt: string; priority?: boolean }) {
   return (
     <div
       className="relative aspect-[390/844] w-full overflow-hidden rounded-[1.6rem]"
-      style={{ border: '5px solid var(--color-bg-elevated)', boxShadow: '0 20px 50px rgba(0,0,0,0.25)' }}
+      style={{ border: '5px solid var(--board)', boxShadow: '0 20px 50px rgba(0,0,0,0.25)' }}
     >
       <Image src={src} alt={alt} fill sizes="280px" quality={90} className="object-cover object-top" priority={priority} />
     </div>
@@ -168,8 +168,8 @@ function Bullets({ items }: { items: string[] }) {
   return (
     <ul className="mt-8 space-y-4">
       {items.map((item) => (
-        <li key={item} className="flex items-start gap-3 text-sm leading-relaxed text-theme-fg-muted">
-          <span className="mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-theme-accent" />
+        <li key={item} className="flex items-start gap-3 text-sm leading-relaxed text-ink2">
+          <span className="mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-act" />
           {item}
         </li>
       ))}
@@ -179,15 +179,15 @@ function Bullets({ items }: { items: string[] }) {
 
 export function TaliCaseStudy({ project }: { project: CustomProject }) {
   return (
-    <div className="page-enter">
+    <div>
       <section className="mx-auto max-w-[1100px] px-6 pb-12 pt-28 md:pt-32 lg:px-8">
-        <Link href="/projects" className="mb-8 inline-flex items-center gap-1.5 text-sm text-theme-fg-muted transition-colors hover:text-theme-accent">
+        <Link href="/projects" className="mb-8 inline-flex items-center gap-1.5 text-sm text-ink2 transition-colors hover:text-act">
           <ArrowLeft className="h-3.5 w-3.5" /> All Projects
         </Link>
 
-        <p className="mb-3 text-xs font-medium uppercase tracking-[0.1em] text-theme-accent">{project.year}</p>
-        <h1 className="font-display text-3xl font-normal tracking-tight text-theme-fg md:text-4xl lg:text-5xl">{project.title}</h1>
-        <p className="mt-4 max-w-2xl text-lg text-theme-fg-muted">{project.tagline}</p>
+        <p className="mb-3 text-xs font-medium uppercase tracking-[0.1em] text-act">{project.year}</p>
+        <h1 className="font-display text-3xl font-normal tracking-tight text-ink md:text-4xl lg:text-5xl">{project.title}</h1>
+        <p className="mt-4 max-w-2xl text-lg text-ink2">{project.tagline}</p>
 
         <div className="mt-6 flex flex-wrap gap-2">
           {project.tags.map((tag) => (
@@ -203,15 +203,15 @@ export function TaliCaseStudy({ project }: { project: CustomProject }) {
           )}
         </div>
         {project.sourceNote && (
-          <p className="mt-5 flex max-w-2xl items-start gap-2 text-sm text-theme-fg-muted">
-            <Lock className="mt-0.5 h-3.5 w-3.5 flex-shrink-0 text-theme-fg-dim" aria-hidden />
+          <p className="mt-5 flex max-w-2xl items-start gap-2 text-sm text-ink2">
+            <Lock className="mt-0.5 h-3.5 w-3.5 flex-shrink-0 text-ink2" aria-hidden />
             {project.sourceNote}
           </p>
         )}
       </section>
 
       <div className="mx-auto max-w-[1100px] px-6 lg:px-8">
-        <div className="relative aspect-[16/9] overflow-hidden rounded-2xl" style={{ border: '1px solid var(--color-border)' }}>
+        <div className="relative aspect-[16/9] overflow-hidden rounded-2xl" style={{ border: '1px solid var(--line)' }}>
           <Image
             src={project.thumbnail}
             alt="Tali on three phones: the home screen, claiming items from a receipt, and the group checkout"
@@ -226,9 +226,9 @@ export function TaliCaseStudy({ project }: { project: CustomProject }) {
         <div className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-4">
           {stats.map((s) => (
             <div key={s.label} className={card} style={cardStyle}>
-              <p className="font-display text-2xl text-theme-fg md:text-3xl">{s.value}</p>
-              <p className="mt-1 text-sm font-medium text-theme-fg">{s.label}</p>
-              <p className="mt-2 text-xs leading-relaxed text-theme-fg-muted">{s.note}</p>
+              <p className="font-display text-2xl text-ink md:text-3xl">{s.value}</p>
+              <p className="mt-1 text-sm font-medium text-ink">{s.label}</p>
+              <p className="mt-2 text-xs leading-relaxed text-ink2">{s.note}</p>
             </div>
           ))}
         </div>
@@ -236,11 +236,11 @@ export function TaliCaseStudy({ project }: { project: CustomProject }) {
 
       <Section divider className="py-16 md:py-20">
         <div className="mx-auto max-w-3xl space-y-20">
-          <div className="space-y-4 text-lg leading-relaxed text-theme-fg">
+          <div className="space-y-4 text-lg leading-relaxed text-ink">
             <p>
               Tali splits a shared bill from one link. Photograph the receipt, send the link to the table, and everyone taps what they had. Tax and tip are worked out for them, and the group gets the fewest payments that settle it.
             </p>
-            <p className="text-base text-theme-fg-muted">
+            <p className="text-base text-ink2">
               Nobody installs anything or makes an account. Tali keeps the tally and never touches the money: people pay each other the way they already do, then mark it sent or received.
             </p>
           </div>
@@ -248,8 +248,8 @@ export function TaliCaseStudy({ project }: { project: CustomProject }) {
           <dl className="grid gap-x-8 gap-y-5 sm:grid-cols-2">
             {facts.map((f) => (
               <div key={f.label}>
-                <dt className="text-xs font-semibold uppercase tracking-[0.1em] text-theme-fg-dim">{f.label}</dt>
-                <dd className="mt-1 text-sm leading-relaxed text-theme-fg-muted">{f.value}</dd>
+                <dt className="text-xs font-semibold uppercase tracking-[0.1em] text-ink2">{f.label}</dt>
+                <dd className="mt-1 text-sm leading-relaxed text-ink2">{f.value}</dd>
               </div>
             ))}
           </dl>
@@ -260,7 +260,7 @@ export function TaliCaseStudy({ project }: { project: CustomProject }) {
         <div className="mx-auto max-w-3xl">
           <Eyebrow n="01">The app</Eyebrow>
           <Heading>One dinner, from the photo to who pays whom</Heading>
-          <p className="mt-5 text-base leading-relaxed text-theme-fg-muted">
+          <p className="mt-5 text-base leading-relaxed text-ink2">
             Captured from the app with its test data, on a 390-pixel phone. Groups, one-time splits and two-person tabs all share the same engine.
           </p>
         </div>
@@ -268,7 +268,7 @@ export function TaliCaseStudy({ project }: { project: CustomProject }) {
           {tour.map((t, i) => (
             <figure key={t.src} className="mx-auto w-full max-w-[280px]">
               <Phone src={t.src} alt={t.caption} priority={i < 3} />
-              <figcaption className="mt-4 text-sm leading-relaxed text-theme-fg-muted">{t.caption}</figcaption>
+              <figcaption className="mt-4 text-sm leading-relaxed text-ink2">{t.caption}</figcaption>
             </figure>
           ))}
         </div>
@@ -279,7 +279,7 @@ export function TaliCaseStudy({ project }: { project: CustomProject }) {
           <div>
             <Eyebrow n="02">The problem</Eyebrow>
             <Heading>One person pays, then spends a week doing arithmetic and chasing people</Heading>
-            <div className="mt-5 space-y-4 text-base leading-relaxed text-theme-fg-muted">
+            <div className="mt-5 space-y-4 text-base leading-relaxed text-ink2">
               <p>
                 Splitting evenly is unfair when one person had a salad and another had the steak. Splitting by item means someone reads the receipt line by line, shares out tax and tip by hand, and rounds in a way that never quite adds up. Then they chase everyone.
               </p>
@@ -294,18 +294,18 @@ export function TaliCaseStudy({ project }: { project: CustomProject }) {
             <Heading>Six steps, and the model only does one of them</Heading>
             <ol className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {pipeline.map((p, i) => (
-                <li key={p.step} className={card} style={i === 2 ? { ...cardStyle, borderColor: 'var(--color-accent)' } : cardStyle}>
-                  <p className="font-mono text-xs text-theme-fg-dim">{String(i + 1).padStart(2, '0')}</p>
-                  <h3 className="mt-1 text-sm font-semibold text-theme-fg">{p.step}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-theme-fg-muted">{p.body}</p>
+                <li key={p.step} className={card} style={i === 2 ? { ...cardStyle, borderColor: 'var(--act)' } : cardStyle}>
+                  <p className="font-mono text-xs text-ink2">{String(i + 1).padStart(2, '0')}</p>
+                  <h3 className="mt-1 text-sm font-semibold text-ink">{p.step}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-ink2">{p.body}</p>
                 </li>
               ))}
             </ol>
-            <div tabIndex={0} className="mt-8 overflow-x-auto rounded-2xl" style={{ border: '1px solid var(--color-border)' }}>
+            <div tabIndex={0} className="mt-8 overflow-x-auto rounded-2xl" style={{ border: '1px solid var(--line)' }}>
               <table className="w-full min-w-[420px] text-left text-sm">
                 <caption className="sr-only">Receipt reading evaluation on 94 US receipts</caption>
                 <thead>
-                  <tr className="text-xs uppercase tracking-[0.08em] text-theme-fg-dim" style={{ background: 'var(--color-bg-elevated)' }}>
+                  <tr className="text-xs uppercase tracking-[0.08em] text-ink2" style={{ background: 'var(--board)' }}>
                     <th scope="col" className="px-4 py-3 font-semibold">Receipt reading, 94 US receipts</th>
                     <th scope="col" className="px-4 py-3 font-semibold">Result</th>
                   </tr>
@@ -319,15 +319,15 @@ export function TaliCaseStudy({ project }: { project: CustomProject }) {
                     ['Median latency', '5.7 s'],
                     ['Cost per receipt', '$0.024'],
                   ].map(([m, v]) => (
-                    <tr key={m} style={{ borderTop: '1px solid var(--color-border)' }}>
-                      <td className="px-4 py-2.5 text-xs text-theme-fg">{m}</td>
-                      <td className="px-4 py-2.5 font-mono text-xs text-theme-fg">{v}</td>
+                    <tr key={m} style={{ borderTop: '1px solid var(--line)' }}>
+                      <td className="px-4 py-2.5 text-xs text-ink">{m}</td>
+                      <td className="px-4 py-2.5 font-mono text-xs text-ink">{v}</td>
                     </tr>
                   ))}
                 </tbody>
               </table>
             </div>
-            <p className="mt-3 text-xs leading-relaxed text-theme-fg-muted">
+            <p className="mt-3 text-xs leading-relaxed text-ink2">
               From the repository&rsquo;s evaluation record, run with an offline harness. In tests the model is replaced by fixtures, and the server refuses to start in fixture mode in production.
             </p>
           </div>
@@ -335,13 +335,13 @@ export function TaliCaseStudy({ project }: { project: CustomProject }) {
           <div>
             <Eyebrow n="04">Exact to the cent</Eyebrow>
             <Heading>Every share adds back to the receipt, every time</Heading>
-            <p className="mt-5 text-base leading-relaxed text-theme-fg-muted">
+            <p className="mt-5 text-base leading-relaxed text-ink2">
               Splitting $100 three ways, or 8.875% tax across shared plates, cannot lose or invent a cent. Rounding each person&rsquo;s share on its own usually does one or the other. Try it.
             </p>
             <div className="mt-8">
               <SplitExplorer />
             </div>
-            <p className="mt-4 text-sm leading-relaxed text-theme-fg-muted">
+            <p className="mt-4 text-sm leading-relaxed text-ink2">
               Percentages use basis points with half-up rounding, also in BigInt. 18 fast-check properties generate random bills by the hundred and check that every split sums exactly, and Postgres check constraints refuse negative amounts or a discount larger than its line.
             </p>
           </div>
@@ -350,7 +350,7 @@ export function TaliCaseStudy({ project }: { project: CustomProject }) {
             <div key={h.n}>
               <Eyebrow n={h.n}>{h.eyebrow}</Eyebrow>
               <Heading>{h.title}</Heading>
-              <div className="mt-5 space-y-4 text-base leading-relaxed text-theme-fg-muted">
+              <div className="mt-5 space-y-4 text-base leading-relaxed text-ink2">
                 {h.body.map((p) => (
                   <p key={p}>{p}</p>
                 ))}
@@ -364,8 +364,8 @@ export function TaliCaseStudy({ project }: { project: CustomProject }) {
             <div className="mt-8 grid gap-4 sm:grid-cols-2">
               {failures.map((f) => (
                 <div key={f.title} className={card} style={cardStyle}>
-                  <h3 className="text-sm font-semibold text-theme-fg">{f.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-theme-fg-muted">{f.body}</p>
+                  <h3 className="text-sm font-semibold text-ink">{f.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-ink2">{f.body}</p>
                 </div>
               ))}
             </div>
@@ -383,9 +383,9 @@ export function TaliCaseStudy({ project }: { project: CustomProject }) {
             <div className="mt-8 grid gap-4 sm:grid-cols-2">
               {decisions.map((d) => (
                 <div key={d.choice} className={card} style={cardStyle}>
-                  <h3 className="text-sm font-semibold text-theme-fg">{d.choice}</h3>
-                  <p className="mt-1 text-xs text-theme-fg-muted">Instead of: {d.over}</p>
-                  <p className="mt-3 text-sm leading-relaxed text-theme-fg-muted">{d.why}</p>
+                  <h3 className="text-sm font-semibold text-ink">{d.choice}</h3>
+                  <p className="mt-1 text-xs text-ink2">Instead of: {d.over}</p>
+                  <p className="mt-3 text-sm leading-relaxed text-ink2">{d.why}</p>
                 </div>
               ))}
             </div>
@@ -398,8 +398,8 @@ export function TaliCaseStudy({ project }: { project: CustomProject }) {
           </div>
 
           <div className={card} style={cardStyle}>
-            <p className="text-sm font-semibold text-theme-fg">Try it with your own receipt</p>
-            <p className="mt-2 text-sm leading-relaxed text-theme-fg-muted">
+            <p className="text-sm font-semibold text-ink">Try it with your own receipt</p>
+            <p className="mt-2 text-sm leading-relaxed text-ink2">
               Open Tali on your phone, scan any receipt, and send the link to a second phone to watch claims arrive live. The source is private; I am happy to walk through it.
             </p>
             <div className="mt-4 flex flex-wrap gap-3">

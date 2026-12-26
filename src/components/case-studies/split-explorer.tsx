@@ -77,7 +77,7 @@ export function SplitExplorer() {
   const drift = naiveSum - total;
 
   return (
-    <figure className="rounded-2xl p-5 sm:p-6" style={{ border: '1px solid var(--color-border)', background: 'var(--color-bg-card)' }}>
+    <figure className="rounded-2xl p-5 sm:p-6" style={{ border: '1px solid var(--line)', background: 'var(--surface)' }}>
       <div className="flex flex-wrap gap-2" role="group" aria-label="Example">
         {scenarios.map((s) => (
           <button
@@ -90,8 +90,8 @@ export function SplitExplorer() {
             }}
             className="rounded-full px-3 py-1.5 text-xs transition-colors"
             style={{
-              border: `1px solid ${s.key === key ? 'var(--color-accent)' : 'var(--color-border)'}`,
-              color: s.key === key ? 'var(--color-accent)' : 'var(--color-fg-muted)',
+              border: `1px solid ${s.key === key ? 'var(--act)' : 'var(--line)'}`,
+              color: s.key === key ? 'var(--act)' : 'var(--ink2)',
             }}
           >
             {s.label}
@@ -100,59 +100,59 @@ export function SplitExplorer() {
       </div>
 
       <div className="mt-5 flex flex-wrap items-end gap-4">
-        <label htmlFor={id} className="text-sm font-semibold text-theme-fg">
+        <label htmlFor={id} className="text-sm font-semibold text-ink">
           Amount to share
-          <span className="mt-1.5 flex items-center gap-1 rounded-xl px-3 py-1.5 font-mono text-lg font-normal focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-theme-accent" style={{ border: '1px solid var(--color-border)' }}>
+          <span className="mt-1.5 flex items-center gap-1 rounded-xl px-3 py-1.5 font-mono text-lg font-normal focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-act" style={{ border: '1px solid var(--line)' }}>
             $
             <input
               id={id}
               inputMode="decimal"
               value={dollars ?? (scenario.total / 100).toFixed(2)}
               onChange={(e) => setDollars(e.target.value.replace(/[^0-9.]/g, ''))}
-              className="w-28 bg-transparent text-theme-fg outline-none"
+              className="w-28 bg-transparent text-ink outline-none"
             />
           </span>
         </label>
-        <p className="max-w-sm text-xs leading-relaxed text-theme-fg-muted">{scenario.note}</p>
+        <p className="max-w-sm text-xs leading-relaxed text-ink2">{scenario.note}</p>
       </div>
 
       <div tabIndex={0} className="mt-6 overflow-x-auto">
         <table className="w-full min-w-[440px] text-left text-sm">
           <caption className="sr-only">Each person&rsquo;s share, rounded each on its own versus allocated by Tali</caption>
           <thead>
-            <tr className="text-xs uppercase tracking-[0.08em] text-theme-fg-dim">
+            <tr className="text-xs uppercase tracking-[0.08em] text-ink2">
               <th scope="col" className="pb-2 font-semibold">Person</th>
               <th scope="col" className="pb-2 font-semibold">Share of</th>
               <th scope="col" className="pb-2 text-right font-semibold">Round each</th>
-              <th scope="col" className="pb-2 text-right font-semibold text-theme-accent">Tali</th>
+              <th scope="col" className="pb-2 text-right font-semibold text-act">Tali</th>
             </tr>
           </thead>
           <tbody>
             {scenario.people.map((p, i) => (
-              <tr key={p.name} style={{ borderTop: '1px solid var(--color-border)' }}>
-                <td className="py-2 text-xs text-theme-fg">{p.name}</td>
-                <td className="py-2 text-xs text-theme-fg-muted">{p.basis}</td>
-                <td className="py-2 text-right font-mono text-xs text-theme-fg-muted">{usd(naive[i])}</td>
-                <td className="py-2 text-right font-mono text-xs text-theme-fg">
+              <tr key={p.name} style={{ borderTop: '1px solid var(--line)' }}>
+                <td className="py-2 text-xs text-ink">{p.name}</td>
+                <td className="py-2 text-xs text-ink2">{p.basis}</td>
+                <td className="py-2 text-right font-mono text-xs text-ink2">{usd(naive[i])}</td>
+                <td className="py-2 text-right font-mono text-xs text-ink">
                   {usd(exact[i])}
-                  {exact[i] !== naive[i] && <span className="ml-1 text-theme-accent">*</span>}
+                  {exact[i] !== naive[i] && <span className="ml-1 text-act">*</span>}
                 </td>
               </tr>
             ))}
-            <tr style={{ borderTop: '1px solid var(--color-border)' }}>
-              <td className="pt-3 text-xs font-semibold text-theme-fg" colSpan={2}>
+            <tr style={{ borderTop: '1px solid var(--line)' }}>
+              <td className="pt-3 text-xs font-semibold text-ink" colSpan={2}>
                 Adds up to
               </td>
-              <td className="pt-3 text-right font-mono text-xs font-semibold" style={{ color: drift ? 'var(--color-warn)' : 'var(--color-fg)' }}>
+              <td className="pt-3 text-right font-mono text-xs font-semibold" style={{ color: drift ? 'var(--note)' : 'var(--ink)' }}>
                 {usd(naiveSum)}
               </td>
-              <td className="pt-3 text-right font-mono text-xs font-semibold text-theme-fg">{usd(exact.reduce((a, b) => a + b, 0))}</td>
+              <td className="pt-3 text-right font-mono text-xs font-semibold text-ink">{usd(exact.reduce((a, b) => a + b, 0))}</td>
             </tr>
           </tbody>
         </table>
       </div>
 
-      <figcaption className="mt-5 text-xs leading-relaxed text-theme-fg-muted" aria-live="polite">
+      <figcaption className="mt-5 text-xs leading-relaxed text-ink2" aria-live="polite">
         {drift === 0
           ? 'Rounding each share happens to add up here. Try another amount: it usually will not.'
           : `Rounding each share on its own ${drift > 0 ? 'invents' : 'loses'} ${Math.abs(drift)}¢ ${drift > 0 ? 'that nobody paid' : 'that somebody paid'}. `}

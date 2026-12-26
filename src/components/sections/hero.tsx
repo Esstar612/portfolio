@@ -6,25 +6,25 @@ export function Hero() {
   return (
     <section className="relative mx-auto flex min-h-screen max-w-[1100px] items-center px-6 pb-20 pt-32 lg:px-8">
       <div className="max-w-[50rem]">
-        <div className="animate-stagger">
+        <div>
           {/* Eyebrow */}
-          <p className="mb-6 flex items-center gap-2 text-[0.75rem] font-medium uppercase tracking-[0.12em] text-theme-accent">
+          <p className="mb-6 flex items-center gap-2 text-[0.75rem] font-medium uppercase tracking-[0.12em] text-act">
             <span
               className="inline-block h-px w-6"
-              style={{ background: 'var(--color-accent)' }}
+              style={{ background: 'var(--act)' }}
             />
             Software Engineer
           </p>
 
           {/* Headline */}
-          <h1 className="font-display text-[clamp(3.2rem,6.5vw,5.5rem)] font-normal leading-[1.08] tracking-tight text-theme-fg">
-            I craft and <em className="text-theme-accent-soft">ship</em>
+          <h1 className="font-display text-[clamp(3.2rem,6.5vw,5.5rem)] font-normal leading-[1.08] tracking-tight text-ink">
+            I craft and <em className="text-accent">ship</em>
             <br />
             digital products.
           </h1>
 
           {/* Sub */}
-          <p className="mt-8 max-w-lg text-[1.1rem] font-light leading-[1.75] text-theme-fg-muted">
+          <p className="mt-8 max-w-lg text-[1.1rem] font-light leading-[1.75] text-ink2">
             Full-stack engineer building production-grade web platforms and
             mobile apps — from Next.js and Node.js to Flutter and AI
             integrations. Clean architecture, measurable impact, product-first

@@ -8,17 +8,17 @@ export function TechStrip() {
         style={{
           height: '1px',
           background:
-            'linear-gradient(to right, var(--color-accent) 0%, var(--color-border) 30%, transparent 100%)',
+            'linear-gradient(to right, var(--act) 0%, var(--line) 30%, transparent 100%)',
         }}
       />
-      <p className="mb-6 text-xs font-medium uppercase tracking-[0.12em] text-theme-fg-dim">
+      <p className="mb-6 text-xs font-medium uppercase tracking-[0.12em] text-ink2">
         Technologies I work with
       </p>
       <div className="flex flex-wrap justify-center gap-2.5">
         {techStack.map((tech) => (
           <span
             key={tech.name}
-            className="chip rounded-full px-4 py-2 text-[0.78rem] font-normal text-theme-fg-muted hover:text-theme-accent"
+            className="chip rounded-full px-4 py-2 text-[0.78rem] font-normal text-ink2 hover:text-act"
           >
             {tech.name}
           </span>

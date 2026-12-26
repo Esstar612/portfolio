@@ -158,23 +158,23 @@ const decisions = [
 
 function Eyebrow({ n, children }: { n: string; children: React.ReactNode }) {
   return (
-    <p className="mb-3 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.12em] text-theme-accent">
-      <span className="font-mono text-theme-fg-dim">{n}</span>
+    <p className="mb-3 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.12em] text-act">
+      <span className="font-mono text-ink2">{n}</span>
       {children}
     </p>
   );
 }
 
 function Heading({ children }: { children: React.ReactNode }) {
-  return <h2 className="font-display text-2xl font-normal tracking-tight text-theme-fg md:text-3xl">{children}</h2>;
+  return <h2 className="font-display text-2xl font-normal tracking-tight text-ink md:text-3xl">{children}</h2>;
 }
 
 const card = 'rounded-2xl p-5';
-const cardStyle = { border: '1px solid var(--color-border)', background: 'var(--color-bg-card)' };
+const cardStyle = { border: '1px solid var(--line)', background: 'var(--surface)' };
 
 function Shot({ src, alt, priority, sizes }: { src: string; alt: string; priority?: boolean; sizes: string }) {
   return (
-    <div className="relative aspect-[1360/900] overflow-hidden rounded-2xl" style={{ border: '1px solid var(--color-border)', background: 'var(--color-bg-elevated)' }}>
+    <div className="relative aspect-[1360/900] overflow-hidden rounded-2xl" style={{ border: '1px solid var(--line)', background: 'var(--board)' }}>
       <Image src={src} alt={alt} fill sizes={sizes} quality={90} className="object-cover object-top" priority={priority} />
     </div>
   );
@@ -186,28 +186,28 @@ function FollowupChart() {
       <div className="space-y-5">
         {followups.map((f) => (
           <div key={f.label}>
-            <p className="text-xs font-medium text-theme-fg">{f.label}</p>
+            <p className="text-xs font-medium text-ink">{f.label}</p>
             {[
               { name: 'Recall@5', value: f.recall },
               { name: 'MRR@8', value: f.mrr },
             ].map((m) => (
               <div key={m.name} className="mt-2 grid grid-cols-[4.5rem_1fr_3rem] items-center gap-3">
-                <span className="text-xs text-theme-fg-muted">{m.name}</span>
-                <div className="h-2 rounded-full" style={{ background: 'var(--color-bg-elevated)' }}>
+                <span className="text-xs text-ink2">{m.name}</span>
+                <div className="h-2 rounded-full" style={{ background: 'var(--board)' }}>
                   <div
                     className="h-2 rounded-full"
                     role="img"
                     aria-label={`${f.label}, ${m.name} ${m.value.toFixed(3)}`}
-                    style={{ width: `${m.value * 100}%`, background: f.recall > 0.5 ? 'var(--color-accent)' : 'var(--color-fg-dim)' }}
+                    style={{ width: `${m.value * 100}%`, background: f.recall > 0.5 ? 'var(--act)' : 'var(--ink2)' }}
                   />
                 </div>
-                <span className="text-right font-mono text-xs text-theme-fg">{m.value.toFixed(3)}</span>
+                <span className="text-right font-mono text-xs text-ink">{m.value.toFixed(3)}</span>
               </div>
             ))}
           </div>
         ))}
       </div>
-      <figcaption className="mt-5 text-xs leading-relaxed text-theme-fg-muted">
+      <figcaption className="mt-5 text-xs leading-relaxed text-ink2">
         Six labelled follow-ups such as &ldquo;Who is taking over as chief executive of Mattel?&rdquo; then &ldquo;What is the outgoing chief going to do next?&rdquo;. With the join, every follow-up had a labelled answer in its top 3. Retrieval only, no model calls.
       </figcaption>
     </figure>
@@ -216,15 +216,15 @@ function FollowupChart() {
 
 export function TheNewspaperCaseStudy({ project }: { project: CustomProject }) {
   return (
-    <div className="page-enter">
+    <div>
       <section className="mx-auto max-w-[1100px] px-6 pb-12 pt-28 md:pt-32 lg:px-8">
-        <Link href="/projects" className="mb-8 inline-flex items-center gap-1.5 text-sm text-theme-fg-muted transition-colors hover:text-theme-accent">
+        <Link href="/projects" className="mb-8 inline-flex items-center gap-1.5 text-sm text-ink2 transition-colors hover:text-act">
           <ArrowLeft className="h-3.5 w-3.5" /> All Projects
         </Link>
 
-        <p className="mb-3 text-xs font-medium uppercase tracking-[0.1em] text-theme-accent">{project.year}</p>
-        <h1 className="font-display text-3xl font-normal tracking-tight text-theme-fg md:text-4xl lg:text-5xl">{project.title}</h1>
-        <p className="mt-4 max-w-2xl text-lg text-theme-fg-muted">{project.tagline}</p>
+        <p className="mb-3 text-xs font-medium uppercase tracking-[0.1em] text-act">{project.year}</p>
+        <h1 className="font-display text-3xl font-normal tracking-tight text-ink md:text-4xl lg:text-5xl">{project.title}</h1>
+        <p className="mt-4 max-w-2xl text-lg text-ink2">{project.tagline}</p>
 
         <div className="mt-6 flex flex-wrap gap-2">
           {project.tags.map((tag) => (
@@ -247,7 +247,7 @@ export function TheNewspaperCaseStudy({ project }: { project: CustomProject }) {
             <FileText className="h-4 w-4" /> Eval results
           </Button>
         </div>
-        <p className="mt-4 max-w-2xl text-sm text-theme-fg-muted">
+        <p className="mt-4 max-w-2xl text-sm text-ink2">
           Ask shares a daily limit across all visitors, so it may tell you to try again later.
         </p>
       </section>
@@ -263,9 +263,9 @@ export function TheNewspaperCaseStudy({ project }: { project: CustomProject }) {
         <div className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-4">
           {stats.map((s) => (
             <div key={s.label} className={card} style={cardStyle}>
-              <p className="font-display text-2xl text-theme-fg md:text-3xl">{s.value}</p>
-              <p className="mt-1 text-sm font-medium text-theme-fg">{s.label}</p>
-              <p className="mt-2 text-xs leading-relaxed text-theme-fg-muted">{s.note}</p>
+              <p className="font-display text-2xl text-ink md:text-3xl">{s.value}</p>
+              <p className="mt-1 text-sm font-medium text-ink">{s.label}</p>
+              <p className="mt-2 text-xs leading-relaxed text-ink2">{s.note}</p>
             </div>
           ))}
         </div>
@@ -273,9 +273,9 @@ export function TheNewspaperCaseStudy({ project }: { project: CustomProject }) {
 
       <Section divider className="py-16 md:py-20">
         <div className="mx-auto max-w-3xl space-y-20">
-          <div className="space-y-4 text-lg leading-relaxed text-theme-fg">
+          <div className="space-y-4 text-lg leading-relaxed text-ink">
             <p>The Newspaper is a news site built on the New York Times and the BBC, with markets and weather pages beside it. You can ask its news pages a question, and every answer shows the articles it came from.</p>
-            <p className="text-base text-theme-fg-muted">
+            <p className="text-base text-ink2">
               Behind the box is a retrieval pipeline measured on a labelled set before it shipped: which model answers, how follow-ups search, and which related stories appear were each decided by a number, not a demo.
             </p>
           </div>
@@ -283,8 +283,8 @@ export function TheNewspaperCaseStudy({ project }: { project: CustomProject }) {
           <dl className="grid gap-x-8 gap-y-5 sm:grid-cols-2">
             {facts.map((f) => (
               <div key={f.label}>
-                <dt className="text-xs font-semibold uppercase tracking-[0.1em] text-theme-fg-dim">{f.label}</dt>
-                <dd className="mt-1 text-sm leading-relaxed text-theme-fg-muted">{f.value}</dd>
+                <dt className="text-xs font-semibold uppercase tracking-[0.1em] text-ink2">{f.label}</dt>
+                <dd className="mt-1 text-sm leading-relaxed text-ink2">{f.value}</dd>
               </div>
             ))}
           </dl>
@@ -295,7 +295,7 @@ export function TheNewspaperCaseStudy({ project }: { project: CustomProject }) {
         <div className="mx-auto max-w-3xl">
           <Eyebrow n="01">The app</Eyebrow>
           <Heading>Four pages: home, news, markets and weather</Heading>
-          <p className="mt-5 text-base leading-relaxed text-theme-fg-muted">
+          <p className="mt-5 text-base leading-relaxed text-ink2">
             Each page has its own data source and its own plan for when that source fails. All four share one header, light and dark themes that clear WCAG AA contrast, and an end-to-end suite that runs them on desktop and phone browsers.
           </p>
         </div>
@@ -306,13 +306,13 @@ export function TheNewspaperCaseStudy({ project }: { project: CustomProject }) {
                 <Shot src={p.src} alt={p.alt} sizes="(max-width: 768px) 100vw, 680px" />
               </div>
               <div>
-                <p className="font-mono text-xs text-theme-fg-dim">{String(i + 1).padStart(2, '0')} / 04</p>
-                <h3 className="mt-1 font-display text-2xl text-theme-fg">{p.title}</h3>
-                <p className="mt-2 text-base text-theme-fg">{p.summary}</p>
+                <p className="font-mono text-xs text-ink2">{String(i + 1).padStart(2, '0')} / 04</p>
+                <h3 className="mt-1 font-display text-2xl text-ink">{p.title}</h3>
+                <p className="mt-2 text-base text-ink">{p.summary}</p>
                 <ul className="mt-4 space-y-2.5">
                   {p.points.map((point) => (
-                    <li key={point} className="flex gap-3 text-sm leading-relaxed text-theme-fg-muted">
-                      <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-theme-accent" aria-hidden />
+                    <li key={point} className="flex gap-3 text-sm leading-relaxed text-ink2">
+                      <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-act" aria-hidden />
                       {point}
                     </li>
                   ))}
@@ -328,7 +328,7 @@ export function TheNewspaperCaseStudy({ project }: { project: CustomProject }) {
           <div>
             <Eyebrow n="02">The problem</Eyebrow>
             <Heading>A news site tells you what is new, not what happened</Heading>
-            <div className="mt-5 space-y-4 text-base leading-relaxed text-theme-fg-muted">
+            <div className="mt-5 space-y-4 text-base leading-relaxed text-ink2">
               <p>
                 Headlines answer &ldquo;what is new?&rdquo;. A reader who wants to know what Bessent settled with the I.R.S., or why it matters, has to find the right article and read it. A chatbot will answer instantly, and may invent the answer.
               </p>
@@ -343,14 +343,14 @@ export function TheNewspaperCaseStudy({ project }: { project: CustomProject }) {
             <Heading>Six steps, and the model only writes one of them</Heading>
             <ol className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {pipeline.map((p, i) => (
-                <li key={p.step} className={card} style={i === 4 ? { ...cardStyle, borderColor: 'var(--color-accent)' } : cardStyle}>
-                  <p className="font-mono text-xs text-theme-fg-dim">{String(i + 1).padStart(2, '0')}</p>
-                  <h3 className="mt-1 text-sm font-semibold text-theme-fg">{p.step}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-theme-fg-muted">{p.body}</p>
+                <li key={p.step} className={card} style={i === 4 ? { ...cardStyle, borderColor: 'var(--act)' } : cardStyle}>
+                  <p className="font-mono text-xs text-ink2">{String(i + 1).padStart(2, '0')}</p>
+                  <h3 className="mt-1 text-sm font-semibold text-ink">{p.step}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-ink2">{p.body}</p>
                 </li>
               ))}
             </ol>
-            <p className="mt-6 text-sm leading-relaxed text-theme-fg-muted">
+            <p className="mt-6 text-sm leading-relaxed text-ink2">
               Questions are rate-limited before any paid call, ten per visitor an hour and 200 a day for the site. When Ask is over its limit or unavailable, the same box falls back to keyword search, so the page never dead-ends.
             </p>
           </div>
@@ -358,37 +358,37 @@ export function TheNewspaperCaseStudy({ project }: { project: CustomProject }) {
           <div>
             <Eyebrow n="04">Measured, not guessed</Eyebrow>
             <Heading>An eval decided the model, the search and the cutoff</Heading>
-            <p className="mt-5 text-base leading-relaxed text-theme-fg-muted">
+            <p className="mt-5 text-base leading-relaxed text-ink2">
               The eval runs on a 1,027-article snapshot of production and 40 questions: 32 with the articles that answer them labelled, and 8 the snapshot cannot answer. Search is scored on its own, then answers are scored for citation precision, honest refusals and a blind rubric graded by Claude Opus 5.5.
             </p>
 
-            <div tabIndex={0} className="mt-8 overflow-x-auto rounded-2xl" style={{ border: '1px solid var(--color-border)' }}>
+            <div tabIndex={0} className="mt-8 overflow-x-auto rounded-2xl" style={{ border: '1px solid var(--line)' }}>
               <table className="w-full min-w-[480px] text-left text-sm">
                 <caption className="sr-only">Answer model comparison</caption>
                 <thead>
-                  <tr className="text-xs uppercase tracking-[0.08em] text-theme-fg-dim" style={{ background: 'var(--color-bg-elevated)' }}>
+                  <tr className="text-xs uppercase tracking-[0.08em] text-ink2" style={{ background: 'var(--board)' }}>
                     <th scope="col" className="px-4 py-3 font-semibold">Measure</th>
                     <th scope="col" className="px-4 py-3 font-semibold">Sonnet 5</th>
-                    <th scope="col" className="px-4 py-3 font-semibold text-theme-accent">Sonnet 5.5, shipped</th>
+                    <th scope="col" className="px-4 py-3 font-semibold text-act">Sonnet 5.5, shipped</th>
                   </tr>
                 </thead>
                 <tbody>
                   {models.map((m) => (
-                    <tr key={m.measure} style={{ borderTop: '1px solid var(--color-border)' }}>
-                      <td className="px-4 py-2.5 text-xs text-theme-fg">{m.measure}</td>
-                      <td className="px-4 py-2.5 font-mono text-xs text-theme-fg-muted">{m.a}</td>
-                      <td className="px-4 py-2.5 font-mono text-xs text-theme-fg">{m.b}</td>
+                    <tr key={m.measure} style={{ borderTop: '1px solid var(--line)' }}>
+                      <td className="px-4 py-2.5 text-xs text-ink">{m.measure}</td>
+                      <td className="px-4 py-2.5 font-mono text-xs text-ink2">{m.a}</td>
+                      <td className="px-4 py-2.5 font-mono text-xs text-ink">{m.b}</td>
                     </tr>
                   ))}
                 </tbody>
               </table>
             </div>
-            <p className="mt-3 text-xs leading-relaxed text-theme-fg-muted">
+            <p className="mt-3 text-xs leading-relaxed text-ink2">
               Retrieval for both: recall@5 0.969 and MRR@8 0.969, the same with and without the section filter. Precision below 1 is mostly the models citing related articles the labels leave out.
             </p>
 
-            <h3 className="mt-12 text-sm font-semibold text-theme-fg">Follow-ups search with the question before them</h3>
-            <p className="mt-2 text-sm leading-relaxed text-theme-fg-muted">
+            <h3 className="mt-12 text-sm font-semibold text-ink">Follow-ups search with the question before them</h3>
+            <p className="mt-2 text-sm leading-relaxed text-ink2">
               &ldquo;What is the outgoing chief going to do next?&rdquo; means nothing on its own. Searching it together with the previous question more than doubled how often the right article came back.
             </p>
             <div className="mt-5">
@@ -399,7 +399,7 @@ export function TheNewspaperCaseStudy({ project }: { project: CustomProject }) {
           <div>
             <Eyebrow n="05">Choosing the cutoff</Eyebrow>
             <Heading>Which related stories deserve a place under the answer?</Heading>
-            <p className="mt-5 text-base leading-relaxed text-theme-fg-muted">
+            <p className="mt-5 text-base leading-relaxed text-ink2">
               Search always returns 8 results, related or not. The first version showed all of them. Drag the line to see what each cutoff would have kept, using the real scores from the eval.
             </p>
             <div className="mt-8">
@@ -413,8 +413,8 @@ export function TheNewspaperCaseStudy({ project }: { project: CustomProject }) {
             <div className="mt-8 grid gap-4 sm:grid-cols-2">
               {failures.map((f) => (
                 <div key={f.title} className={card} style={cardStyle}>
-                  <h3 className="text-sm font-semibold text-theme-fg">{f.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-theme-fg-muted">{f.body}</p>
+                  <h3 className="text-sm font-semibold text-ink">{f.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-ink2">{f.body}</p>
                 </div>
               ))}
             </div>
@@ -423,7 +423,7 @@ export function TheNewspaperCaseStudy({ project }: { project: CustomProject }) {
           <div>
             <Eyebrow n="07">Built to outlast its providers</Eyebrow>
             <Heading>Every outside service failed at least once, and the site said so</Heading>
-            <div className="mt-5 space-y-4 text-base leading-relaxed text-theme-fg-muted">
+            <div className="mt-5 space-y-4 text-base leading-relaxed text-ink2">
               <p>
                 The news APIs the first version used failed in ways that looked like success: one returned nothing from a deployed site, the other answered rate limits with HTTP 200. Eleven per-section RSS feeds replaced them, and the feed requested is the section, so nothing is guessed.
               </p>
@@ -451,8 +451,8 @@ export function TheNewspaperCaseStudy({ project }: { project: CustomProject }) {
                 'GitHub Actions runs the type check, lint, unit tests and the Playwright suite on Chromium, Firefox and an iPhone profile for every pull request, and Claude reviews each one against the project rules and its plan, posting findings as inline comments.',
                 'A dated build log records every figure, decision and mistake, including the ones on this page.',
               ].map((item) => (
-                <li key={item} className="flex items-start gap-3 text-sm leading-relaxed text-theme-fg-muted">
-                  <span className="mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-theme-accent" />
+                <li key={item} className="flex items-start gap-3 text-sm leading-relaxed text-ink2">
+                  <span className="mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-act" />
                   {item}
                 </li>
               ))}
@@ -465,9 +465,9 @@ export function TheNewspaperCaseStudy({ project }: { project: CustomProject }) {
             <div className="mt-8 grid gap-4 sm:grid-cols-2">
               {decisions.map((d) => (
                 <div key={d.choice} className={card} style={cardStyle}>
-                  <h3 className="text-sm font-semibold text-theme-fg">{d.choice}</h3>
-                  <p className="mt-1 text-xs text-theme-fg-muted">Instead of: {d.over}</p>
-                  <p className="mt-3 text-sm leading-relaxed text-theme-fg-muted">{d.why}</p>
+                  <h3 className="text-sm font-semibold text-ink">{d.choice}</h3>
+                  <p className="mt-1 text-xs text-ink2">Instead of: {d.over}</p>
+                  <p className="mt-3 text-sm leading-relaxed text-ink2">{d.why}</p>
                 </div>
               ))}
             </div>
@@ -476,7 +476,7 @@ export function TheNewspaperCaseStudy({ project }: { project: CustomProject }) {
           <div>
             <Eyebrow n="10">Next</Eyebrow>
             <Heading>Measuring &ldquo;what is the latest?&rdquo;</Heading>
-            <div className="mt-5 space-y-4 text-base leading-relaxed text-theme-fg-muted">
+            <div className="mt-5 space-y-4 text-base leading-relaxed text-ink2">
               <p>
                 The eval snapshot covers about a week of news, so it cannot test questions about recency. Once the archive spans 30 days, a new snapshot and a set of &ldquo;latest on X&rdquo; questions will measure the When filter and decide whether search should favour recent articles by default.
               </p>
@@ -487,8 +487,8 @@ export function TheNewspaperCaseStudy({ project }: { project: CustomProject }) {
           </div>
 
           <div className={card} style={cardStyle}>
-            <p className="text-sm font-semibold text-theme-fg">Check any number on this page</p>
-            <p className="mt-2 text-sm leading-relaxed text-theme-fg-muted">
+            <p className="text-sm font-semibold text-ink">Check any number on this page</p>
+            <p className="mt-2 text-sm leading-relaxed text-ink2">
               The repository&rsquo;s README lists the eval results, test counts and monitors, and the eval script and golden questions are in the repo.
             </p>
             <div className="mt-4 flex flex-wrap gap-3">

@@ -9,7 +9,7 @@ import { siteConfig } from '@/data/site-config';
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = siteConfig.url;
 
-  const staticPages = ['', '/projects', '/about', '/contact'].map((path) => ({
+  const staticPages = ['', '/projects', '/design', '/about', '/contact'].map((path) => ({
     url: `${baseUrl}${path}`,
     lastModified: new Date(),
     changeFrequency: 'monthly' as const,

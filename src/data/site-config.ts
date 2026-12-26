@@ -36,7 +36,8 @@ export const siteConfig = {
     resume: '/resume.pdf',
   },
   nav: [
-    { label: 'Projects', href: '/projects' },
+    { label: 'Work', href: '/projects' },
+    { label: 'Design', href: '/design' },
     { label: 'About', href: '/about' },
     { label: 'Contact', href: '/contact' },
   ],

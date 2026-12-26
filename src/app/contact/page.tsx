@@ -19,13 +19,13 @@ const contactLinks = [
 
 export default function ContactPage() {
   return (
-    <div className="page-enter pt-20 md:pt-24">
+    <div className="pt-20 md:pt-24">
       <Section divider className="pt-6 md:pt-8">
         <div className="mx-auto max-w-2xl">
-          <h1 className="font-display text-[2.5rem] font-normal tracking-tight text-theme-fg">
-            Let&apos;s <em className="text-theme-accent-soft">connect</em>.
+          <h1 className="font-display text-[2.5rem] font-normal tracking-tight text-ink">
+            Let&apos;s <em className="text-accent">connect</em>.
           </h1>
-          <p className="mt-4 text-lg text-theme-fg-muted">
+          <p className="mt-4 text-lg text-ink2">
             Open to software engineering roles, collaborations, and interesting
             conversations. The fastest way to reach me is email.
           </p>
@@ -38,19 +38,19 @@ export default function ContactPage() {
                 {...(link.href.startsWith('mailto:')
                   ? {}
                   : { target: '_blank', rel: 'noopener noreferrer' })}
-                className="card-surface flex items-center gap-4 rounded-2xl p-4 hover:-translate-y-0.5"
+                className="card flex items-center gap-4 rounded-2xl p-4 hover:-translate-y-0.5"
               >
-                <link.icon className="h-5 w-5 text-theme-accent" aria-hidden />
+                <link.icon className="h-5 w-5 text-act" aria-hidden />
                 <div>
-                  <p className="text-sm font-medium text-theme-fg">{link.label}</p>
-                  <p className="text-sm text-theme-fg-muted">{link.value}</p>
+                  <p className="text-sm font-medium text-ink">{link.label}</p>
+                  <p className="text-sm text-ink2">{link.value}</p>
                 </div>
               </a>
             ))}
           </div>
 
           <div className="mt-14">
-            <h2 className="mb-6 text-xs font-semibold uppercase tracking-[0.1em] text-theme-fg-dim">
+            <h2 className="mb-6 text-xs font-semibold uppercase tracking-[0.1em] text-ink2">
               Or send a message
             </h2>
             <ContactForm />

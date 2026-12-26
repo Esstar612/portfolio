@@ -44,19 +44,19 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
   }
 
   return (
-    <div className="page-enter">
+    <div>
       {/* Header */}
       <section className="mx-auto max-w-[1100px] px-6 pb-12 pt-28 md:pt-32 lg:px-8">
         <Link
           href="/projects"
-          className="mb-8 inline-flex items-center gap-1.5 text-sm text-theme-fg-muted transition-colors hover:text-theme-accent"
+          className="mb-8 inline-flex items-center gap-1.5 text-sm text-ink2 transition-colors hover:text-act"
         >
           <ArrowLeft className="h-3.5 w-3.5" /> All Projects
         </Link>
 
-        <p className="mb-3 text-xs font-medium uppercase tracking-[0.1em] text-theme-accent">{project.year}</p>
-        <h1 className="font-display text-3xl font-normal tracking-tight text-theme-fg md:text-4xl lg:text-5xl">{project.title}</h1>
-        <p className="mt-4 max-w-2xl text-lg text-theme-fg-muted">{project.tagline}</p>
+        <p className="mb-3 text-xs font-medium uppercase tracking-[0.1em] text-act">{project.year}</p>
+        <h1 className="font-display text-3xl font-normal tracking-tight text-ink md:text-4xl lg:text-5xl">{project.title}</h1>
+        <p className="mt-4 max-w-2xl text-lg text-ink2">{project.tagline}</p>
 
         <div className="mt-6 flex flex-wrap gap-2">
           {project.tags.map((tag) => (<Tag key={tag}>{tag}</Tag>))}
@@ -78,8 +78,8 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
 
         {/* Stands in for a View Source button the project cannot offer */}
         {project.sourceNote && (
-          <p className="mt-5 flex max-w-2xl items-start gap-2 text-sm text-theme-fg-muted">
-            <Lock className="mt-0.5 h-3.5 w-3.5 flex-shrink-0 text-theme-fg-dim" aria-hidden />
+          <p className="mt-5 flex max-w-2xl items-start gap-2 text-sm text-ink2">
+            <Lock className="mt-0.5 h-3.5 w-3.5 flex-shrink-0 text-ink2" aria-hidden />
             {project.sourceNote}
           </p>
         )}
@@ -87,7 +87,7 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
 
       {/* Hero image */}
       <div className="mx-auto max-w-[1100px] px-6 lg:px-8">
-        <div className="relative aspect-[16/9] overflow-hidden rounded-2xl" style={{ border: '1px solid var(--color-border)' }}>
+        <div className="relative aspect-[16/9] overflow-hidden rounded-2xl" style={{ border: '1px solid var(--line)' }}>
           <Image src={project.thumbnail} alt={project.title} fill sizes="(max-width: 1100px) 100vw, 1100px" className="object-cover object-top" priority />
         </div>
       </div>
@@ -100,29 +100,29 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
             { label: 'THE SOLUTION', content: project.solution },
           ].map((s) => (
             <div key={s.label}>
-              <h2 className="mb-4 text-xs font-semibold uppercase tracking-[0.1em] text-theme-fg-dim">{s.label}</h2>
-              <p className="text-base leading-relaxed text-theme-fg-muted">{s.content}</p>
+              <h2 className="mb-4 text-xs font-semibold uppercase tracking-[0.1em] text-ink2">{s.label}</h2>
+              <p className="text-base leading-relaxed text-ink2">{s.content}</p>
             </div>
           ))}
 
           <div>
-            <h2 className="mb-6 text-xs font-semibold uppercase tracking-[0.1em] text-theme-fg-dim">{project.architectureLabel ?? 'TECHNICAL ARCHITECTURE'}</h2>
+            <h2 className="mb-6 text-xs font-semibold uppercase tracking-[0.1em] text-ink2">{project.architectureLabel ?? 'TECHNICAL ARCHITECTURE'}</h2>
             <div className="grid gap-4 sm:grid-cols-2">
               {(Object.entries(project.architecture) as [string, string][]).map(([layer, detail]) => (
-                <div key={layer} className="rounded-2xl p-5" style={{ border: '1px solid var(--color-border)' }}>
-                  <h3 className="mb-2 text-sm font-semibold capitalize text-theme-fg">{layer}</h3>
-                  <p className="text-sm leading-relaxed text-theme-fg-muted">{detail}</p>
+                <div key={layer} className="rounded-2xl p-5" style={{ border: '1px solid var(--line)' }}>
+                  <h3 className="mb-2 text-sm font-semibold capitalize text-ink">{layer}</h3>
+                  <p className="text-sm leading-relaxed text-ink2">{detail}</p>
                 </div>
               ))}
             </div>
           </div>
 
           <div>
-            <h2 className="mb-4 text-xs font-semibold uppercase tracking-[0.1em] text-theme-fg-dim">{project.highlightsLabel ?? 'KEY ENGINEERING HIGHLIGHTS'}</h2>
+            <h2 className="mb-4 text-xs font-semibold uppercase tracking-[0.1em] text-ink2">{project.highlightsLabel ?? 'KEY ENGINEERING HIGHLIGHTS'}</h2>
             <ul className="space-y-3">
               {project.highlights.map((item, i) => (
-                <li key={i} className="flex items-start gap-3 text-sm leading-relaxed text-theme-fg-muted">
-                  <span className="mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-theme-accent" />
+                <li key={i} className="flex items-start gap-3 text-sm leading-relaxed text-ink2">
+                  <span className="mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-act" />
                   {item}
                 </li>
               ))}
@@ -134,14 +134,14 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
             { label: 'RESULTS & IMPACT', content: project.results },
           ].map((s) => (
             <div key={s.label}>
-              <h2 className="mb-4 text-xs font-semibold uppercase tracking-[0.1em] text-theme-fg-dim">{s.label}</h2>
-              <p className="text-base leading-relaxed text-theme-fg-muted">{s.content}</p>
+              <h2 className="mb-4 text-xs font-semibold uppercase tracking-[0.1em] text-ink2">{s.label}</h2>
+              <p className="text-base leading-relaxed text-ink2">{s.content}</p>
             </div>
           ))}
 
           {project.documents && project.documents.length > 0 && (
             <div>
-              <h2 className="mb-6 text-xs font-semibold uppercase tracking-[0.1em] text-theme-fg-dim">DELIVERABLES</h2>
+              <h2 className="mb-6 text-xs font-semibold uppercase tracking-[0.1em] text-ink2">DELIVERABLES</h2>
               {/* A lone document spans the row rather than leaving half of it empty. */}
               <div className={project.documents.length === 1 ? 'grid gap-4' : 'grid gap-4 sm:grid-cols-2'}>
                 {project.documents.map((doc) => (
@@ -150,19 +150,19 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
                     href={doc.file}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group/doc flex flex-col rounded-2xl p-5 transition-colors hover:border-theme-fg-dim"
-                    style={{ border: '1px solid var(--color-border)' }}
+                    className="group/doc flex flex-col rounded-2xl p-5 transition-colors hover:border-ink2"
+                    style={{ border: '1px solid var(--line)' }}
                   >
                     <div className="mb-2 flex items-start gap-3">
-                      <FileText className="mt-0.5 h-4 w-4 flex-shrink-0 text-theme-accent" aria-hidden />
-                      <h3 className="text-sm font-semibold text-theme-fg">{doc.label}</h3>
+                      <FileText className="mt-0.5 h-4 w-4 flex-shrink-0 text-act" aria-hidden />
+                      <h3 className="text-sm font-semibold text-ink">{doc.label}</h3>
                       <ArrowUpRight
-                        className="ml-auto h-4 w-4 flex-shrink-0 text-theme-fg-dim transition-colors group-hover/doc:text-theme-accent"
+                        className="ml-auto h-4 w-4 flex-shrink-0 text-ink2 transition-colors group-hover/doc:text-act"
                         aria-hidden
                       />
                     </div>
-                    <p className="text-sm leading-relaxed text-theme-fg-muted">{doc.description}</p>
-                    <p className="mt-3 text-xs font-medium uppercase tracking-[0.1em] text-theme-fg-dim">
+                    <p className="text-sm leading-relaxed text-ink2">{doc.description}</p>
+                    <p className="mt-3 text-xs font-medium uppercase tracking-[0.1em] text-ink2">
                       {doc.meta}
                     </p>
                   </a>
@@ -172,7 +172,7 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
           )}
 
           <div>
-            <h2 className="mb-6 text-xs font-semibold uppercase tracking-[0.1em] text-theme-fg-dim">SCREENSHOTS</h2>
+            <h2 className="mb-6 text-xs font-semibold uppercase tracking-[0.1em] text-ink2">SCREENSHOTS</h2>
             <div className="grid gap-4 sm:grid-cols-2">
               {project.images.map((src, i) => {
                 const size = getImageSize(src);
@@ -185,7 +185,7 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
                         ? 'relative mx-auto aspect-[9/16] w-full max-w-[300px] overflow-hidden rounded-2xl'
                         : 'relative aspect-video overflow-hidden rounded-2xl'
                     }
-                    style={{ border: '1px solid var(--color-border)', background: 'var(--color-bg-elevated)' }}
+                    style={{ border: '1px solid var(--line)', background: 'var(--board)' }}
                   >
                     {/* Frame follows the capture: phone portraits get a tall tile, desktop shots stay 16:9 */}
                     <Image

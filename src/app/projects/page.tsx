@@ -14,15 +14,15 @@ export const metadata: Metadata = createMetadata({
 
 export default function ProjectsPage() {
   return (
-    <div className="page-enter pt-20 md:pt-24">
+    <div className="pt-20 md:pt-24">
       <Section divider className="pt-6 md:pt-8">
         <div className="mb-12 flex items-baseline justify-between md:mb-16">
-          <h1 className="font-display text-[2.5rem] font-normal tracking-tight text-theme-fg">
-            All <em className="text-theme-accent-soft">Projects</em>
+          <h1 className="font-display text-[2.5rem] font-normal tracking-tight text-ink">
+            All <em className="text-accent">Projects</em>
           </h1>
           <Link
             href="/"
-            className="text-[0.78rem] font-medium uppercase tracking-[0.06em] text-theme-accent transition-colors hover:text-theme-accent-soft"
+            className="text-[0.78rem] font-medium uppercase tracking-[0.06em] text-act transition-colors hover:text-accent"
           >
             ← Home
           </Link>

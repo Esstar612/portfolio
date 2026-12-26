@@ -9,12 +9,12 @@ export function FeaturedProjects() {
   return (
     <Section divider>
       <div className="mb-12 flex items-baseline justify-between">
-        <h2 className="font-display text-[2.25rem] font-normal tracking-tight text-theme-fg">
-          Selected <em className="text-theme-accent-soft">Work</em>
+        <h2 className="font-display text-[2.25rem] font-normal tracking-tight text-ink">
+          Selected <em className="text-accent">Work</em>
         </h2>
         <Link
           href="/projects"
-          className="text-[0.78rem] font-medium uppercase tracking-[0.06em] text-theme-accent transition-colors hover:text-theme-accent-soft"
+          className="text-[0.78rem] font-medium uppercase tracking-[0.06em] text-act transition-colors hover:text-accent"
         >
           All Projects →
         </Link>

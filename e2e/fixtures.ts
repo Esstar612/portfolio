@@ -1,7 +1,7 @@
 import { test as base, expect } from '@playwright/test';
 import { getAllProjectSlugs } from '../src/data/projects';
 
-export const routes = ['/', '/projects', '/about', '/contact', ...getAllProjectSlugs().map((slug) => `/projects/${slug}`)];
+export const routes = ['/', '/projects', '/design', '/about', '/contact', ...getAllProjectSlugs().map((slug) => `/projects/${slug}`)];
 
 export const test = base.extend({
   context: async ({ context }, use) => {

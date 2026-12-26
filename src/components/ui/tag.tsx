@@ -1,24 +1,19 @@
 import { cn } from '@/lib/utils';
 
-interface TagProps {
-  children: React.ReactNode;
-  className?: string;
+export function Tag({ children, className }: { children: React.ReactNode; className?: string }) {
+  return <span className={cn('chip', className)}>{children}</span>;
 }
 
-export function Tag({ children, className }: TagProps) {
+export function Chips({ items, label, className }: { items: readonly string[]; label?: string; className?: string }) {
   return (
-    <span
-      className={cn(
-        'inline-flex items-center rounded-full px-3 py-1 text-xs font-medium tracking-wide transition-colors duration-300',
-        'border text-theme-accent',
-        className
-      )}
-      style={{
-        background: 'var(--accent-glow)',
-        borderColor: 'var(--accent-glow)',
-      }}
-    >
-      {children}
-    </span>
+    <ul className={cn('chips', className)} aria-label={label}>
+      {items.map((item) => (
+        <li key={item}>{item}</li>
+      ))}
+    </ul>
   );
+}
+
+export function NoteTag({ children, className }: { children: React.ReactNode; className?: string }) {
+  return <span className={cn('tag', className)}>{children}</span>;
 }

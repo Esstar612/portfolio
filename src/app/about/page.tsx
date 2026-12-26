@@ -37,14 +37,14 @@ const timeline = [
 
 export default function AboutPage() {
   return (
-    <div className="page-enter pt-20 md:pt-24">
+    <div className="pt-20 md:pt-24">
       <Section divider className="pt-6 md:pt-8">
         <div className="mx-auto max-w-3xl">
-          <h1 className="font-display text-[2.5rem] font-normal tracking-tight text-theme-fg md:text-[3rem]">
-            About <em className="text-theme-accent-soft">Me</em>
+          <h1 className="font-display text-[2.5rem] font-normal tracking-tight text-ink md:text-[3rem]">
+            About <em className="text-accent">Me</em>
           </h1>
 
-          <div className="mt-10 space-y-6 text-[1rem] font-light leading-[1.8] text-theme-fg-muted">
+          <div className="mt-10 space-y-6 text-[1rem] font-light leading-[1.8] text-ink2">
             <p>
               I&apos;m a full-stack software engineer who cares deeply about the
               intersection of engineering rigor and product impact. I graduated in May
@@ -52,17 +52,17 @@ export default function AboutPage() {
               Science and IT/Web Sciences, plus a minor in Cognitive Science.
             </p>
             <p>
-              I now work at <strong className="font-semibold text-theme-fg">Mommy&apos;s Heart Inc.</strong>,
+              I now work at <strong className="font-semibold text-ink">Mommy&apos;s Heart Inc.</strong>,
               building the system its staff use to manage cases. Before that I spent the
               summer as a software engineering intern at{' '}
-              <strong className="font-semibold text-theme-fg">Dandy</strong> on the Product Lines team,
+              <strong className="font-semibold text-ink">Dandy</strong> on the Product Lines team,
               where I redesigned the coupons admin from my own mockups. I&apos;m drawn to
               environments where engineers own the product surface they touch and
               shipping matters.
             </p>
             <p>
               I&apos;m also an active open source contributor — I help maintain{' '}
-              <strong className="font-semibold text-theme-fg">Magic Grid</strong> (3.1K+ stars, 246K+
+              <strong className="font-semibold text-ink">Magic Grid</strong> (3.1K+ stars, 246K+
               npm downloads) and led development of its official React port. I believe
               the best way to grow as an engineer is to build in public and give back
               to the tools you rely on.
@@ -89,8 +89,8 @@ export default function AboutPage() {
       {/* Timeline */}
       <Section divider>
         <div className="mx-auto max-w-3xl">
-          <h2 className="font-display text-[1.75rem] font-normal text-theme-fg">
-            <em className="text-theme-accent-soft">Timeline</em>
+          <h2 className="font-display text-[1.75rem] font-normal text-ink">
+            <em className="text-accent">Timeline</em>
           </h2>
 
           <div className="mt-10 space-y-8">
@@ -98,14 +98,14 @@ export default function AboutPage() {
               <div
                 key={i}
                 className="flex gap-6 rounded-2xl p-5 transition duration-300"
-                style={{ border: '1px solid var(--color-border)' }}
+                style={{ border: '1px solid var(--line)' }}
               >
-                <span className="shrink-0 text-xs font-medium uppercase tracking-[0.1em] text-theme-accent">
+                <span className="shrink-0 text-xs font-medium uppercase tracking-[0.1em] text-act">
                   {item.year}
                 </span>
                 <div>
-                  <h3 className="font-display text-[1.05rem] text-theme-fg">{item.title}</h3>
-                  <p className="mt-1 text-[0.85rem] font-light leading-relaxed text-theme-fg-muted">
+                  <h3 className="font-display text-[1.05rem] text-ink">{item.title}</h3>
+                  <p className="mt-1 text-[0.85rem] font-light leading-relaxed text-ink2">
                     {item.desc}
                   </p>
                 </div>

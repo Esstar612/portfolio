@@ -157,22 +157,22 @@ const incidents = [
 
 function Eyebrow({ n, children }: { n: string; children: React.ReactNode }) {
   return (
-    <p className="mb-3 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.12em] text-theme-accent">
-      <span className="font-mono text-theme-fg-dim">{n}</span>
+    <p className="mb-3 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.12em] text-act">
+      <span className="font-mono text-ink2">{n}</span>
       {children}
     </p>
   );
 }
 
 function Heading({ children }: { children: React.ReactNode }) {
-  return <h2 className="font-display text-2xl font-normal tracking-tight text-theme-fg md:text-3xl">{children}</h2>;
+  return <h2 className="font-display text-2xl font-normal tracking-tight text-ink md:text-3xl">{children}</h2>;
 }
 
 function Phone({ src, alt, priority }: { src: string; alt: string; priority?: boolean }) {
   return (
     <div
       className="relative aspect-[412/915] w-full overflow-hidden rounded-[1.6rem]"
-      style={{ border: '5px solid var(--color-bg-elevated)', boxShadow: '0 20px 50px rgba(0,0,0,0.25)' }}
+      style={{ border: '5px solid var(--board)', boxShadow: '0 20px 50px rgba(0,0,0,0.25)' }}
     >
       <Image src={src} alt={alt} fill sizes="(max-width: 640px) 80vw, 260px" className="object-cover object-top" priority={priority} />
     </div>
@@ -180,22 +180,22 @@ function Phone({ src, alt, priority }: { src: string; alt: string; priority?: bo
 }
 
 const card = 'rounded-2xl p-5';
-const cardStyle = { border: '1px solid var(--color-border)', background: 'var(--color-bg-card)' };
+const cardStyle = { border: '1px solid var(--line)', background: 'var(--surface)' };
 
 export function FavoritePlacesCaseStudy({ project }: { project: CustomProject }) {
   return (
-    <div className="page-enter">
+    <div>
       <section className="mx-auto max-w-[1100px] px-6 pb-12 pt-28 md:pt-32 lg:px-8">
         <Link
           href="/projects"
-          className="mb-8 inline-flex items-center gap-1.5 text-sm text-theme-fg-muted transition-colors hover:text-theme-accent"
+          className="mb-8 inline-flex items-center gap-1.5 text-sm text-ink2 transition-colors hover:text-act"
         >
           <ArrowLeft className="h-3.5 w-3.5" /> All Projects
         </Link>
 
-        <p className="mb-3 text-xs font-medium uppercase tracking-[0.1em] text-theme-accent">{project.year}</p>
-        <h1 className="font-display text-3xl font-normal tracking-tight text-theme-fg md:text-4xl lg:text-5xl">{project.title}</h1>
-        <p className="mt-4 max-w-2xl text-lg text-theme-fg-muted">{project.tagline}</p>
+        <p className="mb-3 text-xs font-medium uppercase tracking-[0.1em] text-act">{project.year}</p>
+        <h1 className="font-display text-3xl font-normal tracking-tight text-ink md:text-4xl lg:text-5xl">{project.title}</h1>
+        <p className="mt-4 max-w-2xl text-lg text-ink2">{project.tagline}</p>
 
         <div className="mt-6 flex flex-wrap gap-2">
           {project.tags.map((tag) => (
@@ -223,16 +223,16 @@ export function FavoritePlacesCaseStudy({ project }: { project: CustomProject })
       </section>
 
       <div className="mx-auto max-w-[1100px] px-6 lg:px-8">
-        <div className="relative aspect-[16/9] overflow-hidden rounded-2xl" style={{ border: '1px solid var(--color-border)' }}>
+        <div className="relative aspect-[16/9] overflow-hidden rounded-2xl" style={{ border: '1px solid var(--line)' }}>
           <Image src={project.thumbnail} alt="Favorite Places: the search answer, a planned outing and its tool calls" fill sizes="(max-width: 1100px) 100vw, 1100px" className="object-cover" priority />
         </div>
 
         <div className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-4">
           {stats.map((s) => (
             <div key={s.label} className={card} style={cardStyle}>
-              <p className="font-display text-3xl text-theme-fg md:text-4xl">{s.value}</p>
-              <p className="mt-1 text-sm font-medium text-theme-fg">{s.label}</p>
-              <p className="mt-2 text-xs leading-relaxed text-theme-fg-muted">{s.note}</p>
+              <p className="font-display text-3xl text-ink md:text-4xl">{s.value}</p>
+              <p className="mt-1 text-sm font-medium text-ink">{s.label}</p>
+              <p className="mt-2 text-xs leading-relaxed text-ink2">{s.note}</p>
             </div>
           ))}
         </div>
@@ -243,8 +243,8 @@ export function FavoritePlacesCaseStudy({ project }: { project: CustomProject })
           <dl className="grid gap-x-8 gap-y-5 sm:grid-cols-2">
             {facts.map((f) => (
               <div key={f.label}>
-                <dt className="text-xs font-semibold uppercase tracking-[0.1em] text-theme-fg-dim">{f.label}</dt>
-                <dd className="mt-1 text-sm leading-relaxed text-theme-fg-muted">{f.value}</dd>
+                <dt className="text-xs font-semibold uppercase tracking-[0.1em] text-ink2">{f.label}</dt>
+                <dd className="mt-1 text-sm leading-relaxed text-ink2">{f.value}</dd>
               </div>
             ))}
           </dl>
@@ -252,7 +252,7 @@ export function FavoritePlacesCaseStudy({ project }: { project: CustomProject })
           <div>
             <Eyebrow n="01">The problem</Eyebrow>
             <Heading>Remembering a place is easy. Deciding where to go is not.</Heading>
-            <div className="mt-5 space-y-4 text-base leading-relaxed text-theme-fg-muted">
+            <div className="mt-5 space-y-4 text-base leading-relaxed text-ink2">
               <p>
                 The first version of Favorite Places saved places with photos, notes and ratings, and used Gemini to summarize notes and search by meaning. It answered &ldquo;where was that cafe?&rdquo; well. It could not answer the question people actually have on a Saturday morning: given everything I have saved, where should I go, and in what order?
               </p>
@@ -268,9 +268,9 @@ export function FavoritePlacesCaseStudy({ project }: { project: CustomProject })
             <div className="mt-6 grid gap-4 md:grid-cols-3">
               {pillars.map((p) => (
                 <div key={p.kicker} className={card} style={cardStyle}>
-                  <p className="text-xs font-semibold uppercase tracking-[0.1em] text-theme-accent">{p.kicker}</p>
-                  <h3 className="mt-2 text-sm font-semibold leading-snug text-theme-fg">{p.title}</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-theme-fg-muted">{p.body}</p>
+                  <p className="text-xs font-semibold uppercase tracking-[0.1em] text-act">{p.kicker}</p>
+                  <h3 className="mt-2 text-sm font-semibold leading-snug text-ink">{p.title}</h3>
+                  <p className="mt-3 text-sm leading-relaxed text-ink2">{p.body}</p>
                 </div>
               ))}
             </div>
@@ -287,7 +287,7 @@ export function FavoritePlacesCaseStudy({ project }: { project: CustomProject })
           {tour.map((t, i) => (
             <figure key={t.src} className="mx-auto w-full max-w-[280px]">
               <Phone src={t.src} alt={t.caption} priority={i < 3} />
-              <figcaption className="mt-4 text-sm leading-relaxed text-theme-fg-muted">{t.caption}</figcaption>
+              <figcaption className="mt-4 text-sm leading-relaxed text-ink2">{t.caption}</figcaption>
             </figure>
           ))}
         </div>
@@ -298,31 +298,31 @@ export function FavoritePlacesCaseStudy({ project }: { project: CustomProject })
           <div>
             <Eyebrow n="04">Architecture</Eyebrow>
             <Heading>One app, two services, one Firestore</Heading>
-            <p className="mt-5 text-base leading-relaxed text-theme-fg-muted">
+            <p className="mt-5 text-base leading-relaxed text-ink2">
               The Flutter app talks to Firebase directly for places and photos, to an Express backend for Gemini features, and to the Python agent for outings. Both services verify the same Firebase ID token and run on Cloud Run under their own service accounts.
             </p>
 
             <div className="mt-8 space-y-3 text-sm">
               <div className={`${card} text-center`} style={cardStyle}>
-                <p className="font-semibold text-theme-fg">Flutter app</p>
-                <p className="mt-1 text-theme-fg-muted">Android and web from one codebase. Riverpod, Material 3, Google Maps and Places.</p>
+                <p className="font-semibold text-ink">Flutter app</p>
+                <p className="mt-1 text-ink2">Android and web from one codebase. Riverpod, Material 3, Google Maps and Places.</p>
               </div>
-              <p className="text-center font-mono text-xs text-theme-fg-dim">Firebase ID token on every call</p>
+              <p className="text-center font-mono text-xs text-ink2">Firebase ID token on every call</p>
               <div className="grid gap-3 sm:grid-cols-3">
                 <div className={card} style={cardStyle}>
-                  <p className="font-semibold text-theme-fg">Firebase</p>
-                  <p className="mt-1 text-theme-fg-muted">Auth (email, Google, guest), Firestore and Storage, with owner-scoped rules versioned in the repo.</p>
+                  <p className="font-semibold text-ink">Firebase</p>
+                  <p className="mt-1 text-ink2">Auth (email, Google, guest), Firestore and Storage, with owner-scoped rules versioned in the repo.</p>
                 </div>
                 <div className={card} style={cardStyle}>
-                  <p className="font-semibold text-theme-fg">Express backend</p>
-                  <p className="mt-1 text-theme-fg-muted">Node.js on Cloud Run. Gemini on Vertex AI for summaries, tags and smart search; geocoding; export and account deletion. 65 tests run before every deploy, and a failure stops it.</p>
+                  <p className="font-semibold text-ink">Express backend</p>
+                  <p className="mt-1 text-ink2">Node.js on Cloud Run. Gemini on Vertex AI for summaries, tags and smart search; geocoding; export and account deletion. 65 tests run before every deploy, and a failure stops it.</p>
                 </div>
-                <div className={card} style={{ ...cardStyle, borderColor: 'var(--color-accent)' }}>
-                  <p className="font-semibold text-theme-fg">Outing agent</p>
-                  <p className="mt-1 text-theme-fg-muted">Python, FastAPI and LangGraph on Cloud Run. Claude or GPT. Read-only Firestore access.</p>
+                <div className={card} style={{ ...cardStyle, borderColor: 'var(--act)' }}>
+                  <p className="font-semibold text-ink">Outing agent</p>
+                  <p className="mt-1 text-ink2">Python, FastAPI and LangGraph on Cloud Run. Claude or GPT. Read-only Firestore access.</p>
                 </div>
               </div>
-              <p className="text-center font-mono text-xs text-theme-fg-dim">GitHub Actions: tests, eval gate, keyless deploy</p>
+              <p className="text-center font-mono text-xs text-ink2">GitHub Actions: tests, eval gate, keyless deploy</p>
             </div>
           </div>
 
@@ -333,14 +333,14 @@ export function FavoritePlacesCaseStudy({ project }: { project: CustomProject })
               {flow.map((f, i) => (
                 <li key={f.step} className="flex gap-4">
                   <span
-                    className="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full text-xs font-semibold text-theme-accent"
-                    style={{ background: 'var(--accent-glow)', border: '1px solid var(--color-border-hover)' }}
+                    className="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full text-xs font-semibold text-act"
+                    style={{ background: 'var(--act-soft)', border: '1px solid var(--dot)' }}
                   >
                     {i + 1}
                   </span>
                   <div>
-                    <p className="text-sm font-semibold text-theme-fg">{f.step}</p>
-                    <p className="mt-1 text-sm leading-relaxed text-theme-fg-muted">{f.body}</p>
+                    <p className="text-sm font-semibold text-ink">{f.step}</p>
+                    <p className="mt-1 text-sm leading-relaxed text-ink2">{f.body}</p>
                   </div>
                 </li>
               ))}
@@ -350,24 +350,24 @@ export function FavoritePlacesCaseStudy({ project }: { project: CustomProject })
           <div>
             <Eyebrow n="06">Evals as a deploy gate</Eyebrow>
             <Heading>No agent change ships without 192 scored runs</Heading>
-            <p className="mt-5 text-base leading-relaxed text-theme-fg-muted">
+            <p className="mt-5 text-base leading-relaxed text-ink2">
               Every push to main that changes agent code runs the full suite on both providers: 32 cases over fixture users, including multi-stop day plans, requests nothing fits, places with no notes, another user&rsquo;s data, and vague requests that should get a question. Two gates must be perfect, and every other scorer must clear its provider&rsquo;s threshold.
             </p>
 
             <div className="mt-8 grid gap-3 sm:grid-cols-4">
               {pipeline.map((p, i) => (
                 <div key={p.job} className={card} style={cardStyle}>
-                  <p className="font-mono text-xs text-theme-fg-dim">step {i + 1}</p>
-                  <p className="mt-1 font-mono text-sm font-semibold text-theme-accent">{p.job}</p>
-                  <p className="mt-2 text-xs leading-relaxed text-theme-fg-muted">{p.detail}</p>
+                  <p className="font-mono text-xs text-ink2">step {i + 1}</p>
+                  <p className="mt-1 font-mono text-sm font-semibold text-act">{p.job}</p>
+                  <p className="mt-2 text-xs leading-relaxed text-ink2">{p.detail}</p>
                 </div>
               ))}
             </div>
 
-            <div tabIndex={0} className="mt-8 overflow-x-auto rounded-2xl" style={{ border: '1px solid var(--color-border)' }}>
+            <div tabIndex={0} className="mt-8 overflow-x-auto rounded-2xl" style={{ border: '1px solid var(--line)' }}>
               <table className="w-full min-w-[480px] text-left text-sm">
                 <thead>
-                  <tr className="text-xs uppercase tracking-[0.08em] text-theme-fg-dim" style={{ background: 'var(--color-bg-elevated)' }}>
+                  <tr className="text-xs uppercase tracking-[0.08em] text-ink2" style={{ background: 'var(--board)' }}>
                     <th className="px-4 py-3 font-semibold">Scorer</th>
                     <th className="px-4 py-3 font-semibold">Claude</th>
                     <th className="px-4 py-3 font-semibold">GPT</th>
@@ -376,17 +376,17 @@ export function FavoritePlacesCaseStudy({ project }: { project: CustomProject })
                 </thead>
                 <tbody>
                   {scores.map((s) => (
-                    <tr key={s.scorer} style={{ borderTop: '1px solid var(--color-border)' }}>
-                      <td className="px-4 py-2.5 font-mono text-xs text-theme-fg">{s.scorer}</td>
-                      <td className="px-4 py-2.5 font-mono text-xs text-theme-fg-muted">{s.claude}</td>
-                      <td className="px-4 py-2.5 font-mono text-xs text-theme-fg-muted">{s.gpt}</td>
-                      <td className="px-4 py-2.5 text-xs text-theme-fg-dim">{s.bar}</td>
+                    <tr key={s.scorer} style={{ borderTop: '1px solid var(--line)' }}>
+                      <td className="px-4 py-2.5 font-mono text-xs text-ink">{s.scorer}</td>
+                      <td className="px-4 py-2.5 font-mono text-xs text-ink2">{s.claude}</td>
+                      <td className="px-4 py-2.5 font-mono text-xs text-ink2">{s.gpt}</td>
+                      <td className="px-4 py-2.5 text-xs text-ink2">{s.bar}</td>
                     </tr>
                   ))}
                 </tbody>
               </table>
             </div>
-            <p className="mt-3 text-xs leading-relaxed text-theme-fg-muted">
+            <p className="mt-3 text-xs leading-relaxed text-ink2">
               Scores from the most recent deploy run, where every gate and threshold passed. Thresholds shown as Claude / GPT where they differ.
             </p>
           </div>
@@ -396,9 +396,9 @@ export function FavoritePlacesCaseStudy({ project }: { project: CustomProject })
             <Heading>Reading the runs before changing anything</Heading>
             <div className="mt-8 space-y-4">
               {iterations.map((it) => (
-                <div key={it.title} className="pl-5" style={{ borderLeft: '2px solid var(--color-accent)' }}>
-                  <h3 className="text-sm font-semibold text-theme-fg">{it.title}</h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-theme-fg-muted">{it.body}</p>
+                <div key={it.title} className="pl-5" style={{ borderLeft: '2px solid var(--act)' }}>
+                  <h3 className="text-sm font-semibold text-ink">{it.title}</h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-ink2">{it.body}</p>
                 </div>
               ))}
             </div>
@@ -410,9 +410,9 @@ export function FavoritePlacesCaseStudy({ project }: { project: CustomProject })
             <div className="mt-8 grid gap-4 sm:grid-cols-2">
               {decisions.map((d) => (
                 <div key={d.choice} className={card} style={cardStyle}>
-                  <h3 className="text-sm font-semibold text-theme-fg">{d.choice}</h3>
-                  <p className="mt-1 text-xs text-theme-fg-muted">Instead of: {d.over}</p>
-                  <p className="mt-3 text-sm leading-relaxed text-theme-fg-muted">{d.why}</p>
+                  <h3 className="text-sm font-semibold text-ink">{d.choice}</h3>
+                  <p className="mt-1 text-xs text-ink2">Instead of: {d.over}</p>
+                  <p className="mt-3 text-sm leading-relaxed text-ink2">{d.why}</p>
                 </div>
               ))}
             </div>
@@ -424,8 +424,8 @@ export function FavoritePlacesCaseStudy({ project }: { project: CustomProject })
             <div className="mt-8 grid gap-4 sm:grid-cols-2">
               {incidents.map((x) => (
                 <div key={x.title} className={card} style={cardStyle}>
-                  <h3 className="text-sm font-semibold text-theme-fg">{x.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-theme-fg-muted">{x.body}</p>
+                  <h3 className="text-sm font-semibold text-ink">{x.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-ink2">{x.body}</p>
                 </div>
               ))}
             </div>
@@ -442,14 +442,14 @@ export function FavoritePlacesCaseStudy({ project }: { project: CustomProject })
                 'No service account keys remain: CI deploys use Workload Identity Federation, and both services use their own service accounts.',
                 'The cloud setup, first built by hand, is now Terraform: import blocks adopted 59 live resources, from APIs and IAM to Cloud Run, Firestore rules and the budget, without recreating any, and CI checks the code with fmt and validate.',
               ].map((r) => (
-                <li key={r} className="flex items-start gap-3 text-sm leading-relaxed text-theme-fg-muted">
-                  <span className="mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-theme-accent" />
+                <li key={r} className="flex items-start gap-3 text-sm leading-relaxed text-ink2">
+                  <span className="mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-act" />
                   {r}
                 </li>
               ))}
             </ul>
-            <p className="mt-8 text-sm font-semibold text-theme-fg">Next</p>
-            <p className="mt-2 text-sm leading-relaxed text-theme-fg-muted">
+            <p className="mt-8 text-sm font-semibold text-ink">Next</p>
+            <p className="mt-2 text-sm leading-relaxed text-ink2">
               An LLM judge for note faithfulness, since the deterministic scorers cannot catch a reason that bends a note (a &ldquo;long, slow lunch&rdquo; presented as dinner). Pooling several eval runs to tighten thresholds, which today come from one run each. Measuring caching on production traffic, which is not traced today because it reads real users&rsquo; notes. And the web search cases. The deploy gate always runs with search off, so a push never pays for live searches; only production searches. A first run showed the agent searching when no live check was needed and asking a question after a good search, so the prompt now limits search to a saved place&rsquo;s hours, opening or events, has it read the place first, and has it recommend after searching. Three repeats of all six cases then searched only where needed and cited every live answer, and a targeted rerun scored 1.000 on every scorer; a full rerun on the final prompt is next.
             </p>
           </div>
@@ -458,7 +458,7 @@ export function FavoritePlacesCaseStudy({ project }: { project: CustomProject })
 
       <section className="mx-auto max-w-[1100px] px-6 pb-8 lg:px-8">
         <div className="mx-auto max-w-3xl">
-          <h2 className="mb-6 text-xs font-semibold uppercase tracking-[0.1em] text-theme-fg-dim">More screens</h2>
+          <h2 className="mb-6 text-xs font-semibold uppercase tracking-[0.1em] text-ink2">More screens</h2>
         </div>
         <div className="grid grid-cols-2 gap-6 sm:grid-cols-4">
           {[

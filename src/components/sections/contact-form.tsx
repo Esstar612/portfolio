@@ -45,19 +45,19 @@ export function ContactForm() {
 
   if (status === 'sent') {
     return (
-      <div className="rounded-2xl p-8 text-center" style={{ border: '1px solid var(--color-border)' }}>
-        <p className="font-display text-xl text-theme-fg">Message sent!</p>
-        <p className="mt-2 text-sm text-theme-fg-muted">I&apos;ll get back to you soon.</p>
+      <div className="rounded-2xl p-8 text-center" style={{ border: '1px solid var(--line)' }}>
+        <p className="font-display text-xl text-ink">Message sent!</p>
+        <p className="mt-2 text-sm text-ink2">I&apos;ll get back to you soon.</p>
       </div>
     );
   }
 
   const inputStyles =
-    'w-full rounded-xl px-4 py-3 text-sm font-body transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-theme-accent';
+    'w-full rounded-xl px-4 py-3 text-sm font-body transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-act';
   const inputStyle = {
-    background: 'var(--color-bg-elevated)',
-    border: '1px solid var(--color-border)',
-    color: 'var(--color-fg)',
+    background: 'var(--board)',
+    border: '1px solid var(--line)',
+    color: 'var(--ink)',
   };
 
   return (

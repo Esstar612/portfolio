@@ -9,7 +9,7 @@ import { AboutPreview } from '@/components/sections/about-preview';
  */
 export default function HomePage() {
   return (
-    <div className="page-enter">
+    <div>
       <Hero />
       <FeaturedProjects />
       <TechStrip />
