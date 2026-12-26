@@ -1,4 +1,5 @@
 import { MetadataRoute } from 'next';
+import { boardProjects, boardsHref } from '@/data/design-boards';
 import { getAllProjectSlugs } from '@/data/projects';
 import { siteConfig } from '@/data/site-config';
 
@@ -9,7 +10,7 @@ import { siteConfig } from '@/data/site-config';
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = siteConfig.url;
 
-  const staticPages = ['', '/projects', '/design', '/about', '/contact'].map((path) => ({
+  const staticPages = ['', '/projects', '/design', ...boardProjects.map((project) => boardsHref(project.slug)), '/about', '/contact'].map((path) => ({
     url: `${baseUrl}${path}`,
     lastModified: new Date(),
     changeFrequency: 'monthly' as const,

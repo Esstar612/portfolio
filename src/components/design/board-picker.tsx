@@ -9,6 +9,7 @@ import type { DesignBoard } from '@/data/design-boards';
 
 const PHONE_SIZES = '(max-width: 820px) 230px, 270px';
 const WIDE_SIZES = '(max-width: 820px) 560px, (max-width: 980px) 90vw, 640px';
+const BIG_SIZES = '(max-width: 980px) 90vw, 1200px';
 
 function Chevron({ back }: { back?: boolean }) {
   return (
@@ -24,9 +25,12 @@ function thumbOf(board: DesignBoard) {
 
 export function BoardPicker({ boards }: { boards: readonly DesignBoard[] }) {
   const [selected, setSelected] = useState(0);
+  const [big, setBig] = useState(false);
   const strip = useRef<HTMLDivElement>(null);
   const count = boards.length;
-  const board = boards[selected];
+  const board = boards[Math.min(selected, count - 1)];
+  const hasWide = board.pics.some((pic) => !pic.phone);
+  const large = big && hasWide;
 
   function go(index: number) {
     const next = (index + count) % count;
@@ -37,7 +41,7 @@ export function BoardPicker({ boards }: { boards: readonly DesignBoard[] }) {
   }
 
   return (
-    <section aria-label={`${count} boards`} style={{ marginTop: 26 }}>
+    <section aria-label={`${count} boards`} style={{ marginTop: 14 }}>
       <div className="row" style={{ flexWrap: 'nowrap', gap: 10 }}>
         <button className="icon" type="button" onClick={() => go(selected - 1)} aria-label="Previous board">
           <Chevron back />
@@ -55,8 +59,8 @@ export function BoardPicker({ boards }: { boards: readonly DesignBoard[] }) {
         </button>
       </div>
 
-      <div className="view" style={{ marginTop: 14 }}>
-        <div className="board pics strip" role="region" tabIndex={0} aria-label={`${board.name}: board and shipped screens`}>
+      <div className={large ? 'view big' : 'view'} style={{ marginTop: 14 }}>
+        <div className="board pics strip" role="region" tabIndex={0} aria-label={`${board.name}: boards and shipped screens`}>
           {board.pics.map((pic, index) => (
             <BoardFigure
               key={pic.src}
@@ -68,28 +72,36 @@ export function BoardPicker({ boards }: { boards: readonly DesignBoard[] }) {
               phone={pic.phone}
               big={!pic.phone}
               figureWidth={pic.phone ? 'min(270px, 100%)' : '100%'}
-              sizes={pic.phone ? PHONE_SIZES : WIDE_SIZES}
+              sizes={pic.phone ? PHONE_SIZES : large ? BIG_SIZES : WIDE_SIZES}
               priority={selected === 0 && index === 0}
             />
           ))}
         </div>
         <div className="stack" style={{ gap: 20 }} aria-live="polite">
-          <p className="yr">
-            {board.project} · {selected + 1} of {count}
-          </p>
           <h2 className="d2">{board.name}</h2>
           <p className="lead">{board.problem}</p>
-          <h3 className="d3">What changed</h3>
+          <h3 className="d3">{board.head}</h3>
           <p>{board.change}</p>
-          <div className="row" style={{ gap: '4px 24px' }}>
-            <a href={board.live.href} className="row" style={{ gap: 7, minHeight: 44 }}>
-              {board.live.label}
-              <Icon name="external" size={14} />
-            </a>
-            <Link href={`/projects/${board.slug}`} className="row" style={{ gap: 7, minHeight: 44 }}>
-              Read the {board.project} case study
-              <Icon name="arrow" size={14} />
-            </Link>
+          <div className="row" style={{ gap: '10px 22px' }}>
+            {hasWide && (
+              <button className="btn s line only-wide" type="button" aria-pressed={large} onClick={() => setBig(!big)}>
+                <Icon name={large ? 'smaller' : 'larger'} size={16} />
+                {large ? 'Smaller' : 'Larger'}
+              </button>
+            )}
+            {board.links.map((link) =>
+              link.external ? (
+                <a key={link.href} href={link.href} className="row" style={{ gap: 7, minHeight: 44 }}>
+                  {link.label}
+                  <Icon name="external" size={14} />
+                </a>
+              ) : (
+                <Link key={link.href} href={link.href} className="row" style={{ gap: 7, minHeight: 44 }}>
+                  {link.label}
+                  <Icon name="arrow" size={14} />
+                </Link>
+              ),
+            )}
           </div>
         </div>
       </div>

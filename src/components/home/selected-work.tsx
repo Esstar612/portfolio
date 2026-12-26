@@ -4,16 +4,48 @@ import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Chips } from '@/components/ui/tag';
 import { Segmented } from '@/components/ui/segmented';
-import { ShipBoard } from '@/components/ui/ship-board';
+import { BoardFrame, Shot } from '@/components/ui/shot';
+import { AskDemo } from '@/components/case-studies/ask-demo';
+import { boardsHref } from '@/data/design-boards';
 import { lenses, order, work, type Lens, type WorkItem } from '@/data/home-work';
 import Link from 'next/link';
 import styles from './home.module.css';
+
+function Shots({ item }: { item: WorkItem }) {
+  const duo = item.shipped.length > 1;
+  return (
+    <>
+      {item.shipped.map((shot) => (
+        <Shot
+          key={typeof shot.src === 'string' ? shot.src : shot.src.src}
+          {...shot}
+          alt={`${item.name}: ${shot.alt}`}
+          phone={shot.phone ?? duo}
+          sizes={duo ? '(max-width: 980px) 42vw, 270px' : shot.phone ? '(max-width: 980px) 80vw, 300px' : '(max-width: 980px) 100vw, 700px'}
+          style={duo ? { width: '46%', maxWidth: 270 } : shot.phone ? { width: '100%', maxWidth: 300 } : { width: '100%' }}
+        />
+      ))}
+    </>
+  );
+}
 
 function WorkRow({ item }: { item: WorkItem }) {
   const caseStudy = `/projects/${item.slug}`;
   return (
     <article className={styles.proj}>
-      <ShipBoard name={item.name} shipped={item.shipped} board={item.board} className={styles.media} />
+      <div className={`stack ${styles.media}`} style={{ gap: 20, alignItems: 'center' }}>
+        <BoardFrame layout="stage" style={{ width: '100%' }}>
+          {item.demo ? <AskDemo /> : <Shots item={item} />}
+        </BoardFrame>
+        <div className="row" style={{ gap: '10px 18px', justifyContent: 'center' }}>
+          {item.boards && (
+            <Button href={boardsHref(item.boards)} size="sm" variant="secondary" icon="boards" iconFirst>
+              <span className="sr-only">{item.name}: </span>Design boards
+            </Button>
+          )}
+          {item.demo && <p className="soft sm">This one works. Type, then use the arrow keys.</p>}
+        </div>
+      </div>
       <div className="stack" style={{ gap: 18, alignItems: 'flex-start' }}>
         <span className="yr">2026</span>
         <h3 className="d2">

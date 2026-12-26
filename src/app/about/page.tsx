@@ -1,6 +1,9 @@
 import { Metadata } from 'next';
 import { FileText } from 'lucide-react';
+import Link from 'next/link';
 import { Button } from '@/components/ui';
+import { Icon } from '@/components/ui/icons';
+import { boardsHref } from '@/data/design-boards';
 import { StackLayers } from '@/components/about/stack-layers';
 import { createMetadata } from '@/lib/metadata';
 import { siteConfig } from '@/data/site-config';
@@ -13,7 +16,7 @@ export const metadata: Metadata = createMetadata({
   path: '/about',
 });
 
-const timeline = [
+const timeline: { when: string; title: string; text: string; boards?: string; now?: boolean }[] = [
   {
     when: '2024 to now',
     title: 'Magic Grid',
@@ -30,9 +33,10 @@ const timeline = [
     text: 'Software engineering intern on the Product Lines team. I redesigned the coupons admin, starting from my own mockups and a clickable prototype.',
   },
   {
-    when: '2026 to now',
+    when: 'October 2026 to now',
     title: 'Mommy’s Heart Inc.',
-    text: 'I’m building the case management system its staff use, from the design boards to the shipped screens.',
+    text: 'Software Engineer, AI Systems. I’m building the case management system its staff use, from the design boards to the shipped screens.',
+    boards: boardsHref('mommys-heart'),
     now: true,
   },
 ];
@@ -66,7 +70,7 @@ export default function AboutPage() {
             Computer Science and IT/Web Sciences, plus a minor in Cognitive Science.
           </p>
           <p className="lead">
-            I now work at <strong>Mommy’s Heart Inc.</strong>, building the system its staff use to manage cases.
+            I now work at <strong>Mommy’s Heart Inc.</strong> as a Software Engineer, AI Systems, building the system its staff use to manage cases.
             Before that I spent the summer as a software engineering intern at <strong>Dandy</strong> on the Product
             Lines team, where I redesigned the coupons admin from my own mockups and a clickable prototype. I’m
             drawn to environments where engineers own the product surface they touch and shipping matters.
@@ -96,6 +100,14 @@ export default function AboutPage() {
               <p className="yr">{stop.when}</p>
               <h3 className="d3">{stop.title}</h3>
               <p className="soft sm">{stop.text}</p>
+              {stop.boards && (
+                <p className="sm">
+                  <Link href={stop.boards} style={{ display: 'inline-flex', alignItems: 'center', gap: 7, minHeight: 44, fontWeight: 600, textDecoration: 'none' }}>
+                    <Icon name="boards" size={15} />
+                    Design boards
+                  </Link>
+                </p>
+              )}
             </li>
           ))}
         </ol>

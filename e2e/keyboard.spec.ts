@@ -1,4 +1,6 @@
+import AxeBuilder from '@axe-core/playwright';
 import type { Locator } from '@playwright/test';
+import { boardProjects } from '../src/data/design-boards';
 import { expect, test } from './fixtures';
 
 async function expectVisibleFocusRing(target: Locator) {
@@ -179,7 +181,101 @@ test.describe('design boards', () => {
     const next = picker.getByRole('button', { name: 'Next board' });
     await next.focus();
     await page.keyboard.press('Space');
-    await expect(picker.getByRole('button', { name: 'Claim' })).toHaveAttribute('aria-pressed', 'true');
-    await expect(picker.getByRole('heading', { level: 2, name: 'Claim' })).toBeVisible();
+    await expect(picker.getByRole('button', { name: 'Share first' })).toHaveAttribute('aria-pressed', 'true');
+    await expect(picker.getByRole('heading', { level: 2, name: 'Share first' })).toBeVisible();
+  });
+
+  test('project tabs work from the keyboard, update the URL and keep the scroll position', async ({ page }) => {
+    await page.goto('/design', { waitUntil: 'networkidle' });
+    const tabs = page.getByRole('navigation', { name: 'Show boards from' });
+    await expect(tabs.getByRole('link', { name: 'All' })).toHaveAttribute('aria-current', 'page');
+    const expected = [
+      ['AlgoDojo', '/design/algodojo', 'Look and feel'],
+      ['The Newspaper', '/design/the-newspaper', 'The Ask box'],
+      ['Clause Review', '/design/clause-review', 'Two models'],
+      ['Mommy’s Heart', '/design/mommys-heart', 'Case page'],
+      ['Tali', '/design/tali', 'The scan screen'],
+      ['All', '/design', 'The scan screen'],
+    ];
+    await tabs.scrollIntoViewIfNeeded();
+    for (const [name, path, first] of expected) {
+      const tab = tabs.getByRole('link', { name, exact: true });
+      await tab.focus();
+      await expectVisibleFocusRing(tab);
+      const before = await page.evaluate(() => window.scrollY);
+      await page.keyboard.press('Enter');
+      await expect(page).toHaveURL(new RegExp(`${path}$`));
+      await expect(tabs.getByRole('link', { name, exact: true })).toHaveAttribute('aria-current', 'page');
+      await expect(tabs.locator('[aria-current="page"]')).toHaveCount(1);
+      await expect(page.getByRole('region', { name: /boards$/ }).getByRole('heading', { level: 2 })).toHaveText(first);
+      expect(Math.abs((await page.evaluate(() => window.scrollY)) - before)).toBeLessThan(40);
+    }
+  });
+
+  test('the Larger toggle works from the keyboard and passes axe', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/design/algodojo', { waitUntil: 'networkidle' });
+    const toggle = page.getByRole('button', { name: 'Larger' });
+    await toggle.focus();
+    await expectVisibleFocusRing(toggle);
+    await expect(toggle).toHaveAttribute('aria-pressed', 'false');
+    await page.keyboard.press('Space');
+    const smaller = page.getByRole('button', { name: 'Smaller' });
+    await expect(smaller).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('.view.big')).toHaveCount(1);
+    const { violations } = await new AxeBuilder({ page })
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'])
+      .analyze();
+    expect(violations.map((v) => ({ id: v.id, targets: v.nodes.map((n) => n.target.join(' ')) }))).toEqual([]);
+    await page.keyboard.press('Enter');
+    await expect(page.getByRole('button', { name: 'Larger' })).toHaveAttribute('aria-pressed', 'false');
+    await expect(page.locator('.view.big')).toHaveCount(0);
+  });
+
+  test('the Larger toggle is hidden for phone-only boards', async ({ page }) => {
+    await page.goto('/design/tali', { waitUntil: 'networkidle' });
+    await expect(page.getByRole('button', { name: 'Larger' })).toHaveCount(0);
+  });
+
+  const boardLinks: { from: string; name: RegExp; to: string }[] = [
+    { from: '/', name: /^Tali: Design boards$/, to: '/design/tali' },
+    { from: '/', name: /^AlgoDojo: Design boards$/, to: '/design/algodojo' },
+    { from: '/', name: /^The Newspaper: Design boards$/, to: '/design/the-newspaper' },
+    { from: '/', name: /^Clause Review: Design boards$/, to: '/design/clause-review' },
+    { from: '/', name: /^Mommy’s Heart: Boards$/, to: '/design/mommys-heart' },
+    { from: '/projects', name: /^Tali: Boards$/, to: '/design/tali' },
+    { from: '/projects', name: /^AlgoDojo: Boards$/, to: '/design/algodojo' },
+    { from: '/projects', name: /^The Newspaper: Boards$/, to: '/design/the-newspaper' },
+    { from: '/projects', name: /^Clause Review: Boards$/, to: '/design/clause-review' },
+    { from: '/projects', name: /^Mommy’s Heart: Boards$/, to: '/design/mommys-heart' },
+    { from: '/projects/tali', name: /^Design boards$/, to: '/design/tali' },
+    { from: '/projects/algodojo', name: /^Design boards$/, to: '/design/algodojo' },
+    { from: '/projects/the-newspaper', name: /^Design boards$/, to: '/design/the-newspaper' },
+    { from: '/about', name: /^Design boards$/, to: '/design/mommys-heart' },
+  ];
+
+  for (const link of boardLinks) {
+    test(`${link.from} ${link.name.source} opens ${link.to}`, async ({ page }) => {
+      await page.goto(link.from, { waitUntil: 'networkidle' });
+      const target = page.locator('main').getByRole('link', { name: link.name });
+      await expect(target).toHaveCount(1);
+      await target.focus();
+      await page.keyboard.press('Enter');
+      await expect(page).toHaveURL(new RegExp(`${link.to}$`));
+      const tab = boardProjects.find((project) => link.to.endsWith(project.slug));
+      await expect(page.getByRole('navigation', { name: 'Show boards from' }).getByRole('link', { name: tab?.name, exact: true })).toHaveAttribute('aria-current', 'page');
+      await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+    });
+  }
+
+  test('a project view works without JavaScript', async ({ browser }) => {
+    const context = await browser.newContext({ javaScriptEnabled: false });
+    const page = await context.newPage();
+    await page.goto('/design/mommys-heart');
+    await expect(page.getByRole('heading', { level: 2, name: 'Case page' })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 2, name: /From asking for help/ })).toBeVisible();
+    await page.goto('/design');
+    await expect(page.getByRole('heading', { level: 2, name: 'The scan screen' })).toBeVisible();
+    await context.close();
   });
 });

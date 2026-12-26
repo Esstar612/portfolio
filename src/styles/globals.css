@@ -136,10 +136,10 @@
   .chip, .chips > li { display: inline-block; padding: 5px 13px; border: 1px solid var(--line); border-radius: 999px; background: var(--act-soft); color: var(--act); font-size: 0.8rem; font-weight: 500; line-height: 1.4 }
 
   .seg { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; border-radius: 26px; background: var(--surface); border: 1px solid var(--line) }
-  .seg button { min-height: 44px; padding: 0 16px; border: 0; border-radius: 22px; background: transparent; color: var(--ink2); font-weight: 600; font-size: 0.86rem; cursor: pointer }
-  .seg button:hover { background: var(--act-soft); color: var(--ink) }
-  .seg button:focus-visible { border-radius: 22px }
-  .seg button[aria-pressed='true'] { background: var(--act); color: var(--on-act) }
+  .seg button, .seg a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 16px; border: 0; border-radius: 22px; background: transparent; color: var(--ink2); font-weight: 600; font-size: 0.86rem; text-decoration: none; cursor: pointer }
+  .seg button:hover, .seg a:hover { background: var(--act-soft); color: var(--ink) }
+  .seg button:focus-visible, .seg a:focus-visible { border-radius: 22px }
+  .seg button[aria-pressed='true'], .seg a[aria-current='page'] { background: var(--act); color: var(--on-act) }
 
   .split { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 56px; align-items: center }
   .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 28px; align-items: start }
@@ -210,6 +210,8 @@
   .rank .lead1 .card-b { padding: 44px 40px 24px; gap: 18px; justify-content: center }
   .rank .lead1 .card-f { margin-top: 12px; justify-content: flex-start; gap: 0 28px }
   .rank .lead1 h2 { font-size: clamp(1.9rem, 3.1vw, 2.7rem); line-height: 1.15 }
+  .rank .card.small .card-f { gap: 0 10px }
+  .rank .card.small .card-f a { font-size: 0.86rem; gap: 5px }
 
   .field { display: flex; flex-direction: column; gap: 8px }
   .field label { font-weight: 600; font-size: 0.92rem }
@@ -245,7 +247,7 @@
     .case { grid-template-columns: minmax(0, 1fr); gap: 28px }
     .toc { position: static }
     .seg { display: flex }
-    .seg button { flex: 1 1 auto; padding: 0 10px }
+    .seg button, .seg a { flex: 1 1 auto; padding: 0 10px }
     .ft { margin-top: 72px; padding: 24px 0 }
     .time { grid-template-columns: minmax(0, 1fr) }
     .btn.s { padding: 0 12px; gap: 6px; font-size: 0.86rem }

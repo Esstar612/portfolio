@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { BoardFigure, ShipBoard } from '@/components/ui';
-import { CaseHeader, CaseShell, Facts, Fold, Folds, Lines, MetricTable, Part, Piece, Prose } from '@/components/case-studies/case-layout';
+import { CaseHeader, CaseShell, Facts, Fold, Folds, Lines, MetricTable, Part, Piece, Prose, designBoardsAction } from '@/components/case-studies/case-layout';
 import { ScanDemo } from '@/components/case-studies/scan-demo';
 import { SplitExplorer } from '@/components/case-studies/split-explorer';
 import type { CustomProject } from '@/data/projects';
@@ -49,7 +49,7 @@ export function TaliCaseStudy({ project }: { project: CustomProject }) {
           <CaseHeader
             title={project.title}
             lead="Split a bill from one link. Scan the receipt, everyone taps what they had, and tax, tip and payments come out exact to the cent. No accounts, no app."
-            actions={project.links.live ? [{ label: 'Split a bill', href: project.links.live }] : []}
+            actions={[...(project.links.live ? [{ label: 'Split a bill', href: project.links.live }] : []), designBoardsAction('tali')]}
             note={
               <>
                 The code is private while Tali is in beta. <Link href="/contact">Message me</Link> and I’ll walk you through it.

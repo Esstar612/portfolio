@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { Card } from '@/components/ui/project-card';
 import { Icon } from '@/components/ui/icons';
+import { boardsHref } from '@/data/design-boards';
 
 export function MoreBuilt() {
   return (
@@ -15,17 +16,19 @@ export function MoreBuilt() {
       </div>
       <div className="cards three">
         <Card
-          title="Mommy’s Heart Inc."
+          title="Mommy’s Heart"
+          href={boardsHref('mommys-heart')}
           year="2026 to now"
-          description="Building the case management system its staff use, from the design boards to the shipped screens."
+          description="Redesigning a nonprofit’s case management system and building AI summaries that a person reviews first."
+          tags={['Tailwind CSS', 'AI summaries']}
           image={{
-            src: '/images/design/mommys-heart-summary-review.webp',
-            alt: 'Board: a case summary marked pending professional review, each point tagged with the staff note it came from',
-            width: 800,
-            height: 690,
+            src: '/images/design/mommys-heart-case-card.webp',
+            alt: 'Mommy’s Heart: a case page with what needs you today',
+            width: 1200,
+            height: 750,
           }}
           imageSizes="(max-width: 980px) 100vw, 400px"
-          links={[{ label: 'See the boards', href: '/design#mommys-heart', icon: 'external' }]}
+          links={[{ label: 'Boards', href: boardsHref('mommys-heart'), icon: 'boards', iconFirst: true }]}
         />
         <Card
           title="Favorite Places"

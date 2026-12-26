@@ -1,5 +1,5 @@
 import { BoardFigure, BoardFrame, NoteTag, ShipBoard } from '@/components/ui';
-import { CaseHeader, CaseShell, Facts, Fold, Folds, MetricTable, Part, Piece, Prose } from '@/components/case-studies/case-layout';
+import { CaseHeader, CaseShell, Facts, Fold, Folds, MetricTable, Part, Piece, Prose, designBoardsAction } from '@/components/case-studies/case-layout';
 import { AskDemo } from '@/components/case-studies/ask-demo';
 import { CutoffExplorer } from '@/components/case-studies/cutoff-explorer';
 import type { CustomProject } from '@/data/projects';
@@ -46,6 +46,7 @@ export function TheNewspaperCaseStudy({ project }: { project: CustomProject }) {
   const actions = [
     ...(project.links.live ? [{ label: 'Ask a question', href: `${project.links.live}/news` }] : []),
     ...(project.links.github ? [{ label: 'Code', href: project.links.github, secondary: true, icon: 'github' as const }] : []),
+    designBoardsAction('the-newspaper'),
   ];
   return (
     <CaseShell

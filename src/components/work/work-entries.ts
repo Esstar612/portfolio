@@ -1,4 +1,5 @@
 import { projectCardLinks, type CardLink, type ShotSpec } from '@/components/ui';
+import { boardsHref, isBoardProject } from '@/data/design-boards';
 import { work } from '@/data/home-work';
 import { getProjectBySlug } from '@/data/projects';
 
@@ -76,17 +77,18 @@ const copy: Record<string, { description?: string; tags?: readonly string[]; alt
 };
 
 const currentRole: WorkEntry = {
-  title: 'Mommy’s Heart Inc.',
+  title: 'Mommy’s Heart',
+  href: boardsHref('mommys-heart'),
   year: '2026 to now',
-  description: 'My current role: building the case management system its staff use, from the design boards to the shipped screens.',
-  tags: [],
+  description: 'My current role: redesigning a nonprofit’s case management system and building AI summaries that a person reviews first.',
+  tags: ['Tailwind CSS', 'AI summaries', 'Case management'],
   image: {
-    src: '/images/design/mommys-heart-summary-review.webp',
-    alt: 'Board: a case summary marked pending professional review, each point tagged with the staff note it came from',
-    width: 800,
-    height: 690,
+    src: '/images/design/mommys-heart-case-card.webp',
+    alt: 'The case page: what needs you today, a to-do list and contacts',
+    width: 1200,
+    height: 750,
   },
-  links: [{ label: 'See the boards', href: '/design#mommys-heart', icon: 'external' }],
+  links: [{ label: 'Boards', href: boardsHref('mommys-heart'), icon: 'boards', iconFirst: true }],
 };
 
 function entryFor(slug: string): WorkEntry {
@@ -102,7 +104,9 @@ function entryFor(slug: string): WorkEntry {
     description: featured?.text ?? text.description ?? '',
     tags: featured?.tags ?? text.tags ?? [],
     image: { src: project.thumbnail, alt: text.alt },
-    links: projectCardLinks(project),
+    links: isBoardProject(slug)
+      ? [...projectCardLinks(project), { label: 'Boards', href: boardsHref(slug), icon: 'boards' as const, iconFirst: true }]
+      : projectCardLinks(project),
   };
 }
 

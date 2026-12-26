@@ -28,10 +28,15 @@ test.describe('home', () => {
 
     await page.getByRole('button', { name: 'Show design notes' }).click();
     await expect(page.getByText('Total is announced, not just shown')).toBeVisible();
-    for (const group of await page.getByRole('group', { name: /shipped screen or design board/ }).all()) {
-      await group.getByRole('button', { name: 'Design board' }).click();
-    }
-    await expect(page.getByRole('img', { name: /^Design board: / })).toHaveCount(5);
+    await expect(page.getByRole('button', { name: /Design board/ })).toHaveCount(0);
+    const boards = page.locator('section[aria-labelledby="work-title"]').getByRole('link', { name: /Design boards$/ });
+    await expect(boards).toHaveCount(4);
+    await expect(page.getByText('This one works. Type, then use the arrow keys.')).toBeVisible();
+    const ask = page.locator('section[aria-labelledby="work-title"]').getByRole('combobox');
+    await ask.focus();
+    await page.keyboard.type('rates');
+    await page.keyboard.press('ArrowDown');
+    await expect(ask).toHaveAttribute('aria-expanded', 'true');
     const { violations } = await new AxeBuilder({ page }).withTags(tags).analyze();
     expect(violations.map((v) => ({ id: v.id, targets: v.nodes.map((n) => n.target.join(' ')) }))).toEqual([]);
   });

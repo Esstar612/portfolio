@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { BoardFigure, BoardFrame, NoteTag, ShipBoard } from '@/components/ui';
-import { BarPair, CaseHeader, CaseShell, Facts, Fold, Folds, Lines, MetricTable, Part, Piece, Prose } from '@/components/case-studies/case-layout';
+import { BarPair, CaseHeader, CaseShell, Facts, Fold, Folds, Lines, MetricTable, Part, Piece, Prose, designBoardsAction } from '@/components/case-studies/case-layout';
 import type { CustomProject } from '@/data/projects';
 
 const IMG = '/images/projects/algodojo';
@@ -47,7 +47,7 @@ export function AlgoDojoCaseStudy({ project }: { project: CustomProject }) {
           <CaseHeader
             title={project.title}
             lead="Interview practice for the NeetCode 150, with GRE Quant practice beside it. It runs your Python, checks correctness and Big O, then brings each problem back until you can write it cold."
-            actions={project.links.live ? [{ label: 'Try it as a guest', href: project.links.live }] : []}
+            actions={[...(project.links.live ? [{ label: 'Try it as a guest', href: project.links.live }] : []), designBoardsAction('algodojo')]}
             note={
               <>
                 No sign-up needed. The code is private; <Link href="/contact">message me</Link> and I’ll walk you through it.

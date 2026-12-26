@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { CaseToc, type TocItem } from '@/components/case-studies/case-toc';
+import { boardsHref, type BoardProject } from '@/data/design-boards';
 import { cn } from '@/lib/utils';
 import './case.css';
 
@@ -10,7 +11,7 @@ export interface CaseAction {
   label: string;
   href: string;
   secondary?: boolean;
-  icon?: 'external' | 'github';
+  icon?: 'external' | 'github' | 'boards';
 }
 
 interface CaseHeaderProps {
@@ -18,6 +19,10 @@ interface CaseHeaderProps {
   lead: React.ReactNode;
   actions?: readonly CaseAction[];
   note?: React.ReactNode;
+}
+
+export function designBoardsAction(project: BoardProject): CaseAction {
+  return { label: 'Design boards', href: boardsHref(project), secondary: true, icon: 'boards' };
 }
 
 export function CaseHeader({ title, lead, actions = [], note }: CaseHeaderProps) {
@@ -39,7 +44,7 @@ export function CaseHeader({ title, lead, actions = [], note }: CaseHeaderProps)
                   external={/^https?:/.test(action.href)}
                   variant={action.secondary ? 'secondary' : 'primary'}
                   icon={action.icon ?? (action.secondary ? undefined : 'external')}
-                  iconFirst={action.icon === 'github'}
+                  iconFirst={action.icon === 'github' || action.icon === 'boards'}
                 >
                   {action.label}
                 </Button>

@@ -37,7 +37,7 @@ export const siteConfig = {
   },
   nav: [
     { label: 'Work', href: '/projects' },
-    { label: 'Design', href: '/design' },
+    { label: 'Design boards', href: '/design' },
     { label: 'About', href: '/about' },
     { label: 'Contact', href: '/contact' },
   ],
