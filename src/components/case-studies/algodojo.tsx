@@ -467,7 +467,7 @@ export function AlgoDojoCaseStudy({ project }: { project: CustomProject }) {
             <Heading>A faster, steadier test pipeline</Heading>
             <div className="mt-5 space-y-4 text-base leading-relaxed text-theme-fg-muted">
               <p>
-                A CI workflow now runs the type check, the unit tests, the build, the database tests on their own test project and the Playwright flows in 4 shards on every push. Next is getting its slowest database tests under their 30 second limit, so every run comes back green.
+                A CI workflow now runs the type check, the unit tests, the build, the database tests on their own test project and the Playwright flows in 4 shards on every push to main and every pull request. Next is getting its slowest database tests under their 30 second limit, so every run comes back green.
               </p>
               <p>
                 After that: a bot check on guest sign-in, the two practice games still marked Soon, and a human pass over the content the agents wrote.
