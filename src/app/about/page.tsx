@@ -8,15 +8,20 @@ import { siteConfig } from '@/data/site-config';
 export const metadata: Metadata = createMetadata({
   title: 'About',
   description:
-    'Full-stack software engineer graduating May 2026 from RPI, building production-grade web and mobile applications.',
+    'Full-stack software engineer and RPI graduate, building production-grade web and mobile applications.',
   path: '/about',
 });
 
 const timeline = [
   {
-    year: '2026',
+    year: '2026–Present',
+    title: 'Mommy\'s Heart Inc.',
+    desc: 'Building the case management system its staff use, from the design boards to the shipped screens.',
+  },
+  {
+    year: 'Summer 2026',
     title: 'Software Engineering Intern — Dandy',
-    desc: 'Product Lines team shipping features across Dandy\'s digital dental platform (React, Node.js). Incoming Summer 2026.',
+    desc: 'Product Lines team shipping features across Dandy\'s digital dental platform (React, Node.js), including a coupons admin redesign that began as my own mockups and a clickable prototype.',
   },
   {
     year: '2024–Present',
@@ -42,15 +47,18 @@ export default function AboutPage() {
           <div className="mt-10 space-y-6 text-[1rem] font-light leading-[1.8] text-theme-fg-muted">
             <p>
               I&apos;m a full-stack software engineer who cares deeply about the
-              intersection of engineering rigor and product impact. I graduate in May
+              intersection of engineering rigor and product impact. I graduated in May
               2026 from Rensselaer Polytechnic Institute with a dual major in Computer
               Science and IT/Web Sciences, plus a minor in Cognitive Science.
             </p>
             <p>
-              This summer I&apos;m joining <strong className="font-semibold text-theme-fg">Dandy</strong> as
-              a software engineering intern on the Product Lines team. I&apos;m drawn to
-              high-growth environments where engineers own the product surface they
-              touch and shipping matters.
+              I now work at <strong className="font-semibold text-theme-fg">Mommy&apos;s Heart Inc.</strong>,
+              building the system its staff use to manage cases. Before that I spent the
+              summer as a software engineering intern at{' '}
+              <strong className="font-semibold text-theme-fg">Dandy</strong> on the Product Lines team,
+              where I redesigned the coupons admin from my own mockups. I&apos;m drawn to
+              environments where engineers own the product surface they touch and
+              shipping matters.
             </p>
             <p>
               I&apos;m also an active open source contributor — I help maintain{' '}

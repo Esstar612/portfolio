@@ -14,13 +14,14 @@ export function AboutPreview() {
             <em className="text-theme-accent-soft">Product thinker</em> always.
           </h2>
           <p className="mt-6 text-[0.95rem] font-light leading-[1.8] text-theme-fg-muted">
-            Full-stack software engineer graduating May 2026 from RPI with a
+            Full-stack software engineer with an RPI degree, a
             dual major in Computer Science and IT/Web Sciences. I build and ship
             production-grade web and mobile applications across the entire stack.
           </p>
           <p className="mt-4 text-[0.95rem] font-light leading-[1.8] text-theme-fg-muted">
-            This summer, I&apos;m joining Dandy as a software engineering intern
-            on the Product Lines team.
+            I now work at Mommy&apos;s Heart Inc., building the system its staff
+            use to manage cases. Before that I interned at Dandy on the Product
+            Lines team.
           </p>
           <div className="mt-8">
             <Button href="/about" variant="secondary">
