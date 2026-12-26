@@ -12,7 +12,7 @@ const stats = [
   { value: '192', label: 'scored agent runs gate every agent deploy', note: '32 cases x 3 repetitions x 2 providers' },
   { value: '1.000', label: 'grounded, on both providers', note: 'no invented or foreign place in any gated run' },
   { value: '39%', label: 'lower Claude input cost', note: '$2.19 to $1.34 on 96 runs, from prompt caching' },
-  { value: '394', label: 'automated tests', note: '263 agent (pytest) and 131 app (Flutter)' },
+  { value: '421', label: 'automated tests', note: '290 agent (pytest) and 131 app (Flutter)' },
 ];
 
 const facts = [
@@ -59,7 +59,7 @@ const flow = [
 ];
 
 const pipeline = [
-  { job: 'pytest', detail: '263 tests, no credentials or network' },
+  { job: 'pytest', detail: '290 tests, no credentials or network' },
   { job: 'container', detail: 'build the image, check /health, a 401 without a token, and the non-root user' },
   { job: 'evals', detail: '192 agent runs in LangSmith; fails on any gate or per-provider threshold' },
   { job: 'deploy', detail: 'keyless push to Artifact Registry and Cloud Run, then a smoke check on the live URL' },
