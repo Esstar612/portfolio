@@ -107,8 +107,8 @@ export const projects: Project[] = [
     title: 'Clause Review',
     tagline: 'Six contract-clause classifiers, compared under rules written before the results existed, and a live review tool that serves the two that run locally.',
     description:
-      'A contract review aid that flags 33 clause types for a lawyer to check. Behind it: six models compared on CUAD’s lawyer-labeled contracts, scored on 124 held-out contracts with pre-registered rules and contract-level intervals, and a deployment verified to reproduce the evaluated predictions flag for flag.',
-    tags: ['Python', 'PyTorch', 'Hugging Face', 'LLM evaluation', 'Claude', 'Gemini', 'FastAPI', 'Docker', 'Cloud Run', 'GKE'],
+      'A contract review aid that flags 33 clause types for a lawyer to check. Behind it: six models compared on CUAD’s lawyer-labeled contracts, scored on 124 held-out contracts with pre-registered rules and contract-level intervals, and a deployment verified to reproduce the evaluated predictions flag for flag. In production, every review is logged to PostgreSQL with Gemini running in shadow beside the served model, and contracts are searchable in Elasticsearch and reachable by AI agents through an MCP server.',
+    tags: ['Python', 'PyTorch', 'Hugging Face', 'LLM evaluation', 'Claude', 'Gemini', 'FastAPI', 'PostgreSQL', 'Elasticsearch', 'MCP', 'React', 'Docker', 'Cloud Run', 'GKE'],
     thumbnail: '/images/projects/clause-review/results.jpg',
     featured: true,
     year: '2026',
@@ -123,8 +123,8 @@ export const projects: Project[] = [
     title: 'The Newspaper',
     tagline: 'A front page for the New York Times and the BBC that answers questions with cited sources, measured on a labelled eval before it shipped.',
     description:
-      'Ask the news a question and get an answer built only from the coverage, with every claim linked to its article. Retrieval in Pinecone, answers from Claude with citations checked in code, follow-up threads, and a related-stories cutoff chosen on labelled data. 362 unit tests, Playwright on three browser engines, and Datadog monitors that caught a real failure.',
-    tags: ['Next.js', 'TypeScript', 'RAG', 'Pinecone', 'Claude', 'MongoDB', 'Playwright', 'Vitest', 'Datadog', 'GitHub Actions', 'Vercel'],
+      'Ask the news a question and get an answer built only from the coverage, with every claim linked to its article. Retrieval in Pinecone, answers from Claude with citations checked in code, follow-up threads, and a related-stories cutoff chosen on labelled data. Readers can sign in with GitHub to sync a watchlist, and every expired article is archived to S3 before it is deleted. Playwright on three browser engines, an AI review on every pull request, and Datadog monitors that caught a real failure.',
+    tags: ['Next.js', 'TypeScript', 'RAG', 'Pinecone', 'Claude', 'MongoDB', 'Auth.js', 'AWS S3', 'Playwright', 'Vitest', 'Datadog', 'GitHub Actions', 'Vercel'],
     thumbnail: '/images/projects/newspaper/home.jpg',
     featured: true,
     year: '2026',
@@ -139,8 +139,8 @@ export const projects: Project[] = [
     title: 'Favorite Places',
     tagline: 'Save the places you love, then ask a tool-calling agent to plan an outing from them. Every agent deploy is gated on 192 scored eval runs.',
     description:
-      'A Flutter app for Android and the web, rebuilt around an outing planner: a Python agent on FastAPI and LangGraph that runs on Claude or GPT behind one provider interface, reads only your own saved places, asks one clarifying question when a request is vague, and shows every tool call it made. An eval suite in LangSmith scores tool use and answers on both providers before every agent deploy.',
-    tags: ['Flutter', 'Python', 'LangGraph', 'FastAPI', 'LangSmith', 'Claude', 'OpenAI', 'Gemini', 'Firebase', 'Cloud Run', 'GitHub Actions'],
+      'A Flutter app for Android and the web, rebuilt around an outing planner: a Python agent on FastAPI and LangGraph that runs on Claude or GPT behind one provider interface, reads only your own saved places, checks their live hours with web search on Claude, asks one clarifying question when a request is vague, and shows every tool call it made. An eval suite in LangSmith scores tool use and answers on both providers before every agent deploy.',
+    tags: ['Flutter', 'Python', 'LangGraph', 'FastAPI', 'LangSmith', 'Claude', 'OpenAI', 'Gemini', 'Firebase', 'Cloud Run', 'Terraform', 'GitHub Actions'],
     thumbnail: '/images/projects/favorite-places/v2-cover.jpg',
     featured: true,
     year: '2026',

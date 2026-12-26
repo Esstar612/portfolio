@@ -41,7 +41,7 @@ const pipeline = [
   { step: 'Check', body: 'The engine reconciles the items against the printed total and suggests the fix. A receipt that does not add up cannot be shared.' },
   { step: 'Claim', body: 'Everyone opens one link and taps what they had. Items can be shared, and every phone updates live.' },
   { step: 'Divide', body: 'Tax and tip follow what each person ordered, in integer cents with largest-remainder rounding, so shares sum to the receipt exactly.' },
-  { step: 'Settle', body: 'A planner turns balances into the fewest payments and keeps any payment someone has already acted on fixed.' },
+  { step: 'Settle', body: 'A planner turns balances into the fewest payments and keeps any payment someone has already acted on fixed. The whole group exports to Excel or Google Sheets.' },
 ];
 
 const hard = [
@@ -126,6 +126,7 @@ const buildSteps = [
   'Engineering then ran as parallel workstreams, one agent per git worktree and branch (payments, authorization, AI, identity, observability, QA), coordinated by a shared rulebook and a tracker, merged and checked by an independent QA pass.',
   'QA merges added “expected-fail” tests that pinned open defects until they were fixed. 18 fast-check properties check the money engine; race tests pin concurrency bugs.',
   'CI on every push runs typecheck, lint, the Vitest suite against Postgres 18, a production build and a production-server smoke test. The build fails if a migration is missing or a production setting is malformed.',
+  'Growth is measured, not guessed: search landing pages for splitting the bill, split expenses, roommates and trips each lead with the action that search implies, and every start is credited to the first page the browser landed on that day, so the stats page shows each landing page’s start rate.',
   'Operations are written down: eight runbooks for AI spend, backups, deletion, rollback, environment isolation, incidents, key separation and migration safety. 100% uptime over the last 30 days, checked every 5 minutes.',
 ];
 

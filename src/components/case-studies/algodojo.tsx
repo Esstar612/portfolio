@@ -413,6 +413,11 @@ export function AlgoDojoCaseStudy({ project }: { project: CustomProject }) {
                 </div>
               ))}
             </div>
+
+            <h3 className="mt-12 text-sm font-semibold text-theme-fg">The code editor loads only where you code</h3>
+            <p className="mt-2 text-sm leading-relaxed text-theme-fg-muted">
+              Home and Training used to warm the Monaco editor in the background, so every visit downloaded about 1.2 MB of editor files that flashcard and GRE visitors never use. Now only the Battle warms it, during the problem brief, so it is usually ready by the time the clock starts. Measured on a local production build with 4x CPU slowdown, medians of 5 cold loads: Home went from 1,318 kB of JavaScript transferred to 228 kB, total blocking time from 390 ms to 37 ms, and largest contentful paint from 3.3 s to 0.5 s. A Playwright test fails if Home or Training fetches an editor file.
+            </p>
           </div>
 
           <div>

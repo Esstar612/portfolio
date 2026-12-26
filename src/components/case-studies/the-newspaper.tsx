@@ -22,7 +22,7 @@ const stats = [
 const facts = [
   { label: 'Role', value: 'Solo: ingestion, search, the answer pipeline, evaluation, interface, tests, CI and monitoring' },
   { label: 'Data', value: 'Eleven New York Times and BBC RSS feeds, about 120 to 210 new articles a day, kept for a year' },
-  { label: 'Built with', value: 'Next.js 16, TypeScript, MongoDB Atlas, Pinecone, Claude Sonnet 5.5, Vitest, Playwright, GitHub Actions, Datadog, Vercel' },
+  { label: 'Built with', value: 'Next.js 16, TypeScript, MongoDB Atlas, Pinecone, Claude Sonnet 5.5, Auth.js, Amazon S3, Vitest, Playwright, GitHub Actions, Claude Code, Datadog, Vercel' },
   { label: 'Record', value: '29 September to 4 October 2026: 26 merged pull requests, every feature planned and reviewed before code' },
 ];
 
@@ -79,6 +79,7 @@ const pages = [
       'Ten stocks from marketdata.app. Quotes are cached for five minutes on the server and in the browser, so a return visit shows prices at once and refreshes them in the background.',
       'When the provider fails, the page shows the last known prices under a banner, or a retry button when there are none. The chart reads stored history, so it keeps working.',
       'One month to one year of price history, saved to MongoDB by a nightly job. Prices convert to any currency Frankfurter lists.',
+      'Readers can remove or add any of the ten symbols. Signed out, the list is saved on the device; signed in with GitHub, it follows the account, and a device’s saved list is merged in the first time it signs in.',
       'Four Playwright flows, including a quote outage that must leave the chart on screen.',
     ],
   },
@@ -430,6 +431,9 @@ export function TheNewspaperCaseStudy({ project }: { project: CustomProject }) {
                 The market data provider allows one IP per account and does not support serverless hosting, so a nightly job fetches price history in one sequential run and every chart reads MongoDB. Cleanup refuses to delete when nothing new has arrived for 48 hours, so a broken feed cannot empty the site.
               </p>
               <p>
+                Before cleanup deletes an article past its year, it writes the full record to Amazon S3, and only articles whose upload succeeded are deleted. A failed upload keeps the article for the next night and reports the run as failed to Datadog. The upload signs in through Vercel OIDC to an IAM role that can only write to the archive, so no AWS key is stored.
+              </p>
+              <p>
                 Every cron run and every question reports to Datadog, and seven monitors are kept as code. One caught a real failure: the provider refused the nightly price job for all ten symbols. The job now logs the reason per symbol, and later runs recovered.
               </p>
             </div>
@@ -443,7 +447,8 @@ export function TheNewspaperCaseStudy({ project }: { project: CustomProject }) {
                 'Every feature started as a written plan. A separate reviewer agent checked it against the code, and nothing was built until it approved, often after two or three rounds. Two of the six failures above were caught there; the eval and browser checks found the rest.',
                 'Tests came first and were seen failing. Before a change shipped, its key guards were removed on purpose to prove a test would fail without them.',
                 '362 unit tests across 28 files with Vitest, React Testing Library and MSW, which stands in for every outside API. 22 Playwright flows run against a production build and a seeded MongoDB, and fail if any request leaves the site.',
-                'GitHub Actions runs the type check, lint, unit tests and the Playwright suite on Chromium, Firefox and an iPhone profile for every pull request. A second model reviews each diff against the plan before it ships.',
+                'Claude Code hooks run as the code is written: each edited file is linted, edits to env files and keys are blocked, and the type check and related tests run before a turn ends. A second model reviews each diff against the plan before it is committed.',
+                'GitHub Actions runs the type check, lint, unit tests and the Playwright suite on Chromium, Firefox and an iPhone profile for every pull request, and Claude reviews each one against the project rules and its plan, posting findings as inline comments.',
                 'A dated build log records every figure, decision and mistake, including the ones on this page.',
               ].map((item) => (
                 <li key={item} className="flex items-start gap-3 text-sm leading-relaxed text-theme-fg-muted">

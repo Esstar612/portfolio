@@ -17,7 +17,7 @@ const stats = [
 
 const facts = [
   { label: 'Role', value: 'Solo: product, design, app, backend, agent, evals, infrastructure' },
-  { label: 'Built with', value: 'Flutter, Python, FastAPI, LangGraph, LangSmith, Node.js, Firebase, Cloud Run' },
+  { label: 'Built with', value: 'Flutter, Python, FastAPI, LangGraph, LangSmith, Node.js, Firebase, Cloud Run, Terraform' },
   { label: 'Models', value: 'Claude Sonnet 5 for the agent in production, GPT-6 Sol alongside it in evals, Gemini 2.5 Flash-Lite on Vertex AI for notes, tags and search' },
   { label: 'Shipped', value: '101 merged pull requests, split into small stacked PRs' },
 ];
@@ -31,12 +31,12 @@ const pillars = [
   {
     kicker: 'The agent',
     title: 'An outing planner that only uses your own places',
-    body: 'A Python service on FastAPI and LangGraph. Three tools search, read and route your saved places. The same graph runs on Claude or GPT behind one provider interface, and every answer lists the tool calls behind it.',
+    body: 'A Python service on FastAPI and LangGraph. Three tools search, read and route your saved places, and on Claude, Anthropic’s web search checks their live hours and events. The same graph runs on Claude or GPT behind one provider interface, and every answer lists the tool calls behind it.',
   },
   {
     kicker: 'The platform',
     title: 'Evals, deploys and credentials treated as product work',
-    body: 'Every agent deploy waits on a LangSmith eval suite across both providers. CI deploys authenticate through Workload Identity Federation, the backend moved to Vertex AI on its own service account, and no service account key remains in the project.',
+    body: 'Every agent deploy waits on a LangSmith eval suite across both providers. CI deploys authenticate through Workload Identity Federation, the backend moved to Vertex AI on its own service account, no service account key remains in the project, and Terraform now describes the Google Cloud and Firebase setup.',
   },
 ];
 
@@ -51,11 +51,11 @@ const tour = [
 
 const flow = [
   { step: 'Verify', body: 'The Firebase ID token is verified. The uid comes only from that token and reaches the tools through LangGraph runtime context, so it never appears in the model prompt, tool arguments or traces.' },
-  { step: 'Plan with tools', body: 'The model loops over three tools: search_places (short rows, no notes), get_place_details (notes and summary) and plan_route (keeps the order asked for). A good answer needs more than one call.' },
+  { step: 'Plan with tools', body: 'The model loops over three tools: search_places (short rows, no notes), get_place_details (notes and summary) and plan_route (keeps the order asked for). A good answer needs more than one call. On Claude, Anthropic’s server-side web search can also check a saved place’s hours or what is on, at most three searches a request.' },
   { step: 'Finalize', body: 'A structured-output step returns the stops, a reason for each, whether it is an itinerary or a set of options, and a confidence from 0 to 1.' },
   { step: 'Ask or answer', body: 'Below the provider’s calibrated threshold, the agent returns one clarifying question and no places. A clarified request never asks again.' },
   { step: 'Fallback', body: 'If the draft recommends a place the model never read, or an itinerary with no route, a graph step reads and routes it directly, then finalizes once more. It can drop places but never add them.' },
-  { step: 'Ground and log', body: 'Every recommended ID is checked against what the tools actually returned for this user. Anything else is dropped and logged. One JSON line per run goes to Cloud Run with tool calls and IDs, never notes or the uid.' },
+  { step: 'Ground and log', body: 'Every recommended ID is checked against what the tools actually returned for this user. Anything else is dropped and logged. A live detail from the web is kept only if its link came back from a search, and it shows its source. One JSON line per run goes to Cloud Run with tool calls and IDs, never notes or the uid.' },
 ];
 
 const pipeline = [
@@ -440,6 +440,7 @@ export function FavoritePlacesCaseStudy({ project }: { project: CustomProject })
                 'Across every gated deploy, neither model recommended a place the user had not saved or that belonged to someone else.',
                 'Turning on Anthropic prompt caching cut the eval suite’s Claude input cost from $2.19 to $1.34 on the same 96 runs, with every quality gate still passing.',
                 'No service account keys remain: CI deploys use Workload Identity Federation, and both services use their own service accounts.',
+                'The cloud setup, first built by hand, is now Terraform: import blocks adopted 59 live resources, from APIs and IAM to Cloud Run, Firestore rules and the budget, without recreating any, and CI checks the code with fmt and validate.',
               ].map((r) => (
                 <li key={r} className="flex items-start gap-3 text-sm leading-relaxed text-theme-fg-muted">
                   <span className="mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-theme-accent" />
@@ -449,7 +450,7 @@ export function FavoritePlacesCaseStudy({ project }: { project: CustomProject })
             </ul>
             <p className="mt-8 text-sm font-semibold text-theme-fg">Next</p>
             <p className="mt-2 text-sm leading-relaxed text-theme-fg-muted">
-              An LLM judge for note faithfulness, since the deterministic scorers cannot catch a reason that bends a note (a &ldquo;long, slow lunch&rdquo; presented as dinner). Pooling several eval runs to tighten thresholds, which today come from one run each. And measuring caching on production traffic, which is not traced today because it reads real users&rsquo; notes.
+              An LLM judge for note faithfulness, since the deterministic scorers cannot catch a reason that bends a note (a &ldquo;long, slow lunch&rdquo; presented as dinner). Pooling several eval runs to tighten thresholds, which today come from one run each. Measuring caching on production traffic, which is not traced today because it reads real users&rsquo; notes. And running the six web search eval cases, which score when the agent searches and whether it cites its sources; the deploy gate runs with web search off, so they have no scores yet.
             </p>
           </div>
         </div>
