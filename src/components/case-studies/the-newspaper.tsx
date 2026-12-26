@@ -434,7 +434,7 @@ export function TheNewspaperCaseStudy({ project }: { project: CustomProject }) {
                 Before cleanup deletes an article past its year, it writes the full record to Amazon S3, and only articles whose upload succeeded are deleted. A failed upload keeps the article for the next night and reports the run as failed to Datadog. The upload signs in through Vercel OIDC to an IAM role that can only write to the archive, so no AWS key is stored.
               </p>
               <p>
-                Every cron run and every question reports to Datadog, and seven monitors are kept as code. One caught a real failure: the provider refused the nightly price job for all ten symbols. The job now logs the reason per symbol, and later runs recovered. When the Datadog trial ended, alerting moved to UptimeRobot: each nightly job records its last run, and a health endpoint that checks every job and the archive is watched every five minutes.
+                Every cron run and every question reports to Datadog, and eight monitors are kept as code. One caught a real failure: the provider refused the nightly price job for all ten symbols. The job now logs the reason per symbol, and later runs recovered. When the Datadog trial ended, alerting moved to UptimeRobot: each nightly job records its last run, and a health endpoint that checks every job and the archive is watched every five minutes.
               </p>
             </div>
           </div>
