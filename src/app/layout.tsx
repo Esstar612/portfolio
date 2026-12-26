@@ -101,9 +101,17 @@ export default function RootLayout({
             }}
             aria-hidden
           />
+          <a
+            href="#main"
+            className="sr-only rounded-full bg-theme-accent px-5 py-2.5 text-sm font-semibold text-theme-bg focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[1000]"
+          >
+            Skip to content
+          </a>
           <div className="relative z-[1] flex min-h-screen flex-col">
             <Header />
-            <main className="flex-1">{children}</main>
+            <main id="main" tabIndex={-1} className="flex-1 focus:outline-none">
+              {children}
+            </main>
             <Footer />
           </div>
         </ThemeProvider>

@@ -157,7 +157,7 @@ const incidents = [
 
 function Eyebrow({ n, children }: { n: string; children: React.ReactNode }) {
   return (
-    <p className="mb-3 flex items-center gap-3 text-[0.7rem] font-semibold uppercase tracking-[0.12em] text-theme-accent">
+    <p className="mb-3 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.12em] text-theme-accent">
       <span className="font-mono text-theme-fg-dim">{n}</span>
       {children}
     </p>
@@ -193,7 +193,7 @@ export function FavoritePlacesCaseStudy({ project }: { project: CustomProject })
           <ArrowLeft className="h-3.5 w-3.5" /> All Projects
         </Link>
 
-        <p className="mb-3 text-[0.7rem] font-medium uppercase tracking-[0.1em] text-theme-accent">{project.year}</p>
+        <p className="mb-3 text-xs font-medium uppercase tracking-[0.1em] text-theme-accent">{project.year}</p>
         <h1 className="font-display text-3xl font-normal tracking-tight text-theme-fg md:text-4xl lg:text-5xl">{project.title}</h1>
         <p className="mt-4 max-w-2xl text-lg text-theme-fg-muted">{project.tagline}</p>
 
@@ -243,7 +243,7 @@ export function FavoritePlacesCaseStudy({ project }: { project: CustomProject })
           <dl className="grid gap-x-8 gap-y-5 sm:grid-cols-2">
             {facts.map((f) => (
               <div key={f.label}>
-                <dt className="text-[0.7rem] font-semibold uppercase tracking-[0.1em] text-theme-fg-dim">{f.label}</dt>
+                <dt className="text-xs font-semibold uppercase tracking-[0.1em] text-theme-fg-dim">{f.label}</dt>
                 <dd className="mt-1 text-sm leading-relaxed text-theme-fg-muted">{f.value}</dd>
               </div>
             ))}
@@ -268,7 +268,7 @@ export function FavoritePlacesCaseStudy({ project }: { project: CustomProject })
             <div className="mt-6 grid gap-4 md:grid-cols-3">
               {pillars.map((p) => (
                 <div key={p.kicker} className={card} style={cardStyle}>
-                  <p className="text-[0.7rem] font-semibold uppercase tracking-[0.1em] text-theme-accent">{p.kicker}</p>
+                  <p className="text-xs font-semibold uppercase tracking-[0.1em] text-theme-accent">{p.kicker}</p>
                   <h3 className="mt-2 text-sm font-semibold leading-snug text-theme-fg">{p.title}</h3>
                   <p className="mt-3 text-sm leading-relaxed text-theme-fg-muted">{p.body}</p>
                 </div>
@@ -364,10 +364,10 @@ export function FavoritePlacesCaseStudy({ project }: { project: CustomProject })
               ))}
             </div>
 
-            <div className="mt-8 overflow-x-auto rounded-2xl" style={{ border: '1px solid var(--color-border)' }}>
+            <div tabIndex={0} className="mt-8 overflow-x-auto rounded-2xl" style={{ border: '1px solid var(--color-border)' }}>
               <table className="w-full min-w-[480px] text-left text-sm">
                 <thead>
-                  <tr className="text-[0.7rem] uppercase tracking-[0.08em] text-theme-fg-dim" style={{ background: 'var(--color-bg-elevated)' }}>
+                  <tr className="text-xs uppercase tracking-[0.08em] text-theme-fg-dim" style={{ background: 'var(--color-bg-elevated)' }}>
                     <th className="px-4 py-3 font-semibold">Scorer</th>
                     <th className="px-4 py-3 font-semibold">Claude</th>
                     <th className="px-4 py-3 font-semibold">GPT</th>

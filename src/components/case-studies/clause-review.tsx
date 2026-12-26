@@ -224,7 +224,7 @@ const decisions = [
 
 function Eyebrow({ n, children }: { n: string; children: React.ReactNode }) {
   return (
-    <p className="mb-3 flex items-center gap-3 text-[0.7rem] font-semibold uppercase tracking-[0.12em] text-theme-accent">
+    <p className="mb-3 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.12em] text-theme-accent">
       <span className="font-mono text-theme-fg-dim">{n}</span>
       {children}
     </p>
@@ -291,7 +291,7 @@ function IntervalChart() {
                 <Interval key={sr.key} value={r[sr.key]} color={sr.color} label={`${r.model}, ${sr.label}`} />
               ))}
             </div>
-            <span className="hidden text-right font-mono text-[0.7rem] leading-[1.35rem] text-theme-fg-muted sm:block">
+            <span className="hidden text-right font-mono text-xs leading-[1.35rem] text-theme-fg-muted sm:block">
               {r.test[0].toFixed(4)}
               <br />
               {r.shift[0].toFixed(4)}
@@ -301,7 +301,7 @@ function IntervalChart() {
       </div>
       <div className="mt-3 grid grid-cols-[6.5rem_1fr] gap-3 sm:grid-cols-[8.5rem_1fr_6.5rem]">
         <span />
-        <div className="relative h-4 font-mono text-[0.65rem] text-theme-fg-dim">
+        <div className="relative h-4 font-mono text-xs text-theme-fg-dim">
           {TICKS.map((t) => (
             <span key={t} className="absolute -translate-x-1/2" style={{ left: pos(t) }}>
               {t.toFixed(1)}
@@ -335,7 +335,7 @@ export function ClauseReviewCaseStudy({ project }: { project: CustomProject }) {
           <ArrowLeft className="h-3.5 w-3.5" /> All Projects
         </Link>
 
-        <p className="mb-3 text-[0.7rem] font-medium uppercase tracking-[0.1em] text-theme-accent">{project.year}</p>
+        <p className="mb-3 text-xs font-medium uppercase tracking-[0.1em] text-theme-accent">{project.year}</p>
         <h1 className="font-display text-3xl font-normal tracking-tight text-theme-fg md:text-4xl lg:text-5xl">{project.title}</h1>
         <p className="mt-4 max-w-2xl text-lg text-theme-fg-muted">{project.tagline}</p>
 
@@ -393,7 +393,7 @@ export function ClauseReviewCaseStudy({ project }: { project: CustomProject }) {
           <dl className="grid gap-x-8 gap-y-5 sm:grid-cols-2">
             {facts.map((f) => (
               <div key={f.label}>
-                <dt className="text-[0.7rem] font-semibold uppercase tracking-[0.1em] text-theme-fg-dim">{f.label}</dt>
+                <dt className="text-xs font-semibold uppercase tracking-[0.1em] text-theme-fg-dim">{f.label}</dt>
                 <dd className="mt-1 text-sm leading-relaxed text-theme-fg-muted">{f.value}</dd>
               </div>
             ))}
@@ -442,7 +442,7 @@ export function ClauseReviewCaseStudy({ project }: { project: CustomProject }) {
             <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {models.map((m) => (
                 <div key={m.name} className={card} style={cardStyle}>
-                  <p className="text-[0.7rem] font-semibold uppercase tracking-[0.1em] text-theme-accent">{m.kind}</p>
+                  <p className="text-xs font-semibold uppercase tracking-[0.1em] text-theme-accent">{m.kind}</p>
                   <h3 className="mt-2 text-sm font-semibold text-theme-fg">{m.name}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-theme-fg-muted">{m.note}</p>
                 </div>
@@ -485,10 +485,10 @@ export function ClauseReviewCaseStudy({ project }: { project: CustomProject }) {
             </Deeper>
 
             <Deeper summary="All scores, both metrics, with intervals">
-              <div className="-mx-1 overflow-x-auto">
+              <div tabIndex={0} className="-mx-1 overflow-x-auto">
                 <table className="w-full min-w-[640px] text-left text-xs">
                   <thead>
-                    <tr className="text-[0.65rem] uppercase tracking-[0.08em] text-theme-fg-dim">
+                    <tr className="text-xs uppercase tracking-[0.08em] text-theme-fg-dim">
                       <th scope="col" className="py-2 pr-3 font-semibold">Model</th>
                       <th scope="col" className="py-2 pr-3 font-semibold">Test macro-F1</th>
                       <th scope="col" className="py-2 pr-3 font-semibold">Test micro-F1</th>
@@ -584,10 +584,10 @@ export function ClauseReviewCaseStudy({ project }: { project: CustomProject }) {
               <p className="text-center font-mono text-xs text-theme-fg-dim">same image digest, deployed once to GKE Autopilot for the check</p>
             </div>
 
-            <div className="mt-8 overflow-x-auto rounded-2xl" style={{ border: '1px solid var(--color-border)' }}>
+            <div tabIndex={0} className="mt-8 overflow-x-auto rounded-2xl" style={{ border: '1px solid var(--color-border)' }}>
               <table className="w-full min-w-[560px] text-left text-sm">
                 <thead>
-                  <tr className="text-[0.7rem] uppercase tracking-[0.08em] text-theme-fg-dim" style={{ background: 'var(--color-bg-elevated)' }}>
+                  <tr className="text-xs uppercase tracking-[0.08em] text-theme-fg-dim" style={{ background: 'var(--color-bg-elevated)' }}>
                     <th scope="col" className="px-4 py-3 font-semibold">Model</th>
                     <th scope="col" className="px-4 py-3 font-semibold">Setting</th>
                     <th scope="col" className="px-4 py-3 font-semibold">Flags checked</th>

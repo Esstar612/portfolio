@@ -158,7 +158,7 @@ const decisions = [
 
 function Eyebrow({ n, children }: { n: string; children: React.ReactNode }) {
   return (
-    <p className="mb-3 flex items-center gap-3 text-[0.7rem] font-semibold uppercase tracking-[0.12em] text-theme-accent">
+    <p className="mb-3 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.12em] text-theme-accent">
       <span className="font-mono text-theme-fg-dim">{n}</span>
       {children}
     </p>
@@ -192,7 +192,7 @@ function FollowupChart() {
               { name: 'MRR@8', value: f.mrr },
             ].map((m) => (
               <div key={m.name} className="mt-2 grid grid-cols-[4.5rem_1fr_3rem] items-center gap-3">
-                <span className="text-[0.7rem] text-theme-fg-muted">{m.name}</span>
+                <span className="text-xs text-theme-fg-muted">{m.name}</span>
                 <div className="h-2 rounded-full" style={{ background: 'var(--color-bg-elevated)' }}>
                   <div
                     className="h-2 rounded-full"
@@ -222,7 +222,7 @@ export function TheNewspaperCaseStudy({ project }: { project: CustomProject }) {
           <ArrowLeft className="h-3.5 w-3.5" /> All Projects
         </Link>
 
-        <p className="mb-3 text-[0.7rem] font-medium uppercase tracking-[0.1em] text-theme-accent">{project.year}</p>
+        <p className="mb-3 text-xs font-medium uppercase tracking-[0.1em] text-theme-accent">{project.year}</p>
         <h1 className="font-display text-3xl font-normal tracking-tight text-theme-fg md:text-4xl lg:text-5xl">{project.title}</h1>
         <p className="mt-4 max-w-2xl text-lg text-theme-fg-muted">{project.tagline}</p>
 
@@ -283,7 +283,7 @@ export function TheNewspaperCaseStudy({ project }: { project: CustomProject }) {
           <dl className="grid gap-x-8 gap-y-5 sm:grid-cols-2">
             {facts.map((f) => (
               <div key={f.label}>
-                <dt className="text-[0.7rem] font-semibold uppercase tracking-[0.1em] text-theme-fg-dim">{f.label}</dt>
+                <dt className="text-xs font-semibold uppercase tracking-[0.1em] text-theme-fg-dim">{f.label}</dt>
                 <dd className="mt-1 text-sm leading-relaxed text-theme-fg-muted">{f.value}</dd>
               </div>
             ))}
@@ -306,7 +306,7 @@ export function TheNewspaperCaseStudy({ project }: { project: CustomProject }) {
                 <Shot src={p.src} alt={p.alt} sizes="(max-width: 768px) 100vw, 680px" />
               </div>
               <div>
-                <p className="font-mono text-[0.7rem] text-theme-fg-dim">{String(i + 1).padStart(2, '0')} / 04</p>
+                <p className="font-mono text-xs text-theme-fg-dim">{String(i + 1).padStart(2, '0')} / 04</p>
                 <h3 className="mt-1 font-display text-2xl text-theme-fg">{p.title}</h3>
                 <p className="mt-2 text-base text-theme-fg">{p.summary}</p>
                 <ul className="mt-4 space-y-2.5">
@@ -344,7 +344,7 @@ export function TheNewspaperCaseStudy({ project }: { project: CustomProject }) {
             <ol className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {pipeline.map((p, i) => (
                 <li key={p.step} className={card} style={i === 4 ? { ...cardStyle, borderColor: 'var(--color-accent)' } : cardStyle}>
-                  <p className="font-mono text-[0.7rem] text-theme-fg-dim">{String(i + 1).padStart(2, '0')}</p>
+                  <p className="font-mono text-xs text-theme-fg-dim">{String(i + 1).padStart(2, '0')}</p>
                   <h3 className="mt-1 text-sm font-semibold text-theme-fg">{p.step}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-theme-fg-muted">{p.body}</p>
                 </li>
@@ -362,11 +362,11 @@ export function TheNewspaperCaseStudy({ project }: { project: CustomProject }) {
               The eval runs on a 1,027-article snapshot of production and 40 questions: 32 with the articles that answer them labelled, and 8 the snapshot cannot answer. Search is scored on its own, then answers are scored for citation precision, honest refusals and a blind rubric graded by Claude Opus 5.5.
             </p>
 
-            <div className="mt-8 overflow-x-auto rounded-2xl" style={{ border: '1px solid var(--color-border)' }}>
+            <div tabIndex={0} className="mt-8 overflow-x-auto rounded-2xl" style={{ border: '1px solid var(--color-border)' }}>
               <table className="w-full min-w-[480px] text-left text-sm">
                 <caption className="sr-only">Answer model comparison</caption>
                 <thead>
-                  <tr className="text-[0.7rem] uppercase tracking-[0.08em] text-theme-fg-dim" style={{ background: 'var(--color-bg-elevated)' }}>
+                  <tr className="text-xs uppercase tracking-[0.08em] text-theme-fg-dim" style={{ background: 'var(--color-bg-elevated)' }}>
                     <th scope="col" className="px-4 py-3 font-semibold">Measure</th>
                     <th scope="col" className="px-4 py-3 font-semibold">Sonnet 5</th>
                     <th scope="col" className="px-4 py-3 font-semibold text-theme-accent">Sonnet 5.5, shipped</th>

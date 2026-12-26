@@ -89,10 +89,10 @@ export default function AboutPage() {
             {timeline.map((item, i) => (
               <div
                 key={i}
-                className="flex gap-6 rounded-2xl p-5 transition-all duration-300"
+                className="flex gap-6 rounded-2xl p-5 transition duration-300"
                 style={{ border: '1px solid var(--color-border)' }}
               >
-                <span className="shrink-0 text-[0.7rem] font-medium uppercase tracking-[0.1em] text-theme-accent">
+                <span className="shrink-0 text-xs font-medium uppercase tracking-[0.1em] text-theme-accent">
                   {item.year}
                 </span>
                 <div>

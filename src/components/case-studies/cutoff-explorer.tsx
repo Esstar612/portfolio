@@ -12,7 +12,7 @@ const TICKS = [0, 0.2, 0.4, 0.6, 0.8];
 const rows = [
   { key: 'gold' as const, label: 'Labelled answers', note: 'articles a person marked as answering the question', color: 'var(--color-accent)' },
   { key: 'other' as const, label: 'Everything else', note: 'the other articles in each top 8', color: 'var(--color-fg-muted)' },
-  { key: 'unanswerable' as const, label: 'No answer exists', note: 'top hit for each question the archive cannot answer', color: '#d9895b' },
+  { key: 'unanswerable' as const, label: 'No answer exists', note: 'top hit for each question the archive cannot answer', color: 'var(--color-warn)' },
 ];
 
 function Strip({ values, color, cutoff }: { values: number[]; color: string; cutoff: number }) {
@@ -75,7 +75,7 @@ export function CutoffExplorer() {
           <div key={r.key} className="grid gap-x-4 sm:grid-cols-[11rem_1fr]">
             <div className="pt-2">
               <p className="text-xs font-semibold text-theme-fg">{r.label}</p>
-              <p className="text-[0.7rem] leading-snug text-theme-fg-muted">{r.note}</p>
+              <p className="text-xs leading-snug text-theme-fg-muted">{r.note}</p>
             </div>
             <div className="relative">
               <span
@@ -89,7 +89,7 @@ export function CutoffExplorer() {
         ))}
         <div className="grid gap-x-4 sm:grid-cols-[11rem_1fr]">
           <span />
-          <div className="relative h-4 font-mono text-[0.65rem] text-theme-fg-dim" aria-hidden>
+          <div className="relative h-4 font-mono text-xs text-theme-fg-dim" aria-hidden>
             {TICKS.map((t) => (
               <span key={t} className="absolute -translate-x-1/2" style={{ left: pos(t) }}>
                 {t.toFixed(1)}
@@ -102,7 +102,7 @@ export function CutoffExplorer() {
       <dl className="mt-6 grid gap-3 sm:grid-cols-3" aria-live="polite">
         {rows.map((r) => (
           <div key={r.key} className="rounded-xl px-4 py-3" style={{ background: 'var(--color-bg-elevated)' }}>
-            <dt className="text-[0.7rem] font-semibold uppercase tracking-[0.08em] text-theme-fg-dim">{r.label}</dt>
+            <dt className="text-xs font-semibold uppercase tracking-[0.08em] text-theme-fg-dim">{r.label}</dt>
             <dd className="mt-1 font-mono text-lg text-theme-fg">
               {kept(r.key)} <span className="text-sm text-theme-fg-muted">of {cutoffData[r.key].length} kept</span>
             </dd>

@@ -12,7 +12,7 @@ export function Footer() {
           &copy; {currentYear} {siteConfig.name}
         </p>
 
-        <nav className="flex items-center gap-6">
+        <nav aria-label="Footer" className="flex items-center gap-6">
           {siteConfig.nav.map((link) => (
             <Link
               key={link.href}

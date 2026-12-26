@@ -169,7 +169,7 @@ const practices = [
 
 function Eyebrow({ n, children }: { n: string; children: React.ReactNode }) {
   return (
-    <p className="mb-3 flex items-center gap-3 text-[0.7rem] font-semibold uppercase tracking-[0.12em] text-theme-accent">
+    <p className="mb-3 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.12em] text-theme-accent">
       <span className="font-mono text-theme-fg-dim">{n}</span>
       {children}
     </p>
@@ -216,7 +216,7 @@ export function AlgoDojoCaseStudy({ project }: { project: CustomProject }) {
           <ArrowLeft className="h-3.5 w-3.5" /> All Projects
         </Link>
 
-        <p className="mb-3 text-[0.7rem] font-medium uppercase tracking-[0.1em] text-theme-accent">{project.year}</p>
+        <p className="mb-3 text-xs font-medium uppercase tracking-[0.1em] text-theme-accent">{project.year}</p>
         <h1 className="font-display text-3xl font-normal tracking-tight text-theme-fg md:text-4xl lg:text-5xl">{project.title}</h1>
         <p className="mt-4 max-w-2xl text-lg text-theme-fg-muted">{project.tagline}</p>
 
@@ -275,7 +275,7 @@ export function AlgoDojoCaseStudy({ project }: { project: CustomProject }) {
           <dl className="grid gap-x-8 gap-y-5 sm:grid-cols-2">
             {facts.map((f) => (
               <div key={f.label}>
-                <dt className="text-[0.7rem] font-semibold uppercase tracking-[0.1em] text-theme-fg-dim">{f.label}</dt>
+                <dt className="text-xs font-semibold uppercase tracking-[0.1em] text-theme-fg-dim">{f.label}</dt>
                 <dd className="mt-1 text-sm leading-relaxed text-theme-fg-muted">{f.value}</dd>
               </div>
             ))}
@@ -298,7 +298,7 @@ export function AlgoDojoCaseStudy({ project }: { project: CustomProject }) {
                 <Shot src={p.src} alt={p.alt} sizes="(max-width: 768px) 100vw, 680px" />
               </div>
               <div>
-                <p className="font-mono text-[0.7rem] text-theme-fg-dim">{String(i + 1).padStart(2, '0')} / 04</p>
+                <p className="font-mono text-xs text-theme-fg-dim">{String(i + 1).padStart(2, '0')} / 04</p>
                 <h3 className="mt-1 font-display text-2xl text-theme-fg">{p.title}</h3>
                 <p className="mt-2 text-base text-theme-fg">{p.summary}</p>
                 <ul className="mt-4 space-y-2.5">
@@ -338,7 +338,7 @@ export function AlgoDojoCaseStudy({ project }: { project: CustomProject }) {
             <ol className="mt-8 grid gap-3 sm:grid-cols-2">
               {steps.map((s, i) => (
                 <li key={s.step} className={card} style={cardStyle}>
-                  <p className="font-mono text-[0.7rem] text-theme-fg-dim">{String(i + 1).padStart(2, '0')}</p>
+                  <p className="font-mono text-xs text-theme-fg-dim">{String(i + 1).padStart(2, '0')}</p>
                   <h3 className="mt-1 text-sm font-semibold text-theme-fg">{s.step}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-theme-fg-muted">{s.body}</p>
                 </li>
@@ -358,7 +358,7 @@ export function AlgoDojoCaseStudy({ project }: { project: CustomProject }) {
             <ol className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {grader.map((g, i) => (
                 <li key={g.step} className={card} style={i === 4 ? { ...cardStyle, borderColor: 'var(--color-accent)' } : cardStyle}>
-                  <p className="font-mono text-[0.7rem] text-theme-fg-dim">{String(i + 1).padStart(2, '0')}</p>
+                  <p className="font-mono text-xs text-theme-fg-dim">{String(i + 1).padStart(2, '0')}</p>
                   <h3 className="mt-1 text-sm font-semibold text-theme-fg">{g.step}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-theme-fg-muted">
                     <Code>{g.body}</Code>
@@ -377,11 +377,11 @@ export function AlgoDojoCaseStudy({ project }: { project: CustomProject }) {
             <p className="mt-5 text-base leading-relaxed text-theme-fg-muted">
               Before any grading code, both ways of running untrusted Python were tried on the same fixtures, including an infinite loop, a memory bomb and attempts to reach the environment.
             </p>
-            <div className="mt-8 overflow-x-auto rounded-2xl" style={{ border: '1px solid var(--color-border)' }}>
+            <div tabIndex={0} className="mt-8 overflow-x-auto rounded-2xl" style={{ border: '1px solid var(--color-border)' }}>
               <table className="w-full min-w-[520px] text-left text-sm">
                 <caption className="sr-only">Grading backend comparison</caption>
                 <thead>
-                  <tr className="text-[0.7rem] uppercase tracking-[0.08em] text-theme-fg-dim" style={{ background: 'var(--color-bg-elevated)' }}>
+                  <tr className="text-xs uppercase tracking-[0.08em] text-theme-fg-dim" style={{ background: 'var(--color-bg-elevated)' }}>
                     <th scope="col" className="px-4 py-3 font-semibold">Measure</th>
                     <th scope="col" className="px-4 py-3 font-semibold">Pyodide in Node</th>
                     <th scope="col" className="px-4 py-3 font-semibold text-theme-accent">Vercel Sandbox, shipped</th>

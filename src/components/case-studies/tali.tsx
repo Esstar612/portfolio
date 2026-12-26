@@ -139,7 +139,7 @@ const next = [
 
 function Eyebrow({ n, children }: { n: string; children: React.ReactNode }) {
   return (
-    <p className="mb-3 flex items-center gap-3 text-[0.7rem] font-semibold uppercase tracking-[0.12em] text-theme-accent">
+    <p className="mb-3 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.12em] text-theme-accent">
       <span className="font-mono text-theme-fg-dim">{n}</span>
       {children}
     </p>
@@ -159,7 +159,7 @@ function Phone({ src, alt, priority }: { src: string; alt: string; priority?: bo
       className="relative aspect-[390/844] w-full overflow-hidden rounded-[1.6rem]"
       style={{ border: '5px solid var(--color-bg-elevated)', boxShadow: '0 20px 50px rgba(0,0,0,0.25)' }}
     >
-      <Image src={src} alt={alt} fill sizes="(max-width: 640px) 80vw, 260px" quality={90} className="object-cover object-top" priority={priority} />
+      <Image src={src} alt={alt} fill sizes="280px" quality={90} className="object-cover object-top" priority={priority} />
     </div>
   );
 }
@@ -185,7 +185,7 @@ export function TaliCaseStudy({ project }: { project: CustomProject }) {
           <ArrowLeft className="h-3.5 w-3.5" /> All Projects
         </Link>
 
-        <p className="mb-3 text-[0.7rem] font-medium uppercase tracking-[0.1em] text-theme-accent">{project.year}</p>
+        <p className="mb-3 text-xs font-medium uppercase tracking-[0.1em] text-theme-accent">{project.year}</p>
         <h1 className="font-display text-3xl font-normal tracking-tight text-theme-fg md:text-4xl lg:text-5xl">{project.title}</h1>
         <p className="mt-4 max-w-2xl text-lg text-theme-fg-muted">{project.tagline}</p>
 
@@ -248,7 +248,7 @@ export function TaliCaseStudy({ project }: { project: CustomProject }) {
           <dl className="grid gap-x-8 gap-y-5 sm:grid-cols-2">
             {facts.map((f) => (
               <div key={f.label}>
-                <dt className="text-[0.7rem] font-semibold uppercase tracking-[0.1em] text-theme-fg-dim">{f.label}</dt>
+                <dt className="text-xs font-semibold uppercase tracking-[0.1em] text-theme-fg-dim">{f.label}</dt>
                 <dd className="mt-1 text-sm leading-relaxed text-theme-fg-muted">{f.value}</dd>
               </div>
             ))}
@@ -295,17 +295,17 @@ export function TaliCaseStudy({ project }: { project: CustomProject }) {
             <ol className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {pipeline.map((p, i) => (
                 <li key={p.step} className={card} style={i === 2 ? { ...cardStyle, borderColor: 'var(--color-accent)' } : cardStyle}>
-                  <p className="font-mono text-[0.7rem] text-theme-fg-dim">{String(i + 1).padStart(2, '0')}</p>
+                  <p className="font-mono text-xs text-theme-fg-dim">{String(i + 1).padStart(2, '0')}</p>
                   <h3 className="mt-1 text-sm font-semibold text-theme-fg">{p.step}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-theme-fg-muted">{p.body}</p>
                 </li>
               ))}
             </ol>
-            <div className="mt-8 overflow-x-auto rounded-2xl" style={{ border: '1px solid var(--color-border)' }}>
+            <div tabIndex={0} className="mt-8 overflow-x-auto rounded-2xl" style={{ border: '1px solid var(--color-border)' }}>
               <table className="w-full min-w-[420px] text-left text-sm">
                 <caption className="sr-only">Receipt reading evaluation on 94 US receipts</caption>
                 <thead>
-                  <tr className="text-[0.7rem] uppercase tracking-[0.08em] text-theme-fg-dim" style={{ background: 'var(--color-bg-elevated)' }}>
+                  <tr className="text-xs uppercase tracking-[0.08em] text-theme-fg-dim" style={{ background: 'var(--color-bg-elevated)' }}>
                     <th scope="col" className="px-4 py-3 font-semibold">Receipt reading, 94 US receipts</th>
                     <th scope="col" className="px-4 py-3 font-semibold">Result</th>
                   </tr>

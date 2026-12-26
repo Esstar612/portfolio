@@ -38,7 +38,7 @@ export function AboutPreview() {
           ].map((stat) => (
             <div
               key={stat.label}
-              className="rounded-2xl p-5 text-center transition-all duration-300"
+              className="rounded-2xl p-5 text-center transition duration-300"
               style={{
                 background: 'var(--color-bg-card)',
                 border: '1px solid var(--color-border)',
@@ -47,7 +47,7 @@ export function AboutPreview() {
               <span className="font-display text-[1.8rem] text-theme-accent-soft">
                 {stat.value}
               </span>
-              <span className="mt-1 block text-[0.65rem] font-medium uppercase tracking-[0.1em] text-theme-fg-dim">
+              <span className="mt-1 block text-xs font-medium uppercase tracking-[0.1em] text-theme-fg-dim">
                 {stat.label}
               </span>
             </div>

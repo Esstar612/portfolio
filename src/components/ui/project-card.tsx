@@ -8,9 +8,10 @@ import type { Project } from '@/data/projects';
 interface ProjectCardProps {
   project: Project;
   className?: string;
+  headingLevel?: 'h2' | 'h3';
 }
 
-export function ProjectCard({ project, className }: ProjectCardProps) {
+export function ProjectCard({ project, className, headingLevel: Heading = 'h3' }: ProjectCardProps) {
   return (
     <article
       className={cn(
@@ -46,15 +47,15 @@ export function ProjectCard({ project, className }: ProjectCardProps) {
 
       {/* Content */}
       <div className="relative z-[2] flex flex-1 flex-col p-6">
-        <span className="mb-2 text-[0.7rem] font-medium uppercase tracking-[0.1em] text-theme-accent">
+        <span className="mb-2 text-xs font-medium uppercase tracking-[0.1em] text-theme-accent">
           {project.year}
         </span>
 
-        <h3 className="font-display text-[1.35rem] font-normal text-theme-fg">
+        <Heading className="font-display text-[1.35rem] font-normal text-theme-fg">
           <Link href={`/projects/${project.slug}`} className="after:absolute after:inset-0">
             {project.title}
           </Link>
-        </h3>
+        </Heading>
 
         <p className="mt-2 flex-1 text-[0.85rem] font-light leading-relaxed text-theme-fg-muted">
           {project.tagline}
