@@ -1,0 +1,37 @@
+.pg-about .intro { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 88px; align-items: start; padding-top: 60px }
+.pg-about .intro strong { font-weight: 600; color: var(--ink) }
+.pg-about .say { font-family: var(--font-display), Georgia, serif; font-size: clamp(1.7rem, 2.5vw, 2.2rem); line-height: 1.3; letter-spacing: -0.012em; text-wrap: balance }
+.pg-about .say em { color: var(--accent) }
+.pg-about .layers { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 72px; align-items: center; padding: 56px clamp(20px, 4vw, 56px) }
+.pg-about .layers svg { width: 100%; max-width: 460px; height: auto; margin: 0 auto; overflow: visible }
+.pg-about .sl { transition: transform 0.25s ease }
+.pg-about .sl.up { transform: translateY(-14px) }
+.pg-about .s0 { fill: var(--surface); stroke: var(--dot); stroke-width: 1.2 }
+.pg-about .s1 { fill: var(--dot) }
+.pg-about .s2 { fill: var(--accent) }
+.pg-about .mo { fill: var(--act-soft); stroke: var(--dot); stroke-width: 1.5 }
+.pg-about .up .s0 { fill: var(--act); stroke: var(--act) }
+.pg-about .up .s1, .pg-about .up .s2 { fill: var(--accent) }
+.pg-about .up .mo { fill: var(--accent); stroke: var(--accent) }
+.pg-about .lay { display: flex; flex-direction: column; gap: 10px; padding: 18px 22px; border-radius: 18px; border: 1px solid transparent; transition: background 0.2s ease }
+.pg-about .lay.up { background: var(--surface); border-color: var(--line) }
+.pg-about .path { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 44px }
+.pg-about .stop { position: relative; display: flex; flex-direction: column; gap: 10px; padding: 38px 32px 0 0 }
+.pg-about .stop::before { content: ''; position: absolute; top: 8px; left: 0; right: 0; height: 2px; background: var(--dot) }
+.pg-about .stop::after { content: ''; position: absolute; top: 2px; left: 0; width: 14px; height: 14px; border-radius: 50%; background: var(--ground); border: 2px solid var(--accent) }
+.pg-about .stop.now { padding-right: 0 }
+.pg-about .stop.now::before { background: linear-gradient(90deg, var(--act), transparent) }
+.pg-about .stop.now::after { top: -1px; width: 20px; height: 20px; background: var(--act); border-color: var(--act); box-shadow: 0 0 0 6px var(--act-soft) }
+
+@media (max-width: 980px) {
+  .pg-about .intro, .pg-about .layers { grid-template-columns: minmax(0, 1fr); gap: 36px }
+  .pg-about .layers { padding: 32px 16px }
+  .pg-about .layers svg { max-width: 300px }
+  .pg-about .lay { padding: 16px }
+  .pg-about .path { grid-template-columns: minmax(0, 1fr) }
+  .pg-about .stop, .pg-about .stop.now { padding: 0 0 36px 36px }
+  .pg-about .stop::before, .pg-about .stop.now::before { top: 8px; bottom: -8px; right: auto; left: 6px; width: 2px; height: auto; background: var(--dot) }
+  .pg-about .stop.now::before { display: none }
+  .pg-about .stop::after { top: 6px }
+  .pg-about .stop.now::after { top: 3px; left: -3px }
+}

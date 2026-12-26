@@ -1,39 +1,23 @@
 import { Metadata } from 'next';
-import Link from 'next/link';
-import { Section } from '@/components/ui/section';
-import { ProjectCard } from '@/components/ui/project-card';
-import { projects } from '@/data/projects';
+import { RankedWork } from '@/components/work/ranked-work';
+import { entries, lenses, order } from '@/components/work/work-entries';
 import { createMetadata } from '@/lib/metadata';
 
 export const metadata: Metadata = createMetadata({
   title: 'Projects',
   description:
-    'A collection of full-stack web apps, mobile apps, and developer tools built with modern technologies.',
+    'Every project, ranked for full-stack, forward deployed, front-end, back-end and AI roles: live apps, case studies and code.',
   path: '/projects',
 });
 
 export default function ProjectsPage() {
   return (
-    <div className="pt-20 md:pt-24">
-      <Section divider className="pt-6 md:pt-8">
-        <div className="mb-12 flex items-baseline justify-between md:mb-16">
-          <h1 className="font-display text-[2.5rem] font-normal tracking-tight text-ink">
-            All <em className="text-accent">Projects</em>
-          </h1>
-          <Link
-            href="/"
-            className="text-[0.78rem] font-medium uppercase tracking-[0.06em] text-act transition-colors hover:text-accent"
-          >
-            ← Home
-          </Link>
-        </div>
-
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-          {projects.map((project) => (
-            <ProjectCard key={project.slug} project={project} headingLevel="h2" />
-          ))}
-        </div>
-      </Section>
+    <div className="wrap">
+      <div className="rule" aria-hidden="true" />
+      <h1 className="d1" style={{ marginTop: 52 }}>
+        All <em>Projects</em>
+      </h1>
+      <RankedWork lenses={lenses} order={order} entries={entries} />
     </div>
   );
 }
