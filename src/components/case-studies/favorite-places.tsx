@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import { CaseHeader, CaseShell, Facts } from '@/components/case-studies/case-layout';
+import { CaseHeader, CaseShell, Facts, designBoardsAction } from '@/components/case-studies/case-layout';
 import type { CustomProject } from '@/data/projects';
 
 const IMG = '/images/projects/favorite-places';
@@ -197,7 +197,7 @@ export function FavoritePlacesCaseStudy({ project }: { project: CustomProject })
       toc={toc}
       header={
         <>
-          <CaseHeader title={project.title} lead={project.tagline} actions={[...(project.links.live ? [{ label: 'Try it as a guest', href: project.links.live }] : []), ...(project.links.androidDemo ? [{ label: 'Android demo', href: project.links.androidDemo, secondary: true }] : []), ...(project.links.github ? [{ label: 'View source', href: project.links.github, secondary: true, icon: 'github' as const }] : [])]} note={undefined} />
+          <CaseHeader title={project.title} lead={project.tagline} actions={[...(project.links.live ? [{ label: 'Try it as a guest', href: project.links.live }] : []), ...(project.links.androidDemo ? [{ label: 'Android demo', href: project.links.androidDemo, secondary: true }] : []), ...(project.links.github ? [{ label: 'View source', href: project.links.github, secondary: true, icon: 'github' as const }] : []), designBoardsAction('favorite-places')]} note={undefined} />
           <Facts items={facts} />
         </>
       }

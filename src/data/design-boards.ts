@@ -3,6 +3,7 @@ import { getProjectBySlug } from '@/data/projects';
 export const boardProjects = [
   { slug: 'tali', name: 'Tali' },
   { slug: 'algodojo', name: 'AlgoDojo' },
+  { slug: 'favorite-places', name: 'Favorite Places' },
   { slug: 'the-newspaper', name: 'The Newspaper' },
   { slug: 'clause-review', name: 'Clause Review' },
   { slug: 'mommys-heart', name: 'Mommy’s Heart' },
@@ -75,6 +76,10 @@ const tali = [live('tali', 'Open Tali'), caseStudy('tali', 'Tali')];
 const dojo = [live('algodojo', 'Open AlgoDojo'), caseStudy('algodojo', 'AlgoDojo')];
 const news = [live('the-newspaper', 'Open The Newspaper'), caseStudy('the-newspaper', 'Newspaper')];
 const clause = [live('clause-review', 'Open Clause Review'), caseStudy('clause-review', 'Clause Review')];
+const places = [live('favorite-places', 'Open Favorite Places'), caseStudy('favorite-places', 'Favorite Places')];
+const CR = '/images/projects/clause-review';
+const FP = '/images/projects/favorite-places';
+const fpShot = (file: string, alt: string) => phone(`${FP}/${file}`, 'Shipped', alt, 824, 1830);
 
 export const designBoards: readonly DesignBoard[] = [
   {
@@ -173,28 +178,61 @@ export const designBoards: readonly DesignBoard[] = [
     links: dojo,
   },
   {
+    id: 'fp-plan',
+    name: 'A plan from your places',
+    project: 'favorite-places',
+    head: 'What changed',
+    problem: 'Plan an outing using only the places you’ve saved.',
+    change:
+      'The plan kept the board’s shape: stops in order with times, a route map, and the travel between them. Each stop says why it was picked, in words from your own notes and tags, and every agent deploy is gated on 192 scored eval runs.',
+    pics: [
+      phone('fp-plan-results-board.webp', 'Board', 'Board: Your outing, three stops from your saved places with times, a route map and a reason for each stop'),
+      fpShot('v2-plan-result.jpg', 'Shipped plan: coffee by the water, then art, with a route map, walking time and a reason for each stop from your notes'),
+    ],
+    links: places,
+  },
+  {
     id: 'newspaper-ask',
     name: 'The Ask box',
     project: 'the-newspaper',
     head: 'What changed',
+    extra: true,
     problem: 'You shouldn’t have to choose between searching and asking.',
     change:
       'Search and Ask became one combobox. As you type, an Ask row sits above the matching headlines, and the arrow keys move through both. Answers cite their sources, and each citation is checked against the articles retrieved.',
     pics: [
       wide('newspaper-ask-board.webp', 'Board', 'Newspaper Ask box board: the open box with an Ask row above matching articles', 1920, 1350),
-      wide('newspaper-ask-shipped.webp', 'Shipped', 'Shipped Ask box while typing, with headline matches under the Ask row', 1920, 1200),
+      wide('newspaper-ask-shipped.webp', 'Shipped', 'Shipped Ask box in the light theme while typing Christmas, with five headline matches under the Ask row', 1920, 1200),
     ],
     links: news,
+  },
+  {
+    id: 'clause-flag',
+    name: 'A flagged clause',
+    project: 'clause-review',
+    head: 'What changed',
+    extra: true,
+    problem: 'A flag is a suggestion. The lawyer decides.',
+    change:
+      'The results screen shipped as drawn: each flag sits in place in the contract, with its clause type and score, and the side panel gives the clause type’s definition. Three notices stay on every screen, so a flag is never mistaken for a decision.',
+    pics: [
+      wide('cr-results-board.webp', 'Board', 'Clause Review results board: an Expiration Date flag at 0.98 in a marketing agreement, with the flag list on the left and the excerpt on the right', 1600, 1438),
+      wide(`${CR}/results.jpg`, 'Shipped', 'Shipped results for a 7-page marketing agreement, with each flag, its score and the clause definition', 2200, 1375),
+    ],
+    links: clause,
   },
   {
     id: 'clause-compare',
     name: 'Two models',
     project: 'clause-review',
-    head: 'The idea',
+    head: 'What changed',
     problem: 'A lawyer should see when the models disagree.',
     change:
       'Both models read the same contract, side by side. The clause where they disagree is marked and listed first, because agreement doesn’t prove either one right.',
-    pics: [wide('clause-compare-board.webp', 'Board', 'Two models compared on one contract: three clauses they agree on, and one disagreement marked', 1600, 719)],
+    pics: [
+      wide('cr-compare-board.webp', 'Board', 'Two models compared on one contract: three clauses they agree on, and one disagreement marked', 1600, 975),
+      wide(`${CR}/compare.jpg`, 'Shipped', 'Shipped comparison of both models on one contract, with the disagreements first', 2200, 1375),
+    ],
     links: clause,
   },
   {
@@ -298,15 +336,153 @@ export const designBoards: readonly DesignBoard[] = [
     links: news,
   },
   {
-    id: 'clause-flag',
-    name: 'A flagged clause',
+    id: 'clause-recall',
+    name: 'High recall',
+    project: 'clause-review',
+    head: 'What changed',
+    extra: true,
+    problem: 'A wider net has a price, and the page should say it.',
+    change:
+      'High recall shows many more flags, and the page says what that costs: on validation, about 1 correct flag in 22 for the tuned legal-BERT, against about 1 in 1.5 at Balanced. It also names the clause types that still miss the 90% recall target.',
+    pics: [
+      wide('cr-high-recall-board.webp', 'Board', 'High recall board: 10 flags in 43 segments, a warning that each flag is less likely to be right, and the clause types still below target', 1600, 1375),
+      wide(`${CR}/high-recall.jpg`, 'Shipped', 'Shipped High recall view with the same warning and many more flags', 2200, 1375),
+    ],
+    links: clause,
+  },
+  {
+    id: 'clause-unscored',
+    name: 'Not classified',
     project: 'clause-review',
     head: 'The idea',
     extra: true,
-    problem: 'A flag is a suggestion. The lawyer decides.',
-    change: 'Every flag sits in place in the contract. Three notices stay on every screen, so a flag is never mistaken for a decision.',
-    pics: [wide('clause-review-board.webp', 'Board', 'A contract with an expiration date clause flagged in place, its score and excerpt beside it', 1920, 1200)],
+    problem: 'Text the model never scored must not look cleared.',
+    change:
+      'A segment the model could not score is marked Not classified, listed first under Must read, and shown in red in the contract. Pages read with OCR are labelled where they start.',
+    pics: [wide('cr-scanned-board.webp', 'Board', 'A scanned contract with one segment marked Not classified: read this, and page labels for the pages read with OCR', 1600, 1375)],
     links: clause,
+  },
+  {
+    id: 'clause-phone',
+    name: 'On a phone',
+    project: 'clause-review',
+    head: 'What changed',
+    extra: true,
+    problem: 'The same review has to work on a small screen.',
+    change: 'The flag list becomes a row of chips, and the selected flag sits in a sheet at the bottom with Previous and Next.',
+    pics: [
+      phone('cr-phone-board.webp', 'Board', 'Clause Review on a phone: the three notices, 3 flags in 43 segments, and the first flag in the contract'),
+      phone(`${CR}/mobile.jpg`, 'Shipped', 'Shipped phone layout of the results screen', 900, 1947),
+    ],
+    links: clause,
+  },
+  {
+    id: 'clause-errors',
+    name: 'When something goes wrong',
+    project: 'clause-review',
+    head: 'The idea',
+    extra: true,
+    problem: 'An error should say what to do next.',
+    change: 'Each message sits next to what caused it and names a way forward, and the contract you added is kept.',
+    pics: [wide('cr-errors-board.webp', 'Board', 'Error messages for text that is too long, a file that is too large, a PDF that will not open, no text found and an unreachable server', 1600, 1368)],
+    links: clause,
+  },
+  {
+    id: 'fp-trace',
+    name: 'How I got this',
+    project: 'favorite-places',
+    head: 'What changed',
+    extra: true,
+    problem: 'You should be able to check how a plan was made.',
+    change: 'One tap opens every tool call the agent made, in order, and what each one found, so a plan can be checked instead of taken on trust.',
+    pics: [
+      phone('fp-plan-reasoning-board.webp', 'Board', 'Board: How I got this, six tool calls in order with what each one found'),
+      fpShot('v2-plan-trace.jpg', 'Shipped How I got this, listing every tool call and its result'),
+    ],
+    links: places,
+  },
+  {
+    id: 'fp-clarify',
+    name: 'One quick question',
+    project: 'favorite-places',
+    head: 'What changed',
+    extra: true,
+    problem: 'A vague request deserves a question, not a guess.',
+    change:
+      'Below a confidence threshold the agent asks one question, with quick answers drawn from your own places, then goes straight to the plan. On held-out cases it asked when it should 5 times in 6 on Claude and 6 in 6 on GPT, and never asked when it didn’t need to.',
+    pics: [
+      phone('fp-plan-clarify-board.webp', 'Board', 'Board: Somewhere nice gets one quick question, with answers like Great coffee and A view'),
+      fpShot('v2-plan-question.jpg', 'Shipped clarifying question with quick answers from your tags and categories'),
+    ],
+    links: places,
+  },
+  {
+    id: 'fp-nomatch',
+    name: 'Nothing fits',
+    project: 'favorite-places',
+    head: 'The idea',
+    extra: true,
+    problem: 'It should say no instead of inventing a place.',
+    change: 'When none of your saved places fit, the app says so, suggests what your places are better for, and offers to change the request or save a new place.',
+    pics: [phone('fp-plan-no-match-board.webp', 'Board', 'Board: None of your places fit late-night karaoke, with what your places are better for')],
+    links: places,
+  },
+  {
+    id: 'fp-ask',
+    name: 'Search or ask',
+    project: 'favorite-places',
+    head: 'What changed',
+    extra: true,
+    problem: 'Finding a place shouldn’t need the right keyword.',
+    change:
+      'The search box also takes a question. Gemini answers from your places, each match shows its evidence, a quote from your note or the tag that matched, and Plan with these turns the matches into an outing.',
+    pics: [
+      phone('fp-places-aisearch-board.webp', 'Board', 'Board: somewhere quiet to work, 2 of your 5 places fit, each with the note or tag that matched'),
+      fpShot('v2-ask.jpg', 'Shipped answer to somewhere quiet to work, with the evidence under each place'),
+    ],
+    links: places,
+  },
+  {
+    id: 'fp-summary',
+    name: 'Notes summary',
+    project: 'favorite-places',
+    head: 'What changed',
+    extra: true,
+    problem: 'Long notes are hard to use when you’re about to go.',
+    change: 'Gemini turns freeform notes into three short answers: why you liked it, tips, and the best time to go.',
+    pics: [
+      phone('fp-detail-summary-board.webp', 'Board', 'Board: Blue Bottle Coffee notes with an AI summary of why you liked it, tips and the best time to go'),
+      fpShot('v2-summary.jpg', 'Shipped place detail with the same three-part summary'),
+    ],
+    links: places,
+  },
+  {
+    id: 'fp-add',
+    name: 'Add a place',
+    project: 'favorite-places',
+    head: 'The idea',
+    extra: true,
+    problem: 'Saving a place starts with finding it.',
+    change: 'Search Google Places or drop a pin on the map. If you’ve already saved somewhere within 60 metres, the sheet says so before you save it twice.',
+    pics: [
+      phone('fp-add-search-board.webp', 'Board: search', 'Board: autocomplete for Ferry, noting that Blue Bottle Coffee is saved there'),
+      phone('fp-add-picked-board.webp', 'Board: picked', 'Board: Ferry Building picked on the map, with You’ve already saved Blue Bottle Coffee inside'),
+    ],
+    links: places,
+  },
+  {
+    id: 'fp-guest',
+    name: 'Guest first',
+    project: 'favorite-places',
+    head: 'What changed',
+    extra: true,
+    problem: 'Anyone should be able to try it in one tap.',
+    change: 'Continue as guest opens five sample places in San Francisco with no account, and creating an account later keeps them.',
+    pics: [
+      phone('fp-sign-in-board.webp', 'Board', 'Board: Save the places you love. Let AI plan the outing, with Continue as guest first'),
+      fpShot('v2-sign-in.jpg', 'Shipped sign-in screen with Continue as guest and 5 sample places in San Francisco'),
+    ],
+    links: places,
   },
 ];
 
@@ -398,14 +574,66 @@ export const galleries: Record<BoardProject, Gallery> = {
       { span: 6, title: 'Asked again', text: 'The first answer folds up to make room for the next.', pics: [gp('newspaper-followup-board.webp', 'A follow-up question', 1600, 1125)] },
     ],
   },
+  'favorite-places': {
+    title: 'Ask for an outing,',
+    em: 'get your own places back',
+    intro:
+      'Favorite Places has 37 boards, every state of the Plan screen among them. These are the ones I’d talk through first, with the shipped screen beside each board where there is one.',
+    links: [{ href: '/projects/favorite-places', label: 'Case study' }, live('favorite-places', 'Live app')],
+    cells: [
+      {
+        span: 12,
+        title: 'Plan an outing, every state',
+        text: 'Ask, answer one question if the request is vague, wait, get the plan, then see how it was made.',
+        pics: [
+          gph('fp-plan-empty-board.webp', 'Plan an outing: where to today?'),
+          gph('fp-plan-clarify-board.webp', 'One quick question'),
+          gph('fp-plan-thinking-board.webp', 'Putting your Saturday together'),
+          gph('fp-plan-results-board.webp', 'Your outing, three stops'),
+          gph('fp-plan-reasoning-board.webp', 'How I got this'),
+        ],
+      },
+      {
+        span: 7,
+        title: 'Add a place, map first',
+        text: 'Search or drop a pin. A place you already saved is flagged before you save it again.',
+        pics: [gph('fp-add-search-board.webp', 'Searching for a place'), gph('fp-add-picked-board.webp', 'A place picked on the map')],
+      },
+      {
+        span: 5,
+        title: 'When nothing fits',
+        text: 'It says so, instead of inventing a place.',
+        pics: [gph('fp-plan-no-match-board.webp', 'None of your places fit this one')],
+      },
+      {
+        span: 5,
+        title: 'Notes into answers',
+        text: 'Why you liked it, tips, and the best time to go.',
+        pics: [gph('fp-detail-summary-board.webp', 'An AI summary of your notes')],
+      },
+      {
+        span: 7,
+        title: 'The light theme',
+        text: 'The same screens, drawn again for light.',
+        pics: [gph('fp-light-places-board.webp', 'The places list in the light theme'), gph('fp-light-plan-results-board.webp', 'A plan in the light theme')],
+      },
+    ],
+  },
   'clause-review': {
     title: 'Flag it,',
     em: 'then check it',
-    intro: 'Clause Review points a lawyer to the clauses worth checking. These boards are about trust: what the model found, how sure it is, and what it could have missed.',
+    intro:
+      'Clause Review has 8 boards, one for each step a lawyer takes and the versions that go wrong. They are about trust: what the model found, how sure it is, and what it could have missed.',
     links: [{ href: '/projects/clause-review', label: 'Case study' }, live('clause-review', 'Live app')],
     cells: [
-      { span: 12, title: 'Reading a contract', text: 'The flag is on the page, and its score and excerpt are beside it.', pics: [gp('clause-review-board.webp', 'A contract with a flagged clause', 1920, 1200)] },
-      { span: 12, title: 'Comparing two models', text: 'Where they agree, and the one clause where they don’t.', pics: [gp('clause-compare-board.webp', 'Two models compared', 1600, 719)] },
+      { span: 12, title: 'Reading the results', text: 'Each flag sits in the contract, with its score and excerpt beside it.', pics: [gp('cr-results-board.webp', 'Results with an Expiration Date flag', 1600, 1438)] },
+      { span: 6, title: 'Adding a contract', text: 'Paste text or drop a PDF, then pick a model and how wide to cast the net.', pics: [gp('cr-start-board.webp', 'The start screen', 1600, 1250)] },
+      { span: 6, title: 'Waking the server', text: 'The first review after a quiet spell can take up to a minute, and the screen says so.', pics: [gp('cr-loading-board.webp', 'Waking up the model server', 1600, 1250)] },
+      { span: 7, title: 'High recall', text: 'Many more flags, and what each one is worth.', pics: [gp('cr-high-recall-board.webp', 'High recall results with a warning', 1600, 1375)] },
+      { span: 5, title: 'On a phone', text: 'The selected flag sits in a sheet at the bottom.', pics: [gph('cr-phone-board.webp', 'Results on a phone')] },
+      { span: 6, title: 'Comparing two models', text: 'Where they agree, and the one clause where they don’t.', pics: [gp('cr-compare-board.webp', 'Two models compared', 1600, 975)] },
+      { span: 6, title: 'A scanned PDF', text: 'Text the model never scored is marked, and has to be read.', pics: [gp('cr-scanned-board.webp', 'A segment marked Not classified', 1600, 1375)] },
+      { span: 12, title: 'When something goes wrong', text: 'Each message sits next to what caused it, and the contract is kept.', pics: [gp('cr-errors-board.webp', 'Error messages', 1600, 1368)] },
     ],
   },
   'mommys-heart': {
@@ -434,4 +662,4 @@ export const galleries: Record<BoardProject, Gallery> = {
 };
 
 export const allIntro =
-  'Tali has 216 boards, AlgoDojo has 142 and Mommy’s Heart has 66, many of them states people rarely see. These are the ones I’d talk through first. People and numbers in the Mommy’s Heart boards are made up.';
+  'Tali has 216 boards, AlgoDojo has 142, Mommy’s Heart has 66 and Favorite Places has 37, many of them states people rarely see. These are the ones I’d talk through first. People and numbers in the Mommy’s Heart boards are made up.';

@@ -5,7 +5,7 @@ import { createMetadata } from '@/lib/metadata';
 export const metadata: Metadata = createMetadata({
   title: 'Design boards',
   description:
-    'Design boards made in Claude Design under my direction for Tali, AlgoDojo, The Newspaper, Clause Review and Mommy’s Heart, and the shipped screens they became.',
+    'Design boards made in Claude Design under my direction for Tali, AlgoDojo, Favorite Places, The Newspaper, Clause Review and Mommy’s Heart, and the shipped screens they became.',
   path: '/design',
 });
 

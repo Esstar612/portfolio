@@ -39,6 +39,7 @@ export function MoreBuilt() {
           image={{ src: '/images/projects/favorite-places/v2-cover.jpg', alt: 'Favorite Places: a planned outing on three phones', width: 3200, height: 1800 }}
           imageSizes="(max-width: 980px) 100vw, 400px"
           links={[
+            { label: 'Boards', href: boardsHref('favorite-places'), icon: 'boards', iconFirst: true },
             { label: 'Live app', href: 'https://favorite-places-app-94adb.web.app', icon: 'external' },
             { label: 'Case study', href: '/projects/favorite-places', icon: 'external' },
           ]}

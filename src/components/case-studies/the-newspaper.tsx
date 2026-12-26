@@ -62,10 +62,10 @@ export function TheNewspaperCaseStudy({ project }: { project: CustomProject }) {
           <BoardFigure
             big
             label="Shipped: the front page"
-            src={`${IMG}/home.jpg`}
+            src={`${IMG}/home.webp`}
             alt="The Newspaper front page: the masthead and date, a markets ticker, a lead story and feature cards"
-            width={2720}
-            height={1800}
+            width={2400}
+            height={1500}
             priority
             sizes="(max-width: 1040px) 92vw, 960px"
             figureWidth="min(960px, 100%)"
@@ -98,7 +98,7 @@ export function TheNewspaperCaseStudy({ project }: { project: CustomProject }) {
           <ShipBoard
             name="Search box"
             board={[{ src: `${BOARDS}/board-D2-HeaderTyping.webp`, alt: 'The open search box: an Ask row above one matching article', ...BOARD }]}
-            shipped={[{ src: `${BOARDS}/live-D2-typing-headline-matches-dark.webp`, alt: 'The shipped box typing Christmas: Ask first, then five articles, with keyboard hints underneath', ...LIVE }]}
+            shipped={[{ src: `${BOARDS}/live-D2-typing-headline-matches.webp`, alt: 'The shipped box typing Christmas: Ask first, then five articles, with keyboard hints underneath, in the light theme', ...LIVE }]}
           />
         </Piece>
 
@@ -131,7 +131,7 @@ export function TheNewspaperCaseStudy({ project }: { project: CustomProject }) {
           <ShipBoard
             name="News header"
             board={[{ src: `${BOARDS}/board-D1-HeaderRest.webp`, alt: 'Latest News at rest: the search box, section tabs, and 20 articles, Updated 4 min ago', ...BOARD }]}
-            shipped={[{ src: `${BOARDS}/live-D1-news-at-rest-dark.webp`, alt: 'The shipped Latest News page: the same box and tabs, with 20 articles and Newest story 11 hours ago', ...LIVE }]}
+            shipped={[{ src: `${BOARDS}/live-D1-news-at-rest.webp`, alt: 'The shipped Latest News page: the same box and tabs, with 20 articles and Newest story 15 hours ago, in the light theme', ...LIVE }]}
           />
         </Piece>
 

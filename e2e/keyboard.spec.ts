@@ -191,8 +191,9 @@ test.describe('design boards', () => {
     await expect(tabs.getByRole('link', { name: 'All' })).toHaveAttribute('aria-current', 'page');
     const expected = [
       ['AlgoDojo', '/design/algodojo', 'Look and feel'],
+      ['Favorite Places', '/design/favorite-places', 'A plan from your places'],
       ['The Newspaper', '/design/the-newspaper', 'The Ask box'],
-      ['Clause Review', '/design/clause-review', 'Two models'],
+      ['Clause Review', '/design/clause-review', 'A flagged clause'],
       ['Mommy’s Heart', '/design/mommys-heart', 'Case page'],
       ['Tali', '/design/tali', 'The scan screen'],
       ['All', '/design', 'The scan screen'],
@@ -243,14 +244,18 @@ test.describe('design boards', () => {
     { from: '/', name: /^The Newspaper: Design boards$/, to: '/design/the-newspaper' },
     { from: '/', name: /^Clause Review: Design boards$/, to: '/design/clause-review' },
     { from: '/', name: /^Mommy’s Heart: Boards$/, to: '/design/mommys-heart' },
+    { from: '/', name: /^Favorite Places: Boards$/, to: '/design/favorite-places' },
     { from: '/projects', name: /^Tali: Boards$/, to: '/design/tali' },
     { from: '/projects', name: /^AlgoDojo: Boards$/, to: '/design/algodojo' },
     { from: '/projects', name: /^The Newspaper: Boards$/, to: '/design/the-newspaper' },
     { from: '/projects', name: /^Clause Review: Boards$/, to: '/design/clause-review' },
+    { from: '/projects', name: /^Favorite Places: Boards$/, to: '/design/favorite-places' },
     { from: '/projects', name: /^Mommy’s Heart: Boards$/, to: '/design/mommys-heart' },
     { from: '/projects/tali', name: /^Design boards$/, to: '/design/tali' },
     { from: '/projects/algodojo', name: /^Design boards$/, to: '/design/algodojo' },
     { from: '/projects/the-newspaper', name: /^Design boards$/, to: '/design/the-newspaper' },
+    { from: '/projects/clause-review', name: /^Design boards$/, to: '/design/clause-review' },
+    { from: '/projects/favorite-places', name: /^Design boards$/, to: '/design/favorite-places' },
     { from: '/about', name: /^Design boards$/, to: '/design/mommys-heart' },
   ];
 

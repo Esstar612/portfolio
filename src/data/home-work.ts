@@ -70,6 +70,7 @@ export const work: Record<WorkKey, WorkItem> = {
     key: 'places',
     name: 'Favorite Places',
     slug: 'favorite-places',
+    boards: 'favorite-places',
     live: 'https://favorite-places-app-94adb.web.app',
     code: 'https://github.com/Esstar612/FavoritePlaces',
     text: 'Save the places you love, then ask a tool-calling agent to plan an outing from them. Every agent deploy is gated on 192 scored eval runs.',

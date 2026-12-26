@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import { FileText, Github } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { CaseHeader, CaseShell, Facts } from '@/components/case-studies/case-layout';
+import { CaseHeader, CaseShell, Facts, designBoardsAction } from '@/components/case-studies/case-layout';
 import type { CustomProject } from '@/data/projects';
 
 const IMG = '/images/projects/clause-review';
@@ -345,7 +345,7 @@ export function ClauseReviewCaseStudy({ project }: { project: CustomProject }) {
       toc={toc}
       header={
         <>
-          <CaseHeader title={project.title} lead={project.tagline} actions={[...(project.links.live ? [{ label: 'Open the live app', href: project.links.live }] : []), ...(project.links.github ? [{ label: 'View source', href: project.links.github, secondary: true, icon: 'github' as const }] : []), { label: 'Full results', href: RESULTS, secondary: true }]} note={<>The app&rsquo;s server sleeps when idle, so the first review can take about a minute to start.</>} />
+          <CaseHeader title={project.title} lead={project.tagline} actions={[...(project.links.live ? [{ label: 'Open the live app', href: project.links.live }] : []), ...(project.links.github ? [{ label: 'View source', href: project.links.github, secondary: true, icon: 'github' as const }] : []), { label: 'Full results', href: RESULTS, secondary: true }, designBoardsAction('clause-review')]} note={<>The app&rsquo;s server sleeps when idle, so the first review can take about a minute to start.</>} />
           <Facts items={facts} />
         </>
       }

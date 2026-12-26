@@ -30,8 +30,8 @@ test.describe('home', () => {
     await expect(page.getByText('Total is announced, not just shown')).toBeVisible();
     await expect(page.getByRole('button', { name: /Design board/ })).toHaveCount(0);
     const boards = page.locator('section[aria-labelledby="work-title"]').getByRole('link', { name: /Design boards$/ });
-    await expect(boards).toHaveCount(3);
-    await expect(boards.filter({ hasText: 'Favorite Places' })).toHaveCount(0);
+    await expect(boards).toHaveCount(4);
+    await expect(boards.filter({ hasText: 'Favorite Places' })).toHaveCount(1);
     await expect(page.getByText('This one works. Type, then use the arrow keys.')).toBeVisible();
     const ask = page.locator('section[aria-labelledby="work-title"]').getByRole('combobox');
     await ask.focus();
