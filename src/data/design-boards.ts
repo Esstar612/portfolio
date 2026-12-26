@@ -167,7 +167,7 @@ export const designBoards: readonly DesignBoard[] = [
     change:
       'The layout held: the problem beside a dark editor. The shipped result says plainly when code passes every test but is slower than an accepted bound, which is the reason the app exists.',
     pics: [
-      wide('algodojo-battle-board.webp', 'Board', 'Battle board: the problem beside a dark code editor, with your notes open', 1600, 1000),
+      wide('algodojo-battle-board.webp', 'Board', 'Battle board: the battle plan for rebuilding Rotting Oranges, over the problem and a dark code editor', 1600, 1000),
       wide('algodojo-battle-shipped.webp', 'Shipped', 'Shipped battle screen: Top K Frequent Elements beside the Python editor, Strict · no pausing', 1440, 900),
     ],
     links: dojo,
