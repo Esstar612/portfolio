@@ -273,13 +273,13 @@ test.describe('design boards', () => {
     });
   }
 
-  test('a project view works without JavaScript', async ({ browser }) => {
-    const context = await browser.newContext({ javaScriptEnabled: false });
+  test('a project view works without JavaScript', async ({ browser, baseURL }) => {
+    const context = await browser.newContext({ javaScriptEnabled: false, baseURL });
     const page = await context.newPage();
-    await page.goto('/design/mommys-heart');
+    await page.goto('/design/mommys-heart', { waitUntil: 'domcontentloaded' });
     await expect(page.getByRole('heading', { level: 2, name: 'Case page' })).toBeVisible();
     await expect(page.getByRole('heading', { level: 2, name: /From asking for help/ })).toBeVisible();
-    await page.goto('/design');
+    await page.goto('/design', { waitUntil: 'domcontentloaded' });
     await expect(page.getByRole('heading', { level: 2, name: 'The scan screen' })).toBeVisible();
     await context.close();
   });
