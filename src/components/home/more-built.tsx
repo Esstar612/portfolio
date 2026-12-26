@@ -15,7 +15,7 @@ export function MoreBuilt() {
       </div>
       <div className="cards three">
         <Card
-          title="Mommy’s Heart"
+          title="Mommy’s Heart Inc."
           year="2026 to now"
           description="Building the case management system its staff use, from the design boards to the shipped screens."
           image={{
