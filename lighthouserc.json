@@ -6,6 +6,7 @@
       "url": [
         "http://localhost:4320/",
         "http://localhost:4320/projects",
+        "http://localhost:4320/design",
         "http://localhost:4320/projects/tali",
         "http://localhost:4320/projects/algodojo",
         "http://localhost:4320/about",
