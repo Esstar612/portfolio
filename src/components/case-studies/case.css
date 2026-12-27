@@ -15,3 +15,5 @@
 .decisions > div { padding: 18px 0; border-top: 1px solid var(--line) }
 .decisions dt { font-weight: 650 }
 .decisions dd { color: var(--ink2); margin-top: 6px; max-width: 66ch }
+.case-gal { align-items: start }
+.case-gal .gbox { flex: none }

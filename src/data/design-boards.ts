@@ -78,6 +78,7 @@ const news = [live('the-newspaper', 'Open The Newspaper'), caseStudy('the-newspa
 const clause = [live('clause-review', 'Open Clause Review'), caseStudy('clause-review', 'Clause Review')];
 const places = [live('favorite-places', 'Open Favorite Places'), caseStudy('favorite-places', 'Favorite Places')];
 const CR = '/images/projects/clause-review';
+const DB = '/images/projects/algodojo/boards';
 const FP = '/images/projects/favorite-places';
 const fpShot = (file: string, alt: string) => phone(`${FP}/${file}`, 'Shipped', alt, 824, 1830);
 
@@ -147,8 +148,8 @@ export const designBoards: readonly DesignBoard[] = [
     change:
       'The new direction set one identity for the whole app: Kata, a small sensei who reacts to what you do, a day and a night theme for learning, a dark editor for battles, and one palette and type pairing. Every screen then built from the same shared pieces: pressable buttons, answer choices, status chips and a colour and emblem for each algorithm world.',
     pics: [
-      wide('algodojo-direction-identity.webp', 'Board: identity', 'AlgoDojo’s new direction: Kata’s reactions, learning by day and by night beside a dark coding battle, the colour palette and the two type styles', 1440, 2110),
-      wide('algodojo-direction-components.webp', 'Board: shared components', 'Shared pieces: pressable buttons, answer choices, status chips and a progress bar, the twelve algorithm worlds with their emblems, and four principles', 1440, 1246),
+      wide(`${DB}/board-Direction-identity.webp`, 'Board: identity', 'AlgoDojo’s new direction: Kata’s reactions, learning by day and by night beside a dark coding battle, the colour palette and the two type styles', 1600, 2333),
+      wide(`${DB}/board-Direction-pieces.webp`, 'Board: shared components', 'Shared pieces: pressable buttons, answer choices, status chips and a progress bar, the twelve algorithm worlds with their emblems, and four principles', 1600, 1396),
     ],
     links: dojo,
   },
@@ -161,8 +162,8 @@ export const designBoards: readonly DesignBoard[] = [
     change:
       'The layout held. What changed is underneath: the code editor stopped loading on Home, and in a local production build Home’s total blocking time fell from 390 ms to 37 ms and its largest contentful paint from 3.27 s to 0.47 s.',
     pics: [
-      wide('algodojo-home-board.webp', 'Board', 'AlgoDojo Home board: today’s goal, one Start training button and four tiles', 1920, 1067),
-      wide('algodojo-home-shipped.webp', 'Shipped', 'Shipped AlgoDojo Home with the same goal ring, Start training button and tiles', 1440, 900),
+      wide(`${DB}/board-Home.webp`, 'Board', 'AlgoDojo Home board: Kata’s greeting, today’s goal ring, one Start training button and four tiles', 1600, 1244),
+      wide(`${DB}/live-Home.webp`, 'Shipped', 'Shipped AlgoDojo Home with the same goal ring, Start training button and tiles', 1600, 1000),
     ],
     links: dojo,
   },
@@ -173,10 +174,114 @@ export const designBoards: readonly DesignBoard[] = [
     head: 'What changed',
     problem: 'It should feel like the real interview screen.',
     change:
-      'The layout held: the problem beside a dark editor. The shipped result says plainly when code passes every test but is slower than an accepted bound, which is the reason the app exists.',
+      'The layout held: the problem and its tabs on the left, a dark editor on the right, and a clock that does not pause. The Look it up tab shipped as drawn: it answers Python syntax only, never hints about the problem, lookups never affect mastery, and an answer can be saved as a flashcard.',
     pics: [
-      wide('algodojo-battle-board.webp', 'Board', 'Battle board: the battle plan for rebuilding Rotting Oranges, over the problem and a dark code editor', 1600, 1000),
-      wide('algodojo-battle-shipped.webp', 'Shipped', 'Shipped battle screen: Top K Frequent Elements beside the Python editor, Strict · no pausing', 1440, 900),
+      wide(`${DB}/board-BattleLookup.webp`, 'Board', 'Battle board: Rotting Oranges with the Look it up tab open, three syntax answers with Save as card, beside the dark editor', 1600, 1000),
+      wide(`${DB}/live-Battle.webp`, 'Shipped', 'Shipped battle screen: Top K Frequent Elements beside the Python editor, Strict · no pausing', 1600, 1000),
+    ],
+    links: dojo,
+  },
+  {
+    id: 'algodojo-path',
+    name: 'Learning path',
+    project: 'algodojo',
+    head: 'The idea',
+    extra: true,
+    problem: 'Every topic is a world you can walk into.',
+    change:
+      'The algorithms side is 13 worlds, each a winding path of lessons, games and problems with a boss to beat. Lessons teach, not only test: the Big O lesson shipped with its slider, so you drag n and watch each growth rate’s step count change.',
+    pics: [
+      wide(`${DB}/board-Path.webp`, 'Board: the path', 'The Graphs world as a winding path of nodes with boss crowns, Kata on the current problem, and a mastery panel', 1600, 1897),
+      wide(`${DB}/board-Lesson.webp`, 'Board: a lesson', 'Big O is how the work grows: a slider sets n to 100 and bars show the steps for each growth rate', 1600, 1111),
+    ],
+    links: dojo,
+  },
+  {
+    id: 'algodojo-practice',
+    name: 'Practice and bosses',
+    project: 'algodojo',
+    head: 'The idea',
+    extra: true,
+    problem: 'Games for every skill, ordered so the next one is a little harder.',
+    change:
+      'Practice orders every game from easiest to hardest in five stages, from spotting the pattern to beating a boss. The Graph Labyrinth shipped as the first boss encounter, with 3 phases and 3 lives; encounters for the other 12 bosses are still planned.',
+    pics: [
+      wide(`${DB}/board-Practice.webp`, 'Board: practice', 'Practice: a game picked for you, Flashcard Dojo, Daily mix and Walkthroughs, and all games easiest to hardest in five stages', 1600, 2187),
+      wide(`${DB}/board-BossEncounter.webp`, 'Board: a boss encounter', 'The Graph Labyrinth boss: Kata versus the boss, 3 phases, 3 lives, Enter the Labyrinth', 1600, 1200),
+    ],
+    links: dojo,
+  },
+  {
+    id: 'algodojo-reviews',
+    name: 'Seal wall',
+    project: 'algodojo',
+    head: 'What changed',
+    extra: true,
+    problem: 'A solved problem has to come back before you forget it.',
+    change:
+      'The seal wall shipped as the Reviews page: a seal for each mastered problem, and how well it is holding up. The board planned the same ladder of 1, 2, 4, 7, 14 and 30 days for everyone; the app uses FSRS instead, which sets each date from how the review went. A review hides the problem’s title, so the name cannot give the pattern away.',
+    pics: [
+      wide(`${DB}/board-ReviewBrief.webp`, 'Board: a review brief', 'Problem review, 15 minutes: title hidden, Can you still solve it cold?', 1600, 1000),
+      wide(`${DB}/board-Reviews.webp`, 'Board: the seal wall', 'Your seal wall: 24 problem seals with Mastered, Retained, Due today and Needs review chips, and a panel for 3Sum', 1600, 1892),
+    ],
+    links: dojo,
+  },
+  {
+    id: 'algodojo-progress',
+    name: 'Progress',
+    project: 'algodojo',
+    head: 'The idea',
+    extra: true,
+    problem: 'XP shows effort. Belts show what you can solve.',
+    change:
+      'Progress keeps the two apart. XP and streaks count time put in. Road to 70 and the belts count problems solved correctly, with the best approach, on your own, inside 15 minutes. A session ends on a summary of XP, minutes against the daily goal, the streak and belt progress.',
+    pics: [
+      wide(`${DB}/board-Finish.webp`, 'Board: session complete', 'That’s a strong 25 minutes: XP earned, a minutes ring, a 13-day streak, what you trained and the Orange belt bar', 1600, 1111),
+      wide(`${DB}/board-MyProgress.webp`, 'Board: progress', 'Your progress: 27 of 70 on Road to 70, the Orange belt, minutes per day, mastery by world, reviews coming up and achievements', 1600, 2242),
+    ],
+    links: dojo,
+  },
+  {
+    id: 'algodojo-states',
+    name: 'Empty and error states',
+    project: 'algodojo',
+    head: 'The idea',
+    extra: true,
+    problem: 'Every dead end needs a next step.',
+    change:
+      'The board gives 13 empty, waiting and error states a Kata mood and one way forward, plus a dark card for a battle whose time ran out and a loading layout shaped like the real page. Some shipped in the board’s words, like “All caught up” and “New streak, same you”.',
+    pics: [
+      wide(`${DB}/board-EdgeStates.webp`, 'Board', 'Empty, waiting and error states: all caught up, everything resting, offline, no results, couldn’t save, pencils down and a loading layout', 1600, 1759),
+    ],
+    links: dojo,
+  },
+  {
+    id: 'algodojo-gre',
+    name: 'GRE front door',
+    project: 'algodojo',
+    head: 'What changed',
+    extra: true,
+    problem: 'Let anyone try a real question before asking for anything.',
+    change:
+      'GRE Quant leads the public app. The front page kept the board’s shape: the promise on the left and a real question from the app on the right, with a 6-question drill that needs no sign-up. Guest progress stays on the device for 7 days.',
+    pics: [
+      wide(`${DB}/board-GreFront.webp`, 'Board', 'GRE front page board: Practice GRE Quant until it sticks, with a quantitative comparison question beside it', 1600, 1000),
+      wide(`${DB}/live-GreFront.webp`, 'Shipped', 'The shipped GRE front page: a percent increase against a percent decrease, with Try a 6-question drill', 1600, 1000),
+    ],
+    links: dojo,
+  },
+  {
+    id: 'algodojo-gre-home',
+    name: 'GRE signed in',
+    project: 'algodojo',
+    head: 'The idea',
+    extra: true,
+    problem: 'A second subject, without a second design.',
+    change:
+      'GRE reuses the algorithms system: Kata, a focus picker, one Start training button and tiles for the rest, and a numbered learn path through 28 topics in four areas.',
+    pics: [
+      phone(`${DB}/board-Phone-GreLearn.webp`, 'Board: phone', 'The GRE learn path on a phone: 7 of 28 topics cleared and the four areas'),
+      wide(`${DB}/board-GreHome.webp`, 'Board', 'GRE Home: Kata asks Ready to practice, a Warm-up, Core or Full focus, Start training, a practice test banner, the session list and four tiles', 1600, 1433),
     ],
     links: dojo,
   },
@@ -304,17 +409,6 @@ export const designBoards: readonly DesignBoard[] = [
     change: 'Every state is named in words, not only colour, and a proposed action never becomes a task until a reviewer approves it.',
     pics: [wide('mommys-heart-ai-states.webp', 'Board', 'AI case summary and action plan: never generated, generating and pending review', 1440, 1250)],
     links: [mhAbout],
-  },
-  {
-    id: 'algodojo-path',
-    name: 'Learning path',
-    project: 'algodojo',
-    head: 'The idea',
-    extra: true,
-    problem: 'Show the way through, without locking the doors.',
-    change: 'Each topic is a world with a path and a boss at the end. You can start in any world, and search jumps straight to any of the 150 problems.',
-    pics: [wide('algodojo-path-board.webp', 'Board', 'AlgoDojo learning path through the Graphs world, with a search box for any problem', 1600, 1333)],
-    links: dojo,
   },
   {
     id: 'newspaper-answer',
@@ -558,11 +652,32 @@ export const galleries: Record<BoardProject, Gallery> = {
     intro: 'AlgoDojo has 142 boards. These are the ones I’d talk through first, with what changed on the way to a real person’s screen, and why.',
     links: [{ href: '/projects/algodojo', label: 'Case study' }, live('algodojo', 'Live app')],
     cells: [
-      { span: 6, title: 'Home', text: 'One button starts the day. The app picks what is due.', pics: [gp('algodojo-home-board.webp', 'AlgoDojo Home', 1920, 1067)] },
-      { span: 6, title: 'Home at night', text: 'The same layout and mascot, recoloured for late practice.', pics: [gp('algodojo-night-board.webp', 'AlgoDojo Home in the night theme', 1600, 1111)] },
-      { span: 12, title: 'A battle', text: 'The problem beside a dark editor, and no mascot in the way.', pics: [gp('algodojo-battle-board.webp', 'A coding battle', 1600, 1000)] },
-      { span: 7, title: 'The path', text: 'Every topic is a world you can walk into, in any order.', pics: [gp('algodojo-path-board.webp', 'The learning path', 1600, 1333)] },
-      { span: 5, title: 'Flashcards', text: 'Say the answer out loud, then flip.', pics: [gp('algodojo-flashcard-board.webp', 'A flashcard about breadth-first search', 1600, 1000)] },
+      { span: 6, title: 'Home', text: 'One button starts the day. The app picks what is due.', pics: [gp(`${DB}/board-Home.webp`, 'AlgoDojo Home', 1600, 1244)] },
+      { span: 6, title: 'Home at night', text: 'The same layout and mascot, recoloured for late practice.', pics: [gp(`${DB}/board-HomeNight.webp`, 'AlgoDojo Home in the night theme', 1600, 1111)] },
+      { span: 12, title: 'A battle', text: 'The problem beside a dark editor, and no mascot in the way. Look it up answers syntax only.', pics: [gp(`${DB}/board-BattleLookup.webp`, 'A coding battle with the Look it up tab open', 1600, 1000)] },
+      { span: 5, title: 'The path', text: 'Every topic is a world you can walk into, with a boss to beat.', pics: [gp(`${DB}/board-Path.webp`, 'The learning path for the Graphs world', 1600, 1897)] },
+      { span: 7, title: 'A lesson', text: 'Drag n and watch the work grow.', pics: [gp(`${DB}/board-Lesson.webp`, 'The Big O lesson with a slider for n', 1600, 1111)] },
+      { span: 7, title: 'A boss', text: 'Three phases, three lives.', pics: [gp(`${DB}/board-BossEncounter.webp`, 'The Graph Labyrinth boss encounter', 1600, 1200)] },
+      { span: 5, title: 'Flashcards', text: 'Say the answer out loud, then flip.', pics: [gp(`${DB}/board-Flashcards.webp`, 'A flashcard about breadth-first search', 1600, 1000)] },
+      { span: 12, title: 'Session complete', text: 'What you trained, and how far the belt moved.', pics: [gp(`${DB}/board-Finish.webp`, 'The end of a training session', 1600, 1111)] },
+      { span: 7, title: 'The seal wall', text: 'A seal for every mastered problem, and how well it is holding up.', pics: [gp(`${DB}/board-Reviews.webp`, 'The seal wall of 24 problems', 1600, 1892)] },
+      { span: 5, title: 'Progress', text: 'XP for effort, belts for what you can solve.', pics: [gp(`${DB}/board-MyProgress.webp`, 'The progress page', 1600, 2242)] },
+      { span: 12, title: 'Every dead end', text: 'Each empty, waiting or error state gets a Kata mood and a next step.', pics: [gp(`${DB}/board-EdgeStates.webp`, 'Empty, waiting and error states', 1600, 1759)] },
+      {
+        span: 12,
+        title: 'On a phone',
+        text: 'Home, a lesson, a game, a boss and the GRE path.',
+        pics: [
+          gph(`${DB}/board-Phone-Home.webp`, 'Home on a phone'),
+          gph(`${DB}/board-Phone-Lesson.webp`, 'The Big O lesson on a phone'),
+          gph(`${DB}/board-Phone-Predict.webp`, 'Predict the Move on a phone'),
+          gph(`${DB}/board-Phone-Boss.webp`, 'The boss encounter on a phone'),
+          gph(`${DB}/board-Phone-GreLearn.webp`, 'The GRE learn path on a phone'),
+        ],
+      },
+      { span: 5, title: 'GRE front door', text: 'A real question on the front page, and no sign-up to try it.', pics: [gp(`${DB}/board-GreFront-full.webp`, 'The GRE front page', 1600, 2667)] },
+      { span: 7, title: 'GRE signed in', text: 'The same system, for a second subject.', pics: [gp(`${DB}/board-GreHome.webp`, 'GRE Home', 1600, 1433)] },
+      { span: 12, title: 'The mark', text: 'Kata’s face is the logo, by day, by night and in one colour.', pics: [gp(`${DB}/board-Logo.webp`, 'The AlgoDojo logo in day, night, stacked, one-colour and knockout versions', 1600, 1144)] },
     ],
   },
   'the-newspaper': {
