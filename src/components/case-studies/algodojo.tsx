@@ -19,8 +19,7 @@ const facts = [
   { label: 'Role', value: 'Solo: product spec and design system, the grader, the data model, the content pipeline, tests and deployment' },
   { label: 'Stack', value: 'Next.js, React, TypeScript, Supabase Postgres, Vercel Sandbox, Python, Pyodide, Monaco, Claude API, Playwright' },
   { label: 'Outcome', value: '150 problems built and graded. Blocking time on Home down from 390 ms to 37 ms. Open to guests in one click' },
-  { label: 'Checked', value: '2,508 automated tests and 1,094 grader calibration checks' },
-  { label: 'Accessibility', value: 'axe checks WCAG 2.1 A and AA on 26 screens, day and night, desktop and phone, in CI. The 141 failing elements it found (74 contrast, 67 accessible names) are fixed to 0' },
+  { label: 'Checked', value: '2,508 automated tests and 1,094 grader calibration checks. axe accessibility checks on 26 screens in CI' },
 ];
 
 const ladder = [1, 2, 4, 7, 14, 30];
