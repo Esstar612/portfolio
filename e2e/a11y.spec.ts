@@ -15,7 +15,8 @@ for (const colorScheme of ['dark', 'light'] as const) {
         test(`axe ${route}`, async ({ page }) => {
           await page.goto(route, { waitUntil: 'networkidle' });
           await expect(page.locator('html')).toHaveClass(new RegExp(colorScheme));
-          await page.evaluate(() => document.getAnimations().forEach((animation) => animation.finish()));
+          await expect(page.locator('[data-entering]')).toHaveCount(0, { timeout: 10_000 });
+          await page.evaluate(() => Promise.all(document.getAnimations().map((animation) => animation.finished)));
           const { violations } = await new AxeBuilder({ page })
             .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'])
             .analyze();

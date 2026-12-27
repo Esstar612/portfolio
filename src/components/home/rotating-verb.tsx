@@ -10,9 +10,13 @@ const LAST_STEP = 2;
 
 export function RotatingVerb() {
   const [step, setStep] = useState(0);
+  const [still, setStill] = useState(false);
 
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setStill(true);
+      return;
+    }
     const timer = window.setInterval(() => {
       setStep((current) => {
         if (current + 1 >= LAST_STEP) window.clearInterval(timer);
@@ -24,7 +28,7 @@ export function RotatingVerb() {
 
   const shown = verbs[step % verbs.length];
   return (
-    <span key={step} className={cn(step > 0 && styles.enter)}>
+    <span key={step} className={cn(step > 0 && styles.enter)} data-entering={still || step >= LAST_STEP ? undefined : ''}>
       {shown}
     </span>
   );

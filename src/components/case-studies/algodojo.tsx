@@ -4,6 +4,7 @@ import { BarPair, CaseHeader, CaseShell, Facts, Fold, Folds, Lines, MetricTable,
 import type { CustomProject } from '@/data/projects';
 import { cn } from '@/lib/utils';
 import '@/components/design/design.css';
+import './cs.css';
 
 const IMG = '/images/projects/algodojo';
 const BOARDS = `${IMG}/boards`;
@@ -92,6 +93,19 @@ const facts = [
 
 const ladder = [1, 2, 4, 7, 14, 30];
 
+const heroPhones = [
+  { src: `${BOARDS}/board-Phone-Welcome.webp`, alt: 'Hi, I’m Kata, the first screen on a phone' },
+  { src: `${BOARDS}/board-Phone-Home.webp`, alt: 'Home on a phone, 20 of 60 minutes done and one Start training button' },
+  { src: `${BOARDS}/board-Phone-Path.webp`, alt: 'Learn on a phone, the path through the Graphs world' },
+  { src: `${BOARDS}/board-Phone-GreDrillDone.webp`, alt: 'a cleared topic on a phone, with Kata celebrating' },
+];
+
+const games = [
+  { title: 'Predict the Move', text: 'Which pointer should move?', src: `${BOARDS}/board-PredictMove.webp`, alt: 'Predict the Move, a sorted array with the L and R pointers to step', height: 1000 },
+  { title: 'Complexity Challenge', text: 'Sort each task by how it grows.', src: `${BOARDS}/board-BigO.webp`, alt: 'Complexity Challenge, a task card above five growth-rate bins', height: 1000 },
+  { title: 'The Graph Labyrinth', text: 'A boss, with three phases and three lives.', src: `${BOARDS}/board-BossEncounter.webp`, alt: 'the Graph Labyrinth boss, with three phases and three lives', height: 1200 },
+];
+
 const backends = [
   { label: 'Python ready to run', values: ['about 770 ms', 'about 270 ms cold, 130 ms warm'] },
   { label: 'Memory bomb', values: ['killed by polling memory; could take the function down', 'a clean MemoryError inside the VM'] },
@@ -125,19 +139,11 @@ export function AlgoDojoCaseStudy({ project }: { project: CustomProject }) {
         </>
       }
       hero={
-        <BoardFrame layout="pics">
-          <BoardFigure
-            big
-            label="Shipped: a timed attempt"
-            src={`${IMG}/result-slow.jpg`}
-            alt="A timed attempt on Top K Frequent Elements: correct code graded slower than an accepted bound, with 14:51 left"
-            width={2720}
-            height={1800}
-            priority
-            sizes="(max-width: 1040px) 92vw, 960px"
-            figureWidth="min(960px, 100%)"
-          />
-        </BoardFrame>
+        <div className="board cs-phones">
+          {heroPhones.map((item, index) => (
+            <Shot key={item.src} src={item.src} alt={`Design board: ${item.alt}`} {...PHONE} priority={index === 0} sizes="(max-width: 820px) 44vw, 250px" />
+          ))}
+        </div>
       }
     >
       <Part id="problem" title="Solving a problem once is not knowing it" first>
@@ -205,31 +211,78 @@ export function AlgoDojoCaseStudy({ project }: { project: CustomProject }) {
             cells={[
               { span: 5, label: 'Board: the learning path', text: 'The Graphs world: done, current and locked nodes, with boss crowns along the way.', src: `${BOARDS}/board-Path.webp`, alt: 'the Graphs world as a winding path of nodes, Kata on the current problem, and a mastery panel', width: 1600, height: 1897 },
               { span: 7, label: 'Board: a concept lesson', text: 'Big O as how the work grows, with a slider for n.', src: `${BOARDS}/board-Lesson.webp`, alt: 'Big O is how the work grows: a slider sets n to 100 and bars show the steps for each growth rate', width: 1600, height: 1111 },
-              { span: 7, label: 'Board: a boss encounter', text: 'Kata against the Graph Labyrinth: three phases, three lives.', src: `${BOARDS}/board-BossEncounter.webp`, alt: 'The Graph Labyrinth boss: Kata versus the boss, 3 phases, 3 lives, Enter the Labyrinth', width: 1600, height: 1200 },
-              { span: 5, label: 'Board: practice', text: 'A pick for you, then every game in five stages.', src: `${BOARDS}/board-Practice.webp`, alt: 'Practice: a game picked for you, Flashcard Dojo, Daily mix and Walkthroughs, and all games easiest to hardest in five stages', width: 1600, height: 2187 },
             ]}
           />
         </Piece>
 
-        <Piece title="Learning is bright, a battle is dark">
-          <p className="prose">
-            Learning screens are light and have the mascot. A coding battle turns the lights down: no mascot, nothing between you and the code. The Look it up tab shipped as drawn: it answers Python syntax only, never hints about the problem, lookups never affect mastery, and an answer can be saved as a flashcard.
-          </p>
+        <section className="cs-bright" aria-labelledby="bright-title">
+          <div className="cs-two">
+            <h3 id="bright-title" className="d2">
+              Learning <em>is bright</em>
+            </h3>
+            <p className="lead">
+              Learning screens are light, and Kata is there to help. Short games each train one skill, and every world ends in a boss. Kata’s mood tells you how a round went before you read a word.
+            </p>
+          </div>
+          <div className="board cs-day" style={{ marginTop: 48 }}>
+            <Shot src={`${BOARDS}/board-Practice.webp`} alt="Design board: Practice, with a game picked for you, flashcards, a daily mix and walkthroughs" width={1600} height={2187} sizes="(max-width: 1040px) 90vw, 900px" />
+          </div>
+          <div className="cs-three">
+            {games.map((game) => (
+              <figure key={game.title}>
+                <div className="board cs-pad">
+                  <Shot src={game.src} alt={`Design board: ${game.alt}`} width={1600} height={game.height} sizes="(max-width: 820px) 90vw, 300px" />
+                </div>
+                <figcaption>
+                  <h4 className="d3">{game.title}</h4>
+                  <p className="soft">{game.text}</p>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </section>
+
+        <section className="cs-dark" aria-labelledby="dark-title">
+          <div className="cs-rail" aria-hidden="true">
+            <div className="toc">
+              {toc.map((item) => (
+                <a key={item.id} tabIndex={-1} href={`#${item.id}`} className={item.id === 'design' ? 'now' : undefined}>
+                  {item.label}
+                </a>
+              ))}
+            </div>
+          </div>
+          <div className="cs-two">
+            <h3 id="dark-title" className="d2">
+              A battle <em>is dark</em>
+            </h3>
+            <div className="stack" style={{ gap: 16 }}>
+              <p className="lead">
+                A coding battle turns the lights down. Kata leaves, and nothing sits between you and the code. A brief says what the attempt allows before the clock starts, and the editor loads behind it.
+              </p>
+              <p>
+                The Look it up tab shipped as drawn: it answers Python syntax only, never hints about the problem, lookups never affect mastery, and an answer can be saved as a flashcard.
+              </p>
+            </div>
+          </div>
           <ShipBoard
             name="Coding battle"
-            board={[{ src: `${BOARDS}/board-BattleLookup.webp`, alt: 'Rotting Oranges, step 1 of 4: the Look it up tab with three syntax answers and Save as card, beside the dark editor at 15:00', ...WIDE }]}
-            shipped={[{ src: `${BOARDS}/live-Battle.webp`, alt: 'A timed attempt on Top K Frequent Elements: the problem on the left, the dark editor on the right, 14:58 left', ...WIDE }]}
+            className="cs-sw"
+            initial="board"
+            board={[{ src: `${BOARDS}/board-BattleLookup.webp`, alt: 'a coding battle, Rotting Oranges with the Look it up tab open beside the dark editor at 15:00', ...WIDE }]}
+            shipped={[{ src: `${BOARDS}/live-Battle.webp`, alt: 'a timed attempt on Top K Frequent Elements, the problem on the left and the dark editor on the right, 14:58 left', ...WIDE }]}
           />
-          <p className="prose">After the attempt come the Solution Lab, a result, and a summary of the session. The boards draw each one:</p>
-          <Gallery
-            label="Boards for the rest of a battle and the end of a session"
-            cells={[
-              { span: 6, label: 'Board: the Solution Lab', text: 'Step 2: the idea in four steps beside the best solution, then your own Battle Plan.', src: `${BOARDS}/board-SolutionLab.webp`, alt: 'Solution Lab for Longest Substring: the sliding window idea in four steps beside the best Python solution', width: 1600, height: 1111 },
-              { span: 6, label: 'Board: the result', text: 'Recalled and mastered, with your lookups offered as cards.', src: `${BOARDS}/board-BattleCards.webp`, alt: 'Recalled in 6:28. Mastered! Time, tests passed and XP, with two lookups to save as cards', width: 1600, height: 1000 },
-              { span: 12, label: 'Board: session complete', text: 'XP, minutes against the daily goal, the streak, what you trained and belt progress.', src: `${BOARDS}/board-Finish.webp`, alt: 'That’s a strong 25 minutes: XP earned, a minutes ring, a 13-day streak, what you trained and the Orange belt bar', width: 1600, height: 1111 },
-            ]}
-          />
-        </Piece>
+          <div className="cs-row flip">
+            <div className="cs-text">
+              <h4 className="d2 cs-h">
+                A grade that admits <em>when it isn’t sure</em>
+              </h4>
+              <p>Passing the tests and being fast enough are two separate results.</p>
+              <p>When the automatic check can’t settle the complexity, the board says so and hands the frozen code to a Claude check. You can leave, and the result waits for you.</p>
+            </div>
+            <Shot src={`${BOARDS}/board-GradeResult.webp`} alt="Design board: tests passed, checking your complexity. An AI check is reading the frozen code" width={1600} height={1000} sizes="(max-width: 1180px) 90vw, 560px" />
+          </div>
+        </section>
 
         <Piece title="Reviews deliberately differ from the board">
           <div className="split">
@@ -303,8 +356,12 @@ export function AlgoDojoCaseStudy({ project }: { project: CustomProject }) {
         </Piece>
       </Part>
 
-      <Part id="works" title="How it works" lead="Open the parts you care about.">
-        <Folds>
+      <div className="cs-under">
+        <section id="works" aria-labelledby="works-title" className="case-part">
+          <h2 id="works-title" className="d2">
+            How it <em>works</em>
+          </h2>
+          <Folds>
           <Fold title="Four steps per problem, then spaced reviews">
             <p>
               Attempt with 15 minutes and no hints. Understand in the Solution Lab and write a Battle Plan. Rebuild after a 30-minute rest with only your plan. Recall it cold after another rest. Solve it optimally on the first try and it skips straight to reviews.
@@ -332,6 +389,9 @@ export function AlgoDojoCaseStudy({ project }: { project: CustomProject }) {
           <Fold title="2,508 automated tests">
             <p>1,772 unit tests, 458 against a real Postgres database, and 278 Playwright flows on desktop and phone.</p>
           </Fold>
+          <Fold title="26 screens checked for accessibility">
+            <p>axe checks WCAG 2.1 A and AA in CI, day and night, on desktop and phone. The 141 violations it found are fixed.</p>
+          </Fold>
           <Fold title="What I chose, and what I turned down">
             <dl className="decisions">
               {decisions.map((d) => (
@@ -342,11 +402,15 @@ export function AlgoDojoCaseStudy({ project }: { project: CustomProject }) {
               ))}
             </dl>
           </Fold>
-        </Folds>
-      </Part>
+          </Folds>
+        </section>
 
-      <Part id="wrong" title="What did not work">
-        <Folds>
+        <div>
+          <section id="wrong" aria-labelledby="wrong-title" className="case-part">
+            <h2 id="wrong-title" className="d2">
+              What did <em>not work</em>
+            </h2>
+            <Folds>
           <Fold title="Calibration used a month of sandbox time in a day">
             <p>Bulk checks created 2,949 microVMs and stopped production grading. Grading in tests now runs locally by default, and live runs share a daily budget.</p>
           </Fold>
@@ -359,12 +423,17 @@ export function AlgoDojoCaseStudy({ project }: { project: CustomProject }) {
           <Fold title="Saving a list order took 140 round trips">
             <p>Fine at 3 problems, timed out at 140. It is now one insert, and Home went from 67 queries to 41.</p>
           </Fold>
-        </Folds>
-      </Part>
+            </Folds>
+          </section>
 
-      <Part id="next" title="Next">
-        <Lines items={['A bot check on guest sign-in.', 'The two practice games still marked Soon.', 'A human pass over the content the agents wrote.']} />
-      </Part>
+          <section id="next" aria-labelledby="next-title" className="case-part">
+            <h2 id="next-title" className="d2">
+              Next
+            </h2>
+            <Lines items={['A bot check on guest sign-in.', 'The two practice games still marked Soon.', 'A human pass over the content the agents wrote.']} />
+          </section>
+        </div>
+      </div>
     </CaseShell>
   );
 }

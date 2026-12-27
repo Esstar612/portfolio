@@ -4,7 +4,7 @@ import { BoardPicker } from '@/components/design/board-picker';
 import { BoardFigure, Shot } from '@/components/ui/shot';
 import { Icon } from '@/components/ui/icons';
 import { cn } from '@/lib/utils';
-import { allIntro, boardProjects, boardsFor, boardsHref, galleries, type BoardProject, type Gallery } from '@/data/design-boards';
+import { allIntro, boardProjects, boardsFor, boardsHref, galleries, galleryGroups, type BoardProject, type Gallery, type GalleryCell } from '@/data/design-boards';
 import './design.css';
 
 const colourRules = [
@@ -29,42 +29,58 @@ function ProjectTabs({ current }: { current?: BoardProject }) {
   );
 }
 
-function GallerySection({ gallery }: { gallery: Gallery }) {
+const CELL_SIZES = { 12: '(max-width: 1240px) 92vw, 1100px', 7: '(max-width: 820px) 92vw, 640px', 6: '(max-width: 820px) 92vw, 640px', 5: '(max-width: 820px) 92vw, 640px', 4: '(max-width: 820px) 92vw, (max-width: 980px) 460px, 380px' } as const;
+
+function GalleryCells({ cells }: { cells: readonly GalleryCell[] }) {
   return (
-    <section className="sec" aria-labelledby="gal-title">
-      <h2 id="gal-title" className="d2" style={{ marginBottom: 36 }}>
-        {gallery.title} <em>{gallery.em}</em>
-      </h2>
-      <div className="gal">
-        {gallery.cells.map((cell) => {
-          const phones = cell.pics[0].phone;
-          const scrolls = phones && cell.pics.length === 5;
-          return (
-            <figure key={cell.title} className={`g${cell.span}`}>
-              <div
-                className={cn('board gbox', phones && `ph n${cell.pics.length}`)}
-                {...(scrolls ? { role: 'region', tabIndex: 0, 'aria-label': `${cell.title}, ${cell.pics.length} screens` } : {})}
-              >
-                {cell.pics.map((pic) => (
-                  <Shot
-                    key={pic.src}
-                    src={pic.src}
-                    alt={`Design board: ${pic.alt}`}
-                    width={pic.width}
-                    height={pic.height}
-                    phone={pic.phone}
-                    sizes={pic.phone ? '(max-width: 820px) 210px, 250px' : cell.span === 12 ? '(max-width: 1240px) 92vw, 1100px' : '(max-width: 820px) 92vw, 640px'}
-                  />
-                ))}
-              </div>
-              <figcaption>
-                <h3 className="d3">{cell.title}</h3>
-                <p className="soft">{cell.text}</p>
-              </figcaption>
-            </figure>
-          );
-        })}
-      </div>
+    <>
+      {cells.map((cell) => {
+        const phones = cell.pics[0].phone;
+        const scrolls = phones && cell.pics.length === 5;
+        return (
+          <figure key={cell.title} className={`g${cell.span}`}>
+            <div
+              className={cn('board gbox', phones && `ph n${cell.pics.length}`)}
+              {...(scrolls ? { role: 'region', tabIndex: 0, 'aria-label': `${cell.title}, ${cell.pics.length} screens` } : {})}
+            >
+              {cell.pics.map((pic) => (
+                <Shot
+                  key={pic.src}
+                  src={pic.src}
+                  alt={`Design board: ${pic.alt}`}
+                  width={pic.width}
+                  height={pic.height}
+                  phone={pic.phone}
+                  sizes={pic.phone ? '(max-width: 820px) 210px, 250px' : CELL_SIZES[cell.span]}
+                />
+              ))}
+            </div>
+            <figcaption>
+              <h3 className="d3">{cell.title}</h3>
+              <p className="soft">{cell.text}</p>
+            </figcaption>
+          </figure>
+        );
+      })}
+    </>
+  );
+}
+
+function GallerySection({ gallery }: { gallery: Gallery }) {
+  const groups = galleryGroups(gallery);
+  const single = groups.length === 1;
+  return (
+    <section className="sec" {...(single ? { 'aria-labelledby': 'gal-title' } : { 'aria-label': 'Gallery' })}>
+      {groups.map((group) => (
+        <div key={group.title + group.em} className="chap">
+          <h2 id={single ? 'gal-title' : undefined} className="d2" style={{ marginBottom: 36 }}>
+            {group.title} <em>{group.em}</em>
+          </h2>
+          <div className={cn('gal', group.lights && 'lights')}>
+            <GalleryCells cells={group.cells} />
+          </div>
+        </div>
+      ))}
       <div className="row" style={{ gap: 10, marginTop: 48 }}>
         {gallery.links.map((link, index) =>
           link.external ? (
